@@ -12,3 +12,6 @@ enum Rarity{
 @export var rarity:Rarity
 @export var icon:Texture2D
 @export_multiline var introduction:String
+
+func apply_effect() -> void:
+	pass

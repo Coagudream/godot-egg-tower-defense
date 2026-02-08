@@ -7,16 +7,22 @@
 distance = 3.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6ocgt"]
-size = Vector2(50, 372)
+size = Vector2(30, 314.00003)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
-size = Vector2(45.000015, 282.75)
+size = Vector2(8, 94.000015)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dxu8t"]
+size = Vector2(1222.5, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2qjqo"]
+size = Vector2(62.2, 5.657)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1io2t"]
-size = Vector2(567, 58)
+size = Vector2(614, 58)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
-size = Vector2(1244, 58)
+size = Vector2(1283, 88)
 
 [node name="ConveyorBelt" type="Node2D" unique_id=1107836245]
 script = ExtResource("1_pagqd")
@@ -24,19 +30,31 @@ script = ExtResource("1_pagqd")
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=552964885]
 collision_layer = 4
 collision_mask = 2
+collision_priority = 3.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=196961157]
 shape = SubResource("WorldBoundaryShape2D_6ocgt")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=250721006]
-position = Vector2(150, -192)
+position = Vector2(175, -163)
 scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_6ocgt")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D2" unique_id=2115265452]
-position = Vector2(-1718, -147)
+position = Vector2(-1739, -53.000004)
 scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1416703146]
+position = Vector2(-1129.25, -98.00001)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_dxu8t")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1983496402]
+position = Vector2(-497.99997, -120)
+rotation = -0.7853982
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_2qjqo")
 
 [node name="Impulse" type="Area2D" parent="." unique_id=1571912617]
 unique_name_in_owner = true
@@ -44,16 +62,18 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Impulse" unique_id=1829007055]
-position = Vector2(-161.5, -35)
+position = Vector2(-138, -35)
 shape = SubResource("RectangleShape2D_1io2t")
+debug_color = Color(0.6905861, 0.33363682, 0.9255077, 0.41960785)
 
 [node name="Force" type="Area2D" parent="." unique_id=2124209472]
 collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Force" unique_id=873208694]
-position = Vector2(-1071, -35)
+position = Vector2(-1090.5, -50)
 shape = SubResource("RectangleShape2D_h2yge")
+debug_color = Color(0.6905861, 0.33363682, 0.9255077, 0.41960785)
 
 [node name="ConveyorBeltUI2" type="Control" parent="." unique_id=1731981513]
 layout_mode = 3
@@ -66,26 +86,6 @@ offset_left = -1788.0
 offset_top = -5.0
 offset_right = 190.0
 offset_bottom = 17.0
-pivot_offset_ratio = Vector2(0.5, 0.5)
-color = Color(0.13725491, 0.12156863, 0.1254902, 1)
-
-[node name="ColorRect2" type="ColorRect" parent="ConveyorBeltUI2" unique_id=2033095171]
-z_index = 1
-layout_mode = 0
-offset_left = -1879.0
-offset_top = -275.0
-offset_right = -1786.0
-offset_bottom = 55.0
-pivot_offset_ratio = Vector2(0.5, 0.5)
-color = Color(0.13725491, 0.12156863, 0.1254902, 1)
-
-[node name="ColorRect3" type="ColorRect" parent="ConveyorBeltUI2" unique_id=750726497]
-z_index = 1
-layout_mode = 0
-offset_left = 289.0
-offset_top = -291.0
-offset_right = 382.0
-offset_bottom = 7.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 color = Color(0.13725491, 0.12156863, 0.1254902, 1)
 

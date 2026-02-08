@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://qcjveegps2ap"]
+
+[ext_resource type="Script" uid="uid://nvsqilijxb5o" path="res://模块/扭蛋机/扭蛋/gashapon.gd" id="1_baqia"]
+[ext_resource type="Resource" uid="uid://ej81d0g8wo6p" path="res://实体/扭蛋/具体/test.tres" id="2_8jnpu"]
+[ext_resource type="Texture2D" uid="uid://b4uxf70lpd6wi" path="res://实体/扭蛋/图标/unknown.svg" id="2_baqia"]
+[ext_resource type="StyleBox" uid="uid://mcoeh1fspgae" path="res://模块/扭蛋机/扭蛋/主题/Unique.tres" id="3_psn2q"]
+[ext_resource type="Shader" uid="uid://0r7q84enm75" path="res://着色器/2D_dashed_rounded_corner_rect_outline.gdshader" id="4_6bemu"]
+[ext_resource type="Script" uid="uid://dc7huergqspia" path="res://通用/状态机/item_state_machine.gd" id="5_40q2l"]
+[ext_resource type="Script" uid="uid://dcqlm62fi26xn" path="res://模块/扭蛋机/扭蛋/状态机/idle.gd" id="6_yfn4l"]
+[ext_resource type="Script" uid="uid://bhei3ewu8shyh" path="res://模块/扭蛋机/扭蛋/状态机/selected.gd" id="7_ke432"]
+[ext_resource type="Script" uid="uid://ctx08t7w8empp" path="res://模块/扭蛋机/扭蛋/状态机/drag.gd" id="8_6bemu"]
+[ext_resource type="Script" uid="uid://dq6hx3y21mjst" path="res://模块/扭蛋机/扭蛋/状态机/relsese.gd" id="9_wyx3f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tsa8h"]
+radius = 40.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6bemu"]
+shader = ExtResource("4_6bemu")
+shader_parameter/radius = 40.0000019
+shader_parameter/thickness = 3.54800016853
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/dash_count = 10.0
+shader_parameter/dash_ratio = 0.5
+shader_parameter/speed = 2.0
+
+[sub_resource type="Gradient" id="Gradient_6bemu"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wyx3f"]
+gradient = SubResource("Gradient_6bemu")
+
+[node name="Gashapon" type="RigidBody2D" unique_id=1673759620]
+collision_layer = 2
+collision_mask = 7
+input_pickable = true
+mass = 0.7
+script = ExtResource("1_baqia")
+gashapon_res = ExtResource("2_8jnpu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1204728424]
+shape = SubResource("CircleShape2D_tsa8h")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="GashaponUI" type="CenterContainer" parent="." unique_id=336605312]
+custom_minimum_size = Vector2(60, 60)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="GashaponUI" unique_id=1535775281]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("3_psn2q")
+
+[node name="MarginContainer" type="MarginContainer" parent="GashaponUI" unique_id=1735349590]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 7
+
+[node name="Icon" type="TextureRect" parent="GashaponUI/MarginContainer" unique_id=408605612]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_baqia")
+expand_mode = 5
+
+[node name="RectOutline" type="TextureRect" parent="GashaponUI" unique_id=2077448039]
+visible = false
+material = SubResource("ShaderMaterial_6bemu")
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_wyx3f")
+
+[node name="GashaponStateMachine" type="Node" parent="." unique_id=678365375 node_paths=PackedStringArray("base_state")]
+script = ExtResource("5_40q2l")
+base_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://dc7huergqspia"
+
+[node name="Idle" type="Node" parent="GashaponStateMachine" unique_id=2046819556]
+script = ExtResource("6_yfn4l")
+
+[node name="Selected" type="Node" parent="GashaponStateMachine" unique_id=784465766]
+script = ExtResource("7_ke432")
+state = 1
+
+[node name="Drag" type="Node" parent="GashaponStateMachine" unique_id=983846738]
+script = ExtResource("8_6bemu")
+state = 2
+
+[node name="Relsese" type="Node" parent="GashaponStateMachine" unique_id=582569550]
+script = ExtResource("9_wyx3f")
+state = 3
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="GashaponUI/MarginContainer" to="." method="_on_margin_container_mouse_entered"]
+[connection signal="mouse_exited" from="GashaponUI/MarginContainer" to="." method="_on_margin_container_mouse_exited"]

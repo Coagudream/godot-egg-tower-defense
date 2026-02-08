@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3 uid="uid://ej81d0g8wo6p"]
+
+[ext_resource type="Texture2D" uid="uid://b4uxf70lpd6wi" path="res://实体/扭蛋/图标/unknown.svg" id="1_bbk3y"]
+[ext_resource type="Script" uid="uid://qm4tgaldwep8" path="res://实体/扭蛋/具体/test.gd" id="2_bbk3y"]
+
+[resource]
+script = ExtResource("2_bbk3y")
+rarity = 2
+icon = ExtResource("1_bbk3y")
+introduction = "这是一个测试资源"
+metadata/_custom_type_script = "uid://ckgxmewpm05x4"

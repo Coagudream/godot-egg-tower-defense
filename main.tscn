@@ -2,7 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://xqq7x8vfg5s2" path="res://模块/扭蛋机/gashapon_machine.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://ccihe0e5br0go" path="res://模块/传送带/conveyor_belt.tscn" id="2_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋机/gashapon.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dorght7p2gwr7" path="res://通用/旋钮式指示器/ring_indicator.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://ckmqygy4l40gr" path="res://模块/战斗场/battle_field.tscn" id="3_h2yge"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
 content_margin_left = 0.0
@@ -11,12 +12,17 @@ content_margin_right = 0.0
 content_margin_bottom = 0.0
 bg_color = Color(1, 1, 0.8509804, 1)
 border_width_left = 8
-border_width_top = 8
 border_width_right = 8
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_h2yge"]
+color = Color(0.5, 0.5, 0.5, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 4
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_ig7tw"]
 color = Color(0.5, 0.5, 0.5, 1)
@@ -24,6 +30,14 @@ grow_begin = 0.0
 grow_end = 0.0
 thickness = 4
 vertical = true
+
+[sub_resource type="Gradient" id="Gradient_pm25p"]
+offsets = PackedFloat32Array(0, 0.32012194, 0.6802974)
+colors = PackedColorArray(0.88291997, 4.4520943e-06, 8.663535e-07, 1, 0.9882353, 0.5686275, 0.4509804, 1, 0.7411765, 0.9764706, 0.87058824, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1bvp3"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_pm25p")
 
 [node name="Main" type="Node" unique_id=654798282]
 
@@ -34,6 +48,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_lock_ = true
 
 [node name="Panel" type="Panel" parent="BackGround" unique_id=261961814]
 layout_mode = 1
@@ -42,46 +57,61 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_h2yge")
+
+[node name="HSeparator" type="HSeparator" parent="BackGround" unique_id=755762608]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.91
+anchor_bottom = 0.91
+offset_left = 1.0
+offset_top = -1.8000488
+offset_right = 1269.0
+offset_bottom = 2.1999512
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_h2yge")
 
 [node name="VSeparator" type="VSeparator" parent="BackGround" unique_id=962830663]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.65900004
-anchor_right = 0.65900004
-anchor_bottom = 1.0
-offset_left = -0.2800293
-offset_right = 3.7199707
-offset_bottom = -160.0
+anchor_left = 0.66
+anchor_right = 0.66
+offset_left = -2.2000732
+offset_right = 1.7999268
+offset_bottom = 985.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/separator = SubResource("StyleBoxLine_ig7tw")
+
+[node name="GameUI" type="Control" parent="." unique_id=1320159512]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="RingIndicatorLabel" parent="GameUI" unique_id=64882277 instance=ExtResource("2_1bvp3")]
+layout_mode = 0
+offset_left = 863.0
+offset_top = 807.0
+offset_right = 991.0
+offset_bottom = 933.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+gradient = SubResource("GradientTexture1D_1bvp3")
 
 [node name="World" type="Node2D" parent="." unique_id=573836698]
 
 [node name="GashaponMachine" parent="World" unique_id=707712087 instance=ExtResource("1_ig7tw")]
 position = Vector2(1611, 530)
+metadata/_edit_lock_ = true
 
 [node name="ConveyorBelt" parent="World" unique_id=1107836245 instance=ExtResource("2_0xm2m")]
 position = Vector2(1743, 1081)
+metadata/_edit_lock_ = true
 
-[node name="Gashapon" parent="." unique_id=1673759620 instance=ExtResource("3_h2yge")]
-position = Vector2(1545, 334)
-
-[node name="Gashapon2" parent="." unique_id=843230246 instance=ExtResource("3_h2yge")]
-position = Vector2(1635, 636)
-
-[node name="Gashapon3" parent="." unique_id=1725416020 instance=ExtResource("3_h2yge")]
-position = Vector2(1417, 568)
-
-[node name="Gashapon4" parent="." unique_id=1551373203 instance=ExtResource("3_h2yge")]
-position = Vector2(1673, 293)
-
-[node name="Gashapon5" parent="." unique_id=514790784 instance=ExtResource("3_h2yge")]
-position = Vector2(1461, 465)
-
-[node name="Gashapon6" parent="." unique_id=1146402525 instance=ExtResource("3_h2yge")]
-position = Vector2(1772, 400)
-
-[node name="Gashapon7" parent="." unique_id=1241881207 instance=ExtResource("3_h2yge")]
-position = Vector2(1631, 419)
+[node name="BattleField" parent="World" unique_id=1776831806 instance=ExtResource("3_h2yge")]

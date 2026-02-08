@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://civkwo1faea0j" path="res://模块/扭蛋机/gashapon_machine.gd" id="1_6ocgt"]
 [ext_resource type="Texture2D" uid="uid://dcr17fmigfpmy" path="res://模块/扭蛋机/扭蛋机.svg" id="2_deeuj"]
+[ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋机/扭蛋/gashapon.tscn" id="2_yat1u"]
 [ext_resource type="Shader" uid="uid://17wkuaka8r2h" path="res://着色器/line.gdshader" id="3_g5s1x"]
 [ext_resource type="Texture2D" uid="uid://b4uxf70lpd6wi" path="res://实体/扭蛋/图标/unknown.svg" id="4_ashue"]
 [ext_resource type="PackedScene" uid="uid://blyjeqis5conq" path="res://通用/旋钮/button.tscn" id="5_ashue"]
@@ -12,19 +13,22 @@
 bounce = 0.25
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8kse"]
-size = Vector2(3.0769234, 80.318306)
+size = Vector2(14.107426, 706.0001)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4y0jq"]
-size = Vector2(2.7586174, 93.2626)
+size = Vector2(13.999994, 709.0001)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_deeuj"]
-size = Vector2(3.1830254, 51.114056)
+size = Vector2(14.0000105, 456.00006)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g5s1x"]
-size = Vector2(1.9098136, 69.071625)
+size = Vector2(14.000002, 639.00006)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ashue"]
-size = Vector2(16.233425, 3.8660471)
+size = Vector2(99, 14.000016)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yat1u"]
+size = Vector2(186.00002, 3.9999986)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mwjeh"]
 size = Vector2(858.20886, 985.0745)
@@ -35,7 +39,7 @@ shader_parameter/frequency = 1.5
 shader_parameter/amplitude = 1000.0
 shader_parameter/speed = 10.0
 shader_parameter/direction = 1.0
-shader_parameter/color1 = Color(1, 1, 1, 1)
+shader_parameter/color1 = Color(1, 1, 0.8509804, 1)
 shader_parameter/color2 = Color(0, 0, 0, 0.4392157)
 shader_parameter/opacity = 1.0
 
@@ -43,60 +47,68 @@ shader_parameter/opacity = 1.0
 script = ExtResource("1_6ocgt")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1357674982]
-scale = Vector2(9.425, 9.425)
 collision_mask = 2
+collision_priority = 3.0
 physics_material_override = SubResource("PhysicsMaterial_tsa8h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1513411833]
-position = Vector2(31.246683, -15.862066)
+position = Vector2(285.9463, -129)
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_u8kse")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1814442532]
-position = Vector2(-34.90716, -6.312993)
+position = Vector2(-324, -130.5)
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_4y0jq")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=119191453]
-position = Vector2(-10.702915, -51.352787)
+position = Vector2(-102.99999, -478)
 rotation = 1.5707964
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_deeuj")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=438021359]
-position = Vector2(-1.7506639, 23.342175)
+position = Vector2(-26.500015, 216.99998)
 rotation = 1.5707964
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_g5s1x")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=614934715]
-position = Vector2(12.921087, -57.877975)
+position = Vector2(132, -520.5)
 rotation = 1.5707964
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_ashue")
 
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=1618812167]
-position = Vector2(27.374008, -57.824932)
+position = Vector2(246, -518)
 rotation = 1.5707964
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_ashue")
 
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=677374129]
+position = Vector2(-344, 318)
+rotation = 1.5707964
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_yat1u")
+
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1960198494]
 position = Vector2(-13, 420)
 
-[node name="GashaponGroup" type="Area2D" parent="." unique_id=827235335]
+[node name="GashaponArea" type="Area2D" parent="." unique_id=827235335]
 position = Vector2(-9, -67)
 scale = Vector2(0.67, 0.67)
 collision_mask = 2
+metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GashaponGroup" unique_id=586364136]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GashaponArea" unique_id=586364136]
 position = Vector2(-17.164173, -97.01488)
 shape = SubResource("RectangleShape2D_mwjeh")
+metadata/_edit_lock_ = true
 
 [node name="GashaponMachineUI" type="Node2D" parent="." unique_id=1626279428]
 
 [node name="Sprite2D" type="Sprite2D" parent="GashaponMachineUI" unique_id=184461753]
-position = Vector2(-11.87, 0)
+position = Vector2(-15.51, 14.175)
 scale = Vector2(0.67, 0.67)
 texture = ExtResource("2_deeuj")
 metadata/_edit_lock_ = true
@@ -105,8 +117,8 @@ metadata/_edit_lock_ = true
 material = SubResource("ShaderMaterial_mwjeh")
 position = Vector2(-9, -67)
 scale = Vector2(0.67, 0.67)
-points = PackedVector2Array(-459.70148, 868.6567, 452.2388, 867.1641)
-width = 69.08
+points = PackedVector2Array(-452.936, 870, 445.391, 870)
+width = 102.5
 texture = ExtResource("4_ashue")
 texture_mode = 1
 antialiased = true
@@ -153,3 +165,105 @@ grow_horizontal = 1
 grow_vertical = 1
 texture_button = ExtResource("7_yat1u")
 rotation_value = 360.0
+
+[node name="GashaponManager" type="Node2D" parent="." unique_id=84488155]
+position = Vector2(-45, -258)
+
+[node name="Gashapon" parent="GashaponManager" unique_id=1673759620 instance=ExtResource("2_yat1u")]
+position = Vector2(-35, -76)
+
+[node name="Gashapon2" parent="GashaponManager" unique_id=858164415 instance=ExtResource("2_yat1u")]
+position = Vector2(90, 302)
+
+[node name="Gashapon3" parent="GashaponManager" unique_id=2033664836 instance=ExtResource("2_yat1u")]
+position = Vector2(-128, 234)
+
+[node name="Gashapon4" parent="GashaponManager" unique_id=350869241 instance=ExtResource("2_yat1u")]
+position = Vector2(128, -41)
+
+[node name="Gashapon5" parent="GashaponManager" unique_id=420834792 instance=ExtResource("2_yat1u")]
+position = Vector2(-84, 131)
+
+[node name="Gashapon6" parent="GashaponManager" unique_id=797629930 instance=ExtResource("2_yat1u")]
+position = Vector2(227, 66)
+
+[node name="Gashapon7" parent="GashaponManager" unique_id=1827018954 instance=ExtResource("2_yat1u")]
+position = Vector2(86, 85)
+
+[node name="Gashapon8" parent="GashaponManager" unique_id=2106722831 instance=ExtResource("2_yat1u")]
+position = Vector2(-35, -76)
+
+[node name="Gashapon9" parent="GashaponManager" unique_id=1127501027 instance=ExtResource("2_yat1u")]
+position = Vector2(90, 302)
+
+[node name="Gashapon10" parent="GashaponManager" unique_id=848962848 instance=ExtResource("2_yat1u")]
+position = Vector2(-128, 234)
+
+[node name="Gashapon11" parent="GashaponManager" unique_id=1610405234 instance=ExtResource("2_yat1u")]
+position = Vector2(128, -41)
+
+[node name="Gashapon12" parent="GashaponManager" unique_id=1677838426 instance=ExtResource("2_yat1u")]
+position = Vector2(-84, 131)
+
+[node name="Gashapon13" parent="GashaponManager" unique_id=619178493 instance=ExtResource("2_yat1u")]
+position = Vector2(227, 66)
+
+[node name="Gashapon14" parent="GashaponManager" unique_id=665379543 instance=ExtResource("2_yat1u")]
+position = Vector2(86, 85)
+
+[node name="Gashapon15" parent="GashaponManager" unique_id=857315488 instance=ExtResource("2_yat1u")]
+position = Vector2(-35, -76)
+
+[node name="Gashapon16" parent="GashaponManager" unique_id=1107600171 instance=ExtResource("2_yat1u")]
+position = Vector2(90, 302)
+
+[node name="Gashapon17" parent="GashaponManager" unique_id=1264662250 instance=ExtResource("2_yat1u")]
+position = Vector2(-128, 234)
+
+[node name="Gashapon18" parent="GashaponManager" unique_id=737356047 instance=ExtResource("2_yat1u")]
+position = Vector2(128, -41)
+
+[node name="Gashapon19" parent="GashaponManager" unique_id=1763474555 instance=ExtResource("2_yat1u")]
+position = Vector2(-84, 131)
+
+[node name="Gashapon20" parent="GashaponManager" unique_id=579845884 instance=ExtResource("2_yat1u")]
+position = Vector2(227, 66)
+
+[node name="Gashapon21" parent="GashaponManager" unique_id=1969815859 instance=ExtResource("2_yat1u")]
+position = Vector2(86, 85)
+
+[node name="Gashapon22" parent="GashaponManager" unique_id=1404692339 instance=ExtResource("2_yat1u")]
+position = Vector2(90, 302)
+
+[node name="Gashapon23" parent="GashaponManager" unique_id=255078486 instance=ExtResource("2_yat1u")]
+position = Vector2(-128, 234)
+
+[node name="Gashapon24" parent="GashaponManager" unique_id=492803764 instance=ExtResource("2_yat1u")]
+position = Vector2(128, -41)
+
+[node name="Gashapon25" parent="GashaponManager" unique_id=413796473 instance=ExtResource("2_yat1u")]
+position = Vector2(-84, 131)
+
+[node name="Gashapon26" parent="GashaponManager" unique_id=1283169802 instance=ExtResource("2_yat1u")]
+position = Vector2(227, 66)
+
+[node name="Gashapon27" parent="GashaponManager" unique_id=909980820 instance=ExtResource("2_yat1u")]
+position = Vector2(86, 85)
+
+[node name="Gashapon28" parent="GashaponManager" unique_id=843561201 instance=ExtResource("2_yat1u")]
+position = Vector2(90, 302)
+
+[node name="Gashapon29" parent="GashaponManager" unique_id=1256597641 instance=ExtResource("2_yat1u")]
+position = Vector2(-128, 234)
+
+[node name="Gashapon30" parent="GashaponManager" unique_id=516202252 instance=ExtResource("2_yat1u")]
+position = Vector2(128, -41)
+
+[node name="Gashapon31" parent="GashaponManager" unique_id=154275376 instance=ExtResource("2_yat1u")]
+position = Vector2(-84, 131)
+
+[node name="Gashapon32" parent="GashaponManager" unique_id=674217055 instance=ExtResource("2_yat1u")]
+position = Vector2(227, 66)
+
+[node name="Gashapon33" parent="GashaponManager" unique_id=277732102 instance=ExtResource("2_yat1u")]
+position = Vector2(86, 85)
