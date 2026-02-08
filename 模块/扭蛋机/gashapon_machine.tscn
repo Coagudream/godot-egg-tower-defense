@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://xqq7x8vfg5s2"]
+
+[ext_resource type="Script" uid="uid://civkwo1faea0j" path="res://模块/扭蛋机/gashapon_machine.gd" id="1_6ocgt"]
+[ext_resource type="Texture2D" uid="uid://dcr17fmigfpmy" path="res://模块/扭蛋机/扭蛋机.svg" id="2_deeuj"]
+[ext_resource type="Shader" uid="uid://17wkuaka8r2h" path="res://着色器/line.gdshader" id="3_g5s1x"]
+[ext_resource type="Texture2D" uid="uid://b4uxf70lpd6wi" path="res://实体/扭蛋/图标/unknown.svg" id="4_ashue"]
+[ext_resource type="PackedScene" uid="uid://blyjeqis5conq" path="res://通用/旋钮/button.tscn" id="5_ashue"]
+[ext_resource type="Texture2D" uid="uid://dtpwguy6js310" path="res://通用/旋钮/旋钮.png" id="6_nxof5"]
+[ext_resource type="Texture2D" uid="uid://ddytx6uixifr3" path="res://通用/旋钮/旋钮2.png" id="7_yat1u"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_tsa8h"]
+bounce = 0.25
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8kse"]
+size = Vector2(3.0769234, 80.318306)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4y0jq"]
+size = Vector2(2.7586174, 93.2626)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_deeuj"]
+size = Vector2(3.1830254, 51.114056)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g5s1x"]
+size = Vector2(1.9098136, 69.071625)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ashue"]
+size = Vector2(16.233425, 3.8660471)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mwjeh"]
+size = Vector2(858.20886, 985.0745)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mwjeh"]
+shader = ExtResource("3_g5s1x")
+shader_parameter/frequency = 1.5
+shader_parameter/amplitude = 1000.0
+shader_parameter/speed = 10.0
+shader_parameter/direction = 1.0
+shader_parameter/color1 = Color(1, 1, 1, 1)
+shader_parameter/color2 = Color(0, 0, 0, 0.4392157)
+shader_parameter/opacity = 1.0
+
+[node name="GashaponMachine" type="Node2D" unique_id=707712087]
+script = ExtResource("1_6ocgt")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1357674982]
+scale = Vector2(9.425, 9.425)
+collision_mask = 2
+physics_material_override = SubResource("PhysicsMaterial_tsa8h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1513411833]
+position = Vector2(31.246683, -15.862066)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_u8kse")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1814442532]
+position = Vector2(-34.90716, -6.312993)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_4y0jq")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=119191453]
+position = Vector2(-10.702915, -51.352787)
+rotation = 1.5707964
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_deeuj")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=438021359]
+position = Vector2(-1.7506639, 23.342175)
+rotation = 1.5707964
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_g5s1x")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=614934715]
+position = Vector2(12.921087, -57.877975)
+rotation = 1.5707964
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_ashue")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=1618812167]
+position = Vector2(27.374008, -57.824932)
+rotation = 1.5707964
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_ashue")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1960198494]
+position = Vector2(-13, 420)
+
+[node name="GashaponGroup" type="Area2D" parent="." unique_id=827235335]
+position = Vector2(-9, -67)
+scale = Vector2(0.67, 0.67)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GashaponGroup" unique_id=586364136]
+position = Vector2(-17.164173, -97.01488)
+shape = SubResource("RectangleShape2D_mwjeh")
+
+[node name="GashaponMachineUI" type="Node2D" parent="." unique_id=1626279428]
+
+[node name="Sprite2D" type="Sprite2D" parent="GashaponMachineUI" unique_id=184461753]
+position = Vector2(-11.87, 0)
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("2_deeuj")
+metadata/_edit_lock_ = true
+
+[node name="Line2D" type="Line2D" parent="GashaponMachineUI" unique_id=1640071118]
+material = SubResource("ShaderMaterial_mwjeh")
+position = Vector2(-9, -67)
+scale = Vector2(0.67, 0.67)
+points = PackedVector2Array(-459.70148, 868.6567, 452.2388, 867.1641)
+width = 69.08
+texture = ExtResource("4_ashue")
+texture_mode = 1
+antialiased = true
+metadata/_edit_lock_ = true
+
+[node name="GashaponMachineUI2" type="Control" parent="." unique_id=1153695942]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RotationButtonX1" parent="GashaponMachineUI2" unique_id=1665183918 instance=ExtResource("5_ashue")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -238.0
+offset_top = 250.0
+offset_right = -142.0
+offset_bottom = 346.0
+grow_horizontal = 1
+grow_vertical = 1
+texture_button = ExtResource("6_nxof5")
+rotation_value = 180.0
+
+[node name="RotationButtonX5" parent="GashaponMachineUI2" unique_id=1336278858 instance=ExtResource("5_ashue")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -126.0
+offset_top = 250.0
+offset_right = -30.0
+offset_bottom = 346.0
+grow_horizontal = 1
+grow_vertical = 1
+texture_button = ExtResource("7_yat1u")
+rotation_value = 360.0

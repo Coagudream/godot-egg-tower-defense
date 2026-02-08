@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://ccihe0e5br0go"]
+
+[ext_resource type="Script" uid="uid://cmgo1jxfolx54" path="res://模块/传送带/conveyor_belt.gd" id="1_pagqd"]
+[ext_resource type="Texture2D" uid="uid://c28wmv287g54m" path="res://模块/传送带/34.png" id="2_dxu8t"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6ocgt"]
+distance = 3.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ocgt"]
+size = Vector2(50, 372)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(45.000015, 282.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1io2t"]
+size = Vector2(567, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(1244, 58)
+
+[node name="ConveyorBelt" type="Node2D" unique_id=1107836245]
+script = ExtResource("1_pagqd")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=552964885]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=196961157]
+shape = SubResource("WorldBoundaryShape2D_6ocgt")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=250721006]
+position = Vector2(150, -192)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_6ocgt")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D2" unique_id=2115265452]
+position = Vector2(-1718, -147)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="Impulse" type="Area2D" parent="." unique_id=1571912617]
+unique_name_in_owner = true
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Impulse" unique_id=1829007055]
+position = Vector2(-161.5, -35)
+shape = SubResource("RectangleShape2D_1io2t")
+
+[node name="Force" type="Area2D" parent="." unique_id=2124209472]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Force" unique_id=873208694]
+position = Vector2(-1071, -35)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="ConveyorBeltUI2" type="Control" parent="." unique_id=1731981513]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ColorRect" type="ColorRect" parent="ConveyorBeltUI2" unique_id=2083651535]
+z_index = 1
+layout_mode = 0
+offset_left = -1788.0
+offset_top = -5.0
+offset_right = 190.0
+offset_bottom = 17.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+color = Color(0.13725491, 0.12156863, 0.1254902, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="ConveyorBeltUI2" unique_id=2033095171]
+z_index = 1
+layout_mode = 0
+offset_left = -1879.0
+offset_top = -275.0
+offset_right = -1786.0
+offset_bottom = 55.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+color = Color(0.13725491, 0.12156863, 0.1254902, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="ConveyorBeltUI2" unique_id=750726497]
+z_index = 1
+layout_mode = 0
+offset_left = 289.0
+offset_top = -291.0
+offset_right = 382.0
+offset_bottom = 7.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+color = Color(0.13725491, 0.12156863, 0.1254902, 1)
+
+[node name="ConveyorBeltUI" type="Node2D" parent="." unique_id=1339787075]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="ConveyorBeltUI" unique_id=1122711415]
+z_index = 1
+position = Vector2(-795.00006, 1)
+scale = Vector2(13.146667, 2.3999999)
+texture = ExtResource("2_dxu8t")
+
+[connection signal="body_entered" from="Impulse" to="." method="_on_impulse_body_entered"]

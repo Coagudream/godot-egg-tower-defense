@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://qcjveegps2ap"]
+
+[ext_resource type="Script" uid="uid://nvsqilijxb5o" path="res://模块/扭蛋机/gashapon.gd" id="1_baqia"]
+[ext_resource type="Texture2D" uid="uid://b4uxf70lpd6wi" path="res://实体/扭蛋/图标/unknown.svg" id="2_baqia"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tsa8h"]
+radius = 40.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ohp7"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.771684, 0.77168405, 0.7716839, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.97285086, 0.64006585, 0.47124982, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[node name="Gashapon" type="RigidBody2D" unique_id=1673759620]
+collision_layer = 2
+collision_mask = 7
+mass = 0.7
+script = ExtResource("1_baqia")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1204728424]
+shape = SubResource("CircleShape2D_tsa8h")
+
+[node name="GashaponUI" type="CenterContainer" parent="." unique_id=336605312]
+custom_minimum_size = Vector2(60, 60)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="GashaponUI" unique_id=1535775281]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0ohp7")
+
+[node name="MarginContainer" type="MarginContainer" parent="GashaponUI" unique_id=1735349590]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 7
+
+[node name="Icon" type="TextureRect" parent="GashaponUI/MarginContainer" unique_id=408605612]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("2_baqia")
+expand_mode = 5
