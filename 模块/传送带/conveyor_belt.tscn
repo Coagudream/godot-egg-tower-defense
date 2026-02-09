@@ -13,13 +13,13 @@ size = Vector2(30, 314.00003)
 size = Vector2(8, 94.000015)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dxu8t"]
-size = Vector2(1222.5, 4)
+size = Vector2(1179.5, 4)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2qjqo"]
-size = Vector2(62.2, 5.657)
+size = Vector2(92.442245, 4.256306)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1io2t"]
-size = Vector2(614, 58)
+size = Vector2(620, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
 size = Vector2(1283, 88)
@@ -46,13 +46,13 @@ scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_0xm2m")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1416703146]
-position = Vector2(-1129.25, -98.00001)
+position = Vector2(-1150.75, -98.00001)
 scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_dxu8t")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1983496402]
-position = Vector2(-497.99997, -120)
-rotation = -0.7853982
+position = Vector2(-518.2942, -113.80836)
+rotation = -0.34906584
 scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_2qjqo")
 
@@ -62,16 +62,17 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Impulse" unique_id=1829007055]
-position = Vector2(-138, -35)
+position = Vector2(-141, -38)
 shape = SubResource("RectangleShape2D_1io2t")
 debug_color = Color(0.6905861, 0.33363682, 0.9255077, 0.41960785)
 
 [node name="Force" type="Area2D" parent="." unique_id=2124209472]
+unique_name_in_owner = true
 collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Force" unique_id=873208694]
-position = Vector2(-1090.5, -50)
+position = Vector2(-1102, -50)
 shape = SubResource("RectangleShape2D_h2yge")
 debug_color = Color(0.6905861, 0.33363682, 0.9255077, 0.41960785)
 
@@ -99,3 +100,4 @@ scale = Vector2(13.146667, 2.3999999)
 texture = ExtResource("2_dxu8t")
 
 [connection signal="body_entered" from="Impulse" to="." method="_on_impulse_body_entered"]
+[connection signal="body_entered" from="Force" to="." method="_on_force_body_entered"]

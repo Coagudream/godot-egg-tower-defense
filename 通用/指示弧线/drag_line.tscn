@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://duuak5wymxthk"]
+
+[ext_resource type="Script" uid="uid://c1v0yeu0wswd1" path="res://通用/指示弧线/drag_line.gd" id="1_38qc7"]
+[ext_resource type="Shader" uid="uid://17wkuaka8r2h" path="res://通用/指示弧线/line.gdshader" id="1_t4fic"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jkbps"]
+size = Vector2(16, 16)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a0jlo"]
+shader = ExtResource("1_t4fic")
+shader_parameter/frequency = 1.5
+shader_parameter/amplitude = 1000.0
+shader_parameter/speed = 10.0
+shader_parameter/direction = -1.0
+shader_parameter/color1 = Color(1, 1, 1, 0)
+shader_parameter/color2 = Color(0, 0, 0, 1)
+shader_parameter/opacity = 1.0
+
+[sub_resource type="Curve" id="Curve_6g1ub"]
+_data = [Vector2(0, 0.13137043), 0.0, 2.0326147, 0, 0, Vector2(0.7614379, 1), 0.0, 0.0, 0, 0, Vector2(0.9949367, 0.40619105), -5.7257586, 0.0, 0, 0]
+point_count = 3
+
+[node name="DragLine" type="Node2D" unique_id=31414782]
+script = ExtResource("1_38qc7")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1334947477]
+collision_layer = 16
+collision_mask = 8
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1338746900]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_jkbps")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=672574668]
+
+[node name="Line2D" type="Line2D" parent="CanvasLayer" unique_id=1360384177]
+material = SubResource("ShaderMaterial_a0jlo")
+width_curve = SubResource("Curve_6g1ub")
+texture_mode = 1

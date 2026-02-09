@@ -8,10 +8,10 @@ extends Node2D
 #TODO 不同的扭蛋机
 
 @onready var gashapon_area: Area2D = $GashaponArea
-@onready var marker_2d: Marker2D = $Marker2D
 @onready var rotation_button_x_1: RotationButton = $GashaponMachineUI2/RotationButtonX1
 @onready var rotation_button_x_5: RotationButton = $GashaponMachineUI2/RotationButtonX5
 @onready var gashapon_manager: Node2D = $GashaponManager
+@onready var marker_group: Node2D = $MarkerGroup
 
 
 var current_gasgapon:Array[Node2D]:
@@ -27,7 +27,7 @@ func start_random(count:int=1) -> void:
 	for i in count:
 		var random_gashapon:Gashapon = random_selection()
 		if random_gashapon:
-			random_gashapon.new_position = marker_2d.global_position
+			random_gashapon.new_position = random_position()
 
 ##返回选一个扭蛋
 func random_selection() -> Gashapon:
@@ -39,3 +39,16 @@ func random_selection() -> Gashapon:
 			return
 	new_current_gasgapon.shuffle()
 	return new_current_gasgapon.front()
+
+
+func random_position() -> Vector2:
+	var array_position:Array[Vector2]
+	var target_position:Vector2
+	
+	for positions:Marker2D in marker_group.get_children():
+		array_position.append(positions.global_position)
+	
+	array_position.shuffle()
+	target_position = array_position[1]
+	
+	return target_position

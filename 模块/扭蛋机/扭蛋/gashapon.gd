@@ -8,8 +8,13 @@ const UNIQUE = preload("uid://mcoeh1fspgae")
 
 @onready var icon: TextureRect = %Icon
 @onready var panel: Panel = $GashaponUI/Panel
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var gashapon_state_machine: GashaponStateMachine = $GashaponStateMachine
 @onready var rect_outline: TextureRect = $GashaponUI/RectOutline
+
+static var is_draging:bool = false
+
+var can_drag:bool = false
 
 
 ## 新的全局位置
@@ -27,21 +32,17 @@ func _ready() -> void:
 	gashapon_state_machine.set_all_state(self)
 
 
-
 func _on_margin_container_mouse_entered() -> void:
 	gashapon_state_machine.mouse_enter()
-	rect_outline.show.call_deferred()
-
 
 func _on_margin_container_mouse_exited() -> void:
 	gashapon_state_machine.mouse_exit()
-	rect_outline.hide.call_deferred()
-
-
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	gashapon_state_machine.on_inpot(event)
-	
+
+func _on_margin_container_gui_input(event: InputEvent) -> void:
+	gashapon_state_machine.on_gui_inpot(event)
 
 
 ##设置稀有度主题

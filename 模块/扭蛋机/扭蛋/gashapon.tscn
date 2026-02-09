@@ -104,5 +104,6 @@ script = ExtResource("9_wyx3f")
 state = 3
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="gui_input" from="GashaponUI/MarginContainer" to="." method="_on_margin_container_gui_input"]
 [connection signal="mouse_entered" from="GashaponUI/MarginContainer" to="." method="_on_margin_container_mouse_entered"]
 [connection signal="mouse_exited" from="GashaponUI/MarginContainer" to="." method="_on_margin_container_mouse_exited"]

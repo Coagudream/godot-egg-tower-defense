@@ -22,7 +22,7 @@ var max_value: float:
 
 var value: float:
 	set(v):
-		value = v
+		value = clampf(v,0,max_value)
 		if not is_node_ready():
 			await ready
 		var proportion:float = value/max_value * 0.68
@@ -51,5 +51,4 @@ func _on_panel_gui_input(event: InputEvent) -> void:
 			tween_scale.kill()
 		tween_scale = create_tween()
 		tween_scale.tween_property(group,"scale",Vector2(1.2,1.0),0.15).set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT)
-		tween_scale.tween_property(group,"scale",Vector2(1.0,1.02),0.07).set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT)
-		tween_scale.tween_property(group,"scale",Vector2(1.0,1.0),0.05).set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT)
+		tween_scale.tween_property(group,"scale",Vector2(1.0,1.0),0.07).set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT)

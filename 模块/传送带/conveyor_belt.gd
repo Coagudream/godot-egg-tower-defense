@@ -6,10 +6,15 @@ extends Node2D
 
 const F:float = 650.00
 
-
 func _on_impulse_body_entered(body: Node2D) -> void:
 	if body is Gashapon:
 		body.apply_impulse(Vector2.LEFT*F)
+
+
+func _on_force_body_entered(body: Node2D) -> void:
+	if body is Gashapon:
+		body.can_drag = true
+
 
 func _physics_process(delta: float) -> void:
 	for body in force.get_overlapping_bodies():

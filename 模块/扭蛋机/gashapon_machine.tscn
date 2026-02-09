@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://civkwo1faea0j" path="res://模块/扭蛋机/gashapon_machine.gd" id="1_6ocgt"]
 [ext_resource type="Texture2D" uid="uid://dcr17fmigfpmy" path="res://模块/扭蛋机/扭蛋机.svg" id="2_deeuj"]
 [ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋机/扭蛋/gashapon.tscn" id="2_yat1u"]
-[ext_resource type="Shader" uid="uid://17wkuaka8r2h" path="res://着色器/line.gdshader" id="3_g5s1x"]
+[ext_resource type="Shader" uid="uid://17wkuaka8r2h" path="res://通用/指示弧线/line.gdshader" id="3_g5s1x"]
 [ext_resource type="Texture2D" uid="uid://b4uxf70lpd6wi" path="res://实体/扭蛋/图标/unknown.svg" id="4_ashue"]
 [ext_resource type="PackedScene" uid="uid://blyjeqis5conq" path="res://通用/旋钮/button.tscn" id="5_ashue"]
 [ext_resource type="Texture2D" uid="uid://dtpwguy6js310" path="res://通用/旋钮/旋钮.png" id="6_nxof5"]
@@ -28,7 +28,7 @@ size = Vector2(14.000002, 639.00006)
 size = Vector2(99, 14.000016)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yat1u"]
-size = Vector2(186.00002, 3.9999986)
+size = Vector2(195.00003, 3.9999986)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mwjeh"]
 size = Vector2(858.20886, 985.0745)
@@ -86,13 +86,21 @@ scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_ashue")
 
 [node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=677374129]
-position = Vector2(-344, 318)
+position = Vector2(-344, 323)
 rotation = 1.5707964
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_yat1u")
 
-[node name="Marker2D" type="Marker2D" parent="." unique_id=1960198494]
+[node name="MarkerGroup" type="Node2D" parent="." unique_id=1015645620]
 position = Vector2(-13, 420)
+
+[node name="Marker2D" type="Marker2D" parent="MarkerGroup" unique_id=1960198494]
+
+[node name="Marker2D2" type="Marker2D" parent="MarkerGroup" unique_id=634579172]
+position = Vector2(49, 0)
+
+[node name="Marker2D3" type="Marker2D" parent="MarkerGroup" unique_id=441104559]
+position = Vector2(-58, 0)
 
 [node name="GashaponArea" type="Area2D" parent="." unique_id=827235335]
 position = Vector2(-9, -67)

@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://xqq7x8vfg5s2" path="res://模块/扭蛋机/gashapon_machine.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://ccihe0e5br0go" path="res://模块/传送带/conveyor_belt.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dorght7p2gwr7" path="res://通用/旋钮式指示器/ring_indicator.tscn" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://bs07q880ru4uv" path="res://通用/旋钮式指示器/heart.png" id="2_lquwl"]
 [ext_resource type="PackedScene" uid="uid://ckmqygy4l40gr" path="res://模块/战斗场/battle_field.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://duuak5wymxthk" path="res://通用/指示弧线/drag_line.tscn" id="6_7mycd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
 content_margin_left = 0.0
@@ -33,9 +35,9 @@ vertical = true
 
 [sub_resource type="Gradient" id="Gradient_pm25p"]
 offsets = PackedFloat32Array(0, 0.32012194, 0.6802974)
-colors = PackedColorArray(0.88291997, 4.4520943e-06, 8.663535e-07, 1, 0.9882353, 0.5686275, 0.4509804, 1, 0.7411765, 0.9764706, 0.87058824, 1)
+colors = PackedColorArray(0.88291997, 4.4520943e-06, 8.663535e-07, 1, 0.98148745, 0.49372095, 0.3575006, 1, 0.7411765, 0.9764706, 0.87058824, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_1bvp3"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7mycd"]
 resource_local_to_scene = true
 gradient = SubResource("Gradient_pm25p")
 
@@ -97,12 +99,12 @@ metadata/_edit_lock_ = true
 
 [node name="RingIndicatorLabel" parent="GameUI" unique_id=64882277 instance=ExtResource("2_1bvp3")]
 layout_mode = 0
-offset_left = 863.0
-offset_top = 807.0
-offset_right = 991.0
-offset_bottom = 933.0
-pivot_offset_ratio = Vector2(0.5, 0.5)
-gradient = SubResource("GradientTexture1D_1bvp3")
+offset_left = 911.0
+offset_top = 711.0
+offset_right = 1167.0
+offset_bottom = 965.0
+gradient = SubResource("GradientTexture1D_7mycd")
+texture = ExtResource("2_lquwl")
 
 [node name="World" type="Node2D" parent="." unique_id=573836698]
 
@@ -115,3 +117,5 @@ position = Vector2(1743, 1081)
 metadata/_edit_lock_ = true
 
 [node name="BattleField" parent="World" unique_id=1776831806 instance=ExtResource("3_h2yge")]
+
+[node name="DragLine" parent="World" unique_id=31414782 instance=ExtResource("6_7mycd")]

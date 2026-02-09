@@ -2,7 +2,8 @@ extends GashaponState
 
 
 func enter() -> void:
-	pass
+	target.rect_outline.hide.call_deferred()
+	
 func on_gui_inpot(_event:InputEvent) -> void:
 	pass
 	
@@ -13,7 +14,7 @@ func on_inpot(_event:InputEvent) -> void:
 	pass
 	
 func mouse_enter() -> void:
-	pass
+	transition_requested.emit(self,GashaponState.states.SELECTED)
 
 func mouse_exit() -> void:
 	pass

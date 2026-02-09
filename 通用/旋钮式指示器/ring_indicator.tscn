@@ -38,10 +38,10 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.9758553, 0.45276767, 0.30618587, 1)
 border_blend = true
-corner_radius_top_left = 35
-corner_radius_top_right = 35
-corner_radius_bottom_right = 35
-corner_radius_bottom_left = 35
+corner_radius_top_left = 70
+corner_radius_top_right = 70
+corner_radius_bottom_right = 70
+corner_radius_bottom_left = 70
 shadow_color = Color(0.9882353, 0.5686275, 0.4509804, 0.32156864)
 shadow_size = 3
 
@@ -57,8 +57,9 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
 [node name="RingIndicatorLabel" type="VBoxContainer" unique_id=64882277]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 256.0
+offset_bottom = 256.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_constants/separation = -34
 script = ExtResource("1_hsuow")
 gradient = SubResource("GradientTexture1D_5mtng")
@@ -69,7 +70,7 @@ layout_mode = 2
 [node name="ColorRect" type="ColorRect" parent="RingIndicator" unique_id=380267013]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_6j8wx")
-custom_minimum_size = Vector2(128, 128)
+custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 mouse_filter = 2
 
@@ -79,7 +80,7 @@ mouse_filter = 2
 
 [node name="Panel" type="Panel" parent="RingIndicator/Group" unique_id=1073865112]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(70, 70)
+custom_minimum_size = Vector2(140, 140)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_3jdre")
 
@@ -90,16 +91,16 @@ anchor_left = 0.5
 anchor_top = 0.1
 anchor_right = 0.5
 anchor_bottom = 0.1
-offset_left = -2.0
-offset_top = 5.0
-offset_right = 8.0
-offset_bottom = 9.0
+offset_left = -4.0
+offset_top = 10.0
+offset_right = 16.0
+offset_bottom = 18.0
 rotation = -1.5707964
 theme_override_styles/panel = SubResource("StyleBoxFlat_5mtng")
 
 [node name="TextureRect" type="TextureRect" parent="RingIndicator/Group" unique_id=842511396]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(48, 48)
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("4_nawvf")
@@ -108,32 +109,35 @@ expand_mode = 1
 [node name="HBoxContainer" type="Control" parent="." unique_id=334726708]
 custom_minimum_size = Vector2(128, 32)
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="MinValue" type="Label" parent="HBoxContainer" unique_id=487788025]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
-offset_left = 1.0
-offset_top = -4.0
-offset_right = -120.0
-offset_bottom = 10.0
+offset_left = 6.0
+offset_top = -40.0
+offset_right = -238.0
+offset_bottom = -12.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 20
 text = "0"
 
 [node name="CurrentValue" type="Label" parent="HBoxContainer" unique_id=566475004]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 1.0
-offset_left = 47.0
-offset_top = 2.0
-offset_right = -48.0
-offset_bottom = 29.0
+anchor_top = -0.441
+anchor_right = 0.989
+anchor_bottom = -0.441
+offset_left = 48.0
+offset_top = -11.006
+offset_right = -44.184006
+offset_bottom = 43.994
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 40
 text = "100"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -142,12 +146,12 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.99200004
-offset_left = 119.0
-offset_top = -4.0
-offset_right = 10.023994
-offset_bottom = 10.0
+offset_left = 236.0
+offset_top = -39.0
+offset_right = 33.04799
+offset_bottom = -11.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 20
 text = "233"
 
 [connection signal="gui_input" from="RingIndicator/Group/Panel" to="." method="_on_panel_gui_input"]

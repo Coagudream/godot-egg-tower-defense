@@ -7,7 +7,7 @@
 [sub_resource type="Gradient" id="Gradient_jh3oi"]
 interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.025, 0.975)
-colors = PackedColorArray(0, 0, 0, 1, 0.557753, 0.5577531, 0.5577531, 1, 0, 0, 0, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.9758037, 0.97774297, 0.73173636, 1, 0, 0, 0, 1)
 metadata/_snap_enabled = true
 metadata/_snap_count = 40
 
@@ -88,4 +88,25 @@ position = Vector2(159, -444.49988)
 [node name="GashaponManger" type="Node2D" parent="." unique_id=693173302]
 
 [node name="GashaponPos" parent="GashaponManger" unique_id=550588782 instance=ExtResource("3_02dre")]
-position = Vector2(196, 865)
+position = Vector2(196, 852)
+
+[node name="GashaponPos2" parent="GashaponManger" unique_id=488189101 instance=ExtResource("3_02dre")]
+position = Vector2(518.5, 852)
+
+[node name="GashaponPos8" parent="GashaponManger" unique_id=1380923166 instance=ExtResource("3_02dre")]
+position = Vector2(518.5, 941)
+
+[node name="GashaponPos3" parent="GashaponManger" unique_id=199974258 instance=ExtResource("3_02dre")]
+position = Vector2(733.5, 852)
+
+[node name="GashaponPos4" parent="GashaponManger" unique_id=1829282105 instance=ExtResource("3_02dre")]
+position = Vector2(626, 852)
+
+[node name="GashaponPos5" parent="GashaponManger" unique_id=1417573363 instance=ExtResource("3_02dre")]
+position = Vector2(411, 852)
+
+[node name="GashaponPos7" parent="GashaponManger" unique_id=1311495904 instance=ExtResource("3_02dre")]
+position = Vector2(411, 941)
+
+[node name="GashaponPos6" parent="GashaponManger" unique_id=1057378624 instance=ExtResource("3_02dre")]
+position = Vector2(303.5, 852)

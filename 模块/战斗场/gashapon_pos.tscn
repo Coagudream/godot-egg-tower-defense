@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c3aeney71ovs6"]
 
 [ext_resource type="Script" uid="uid://ctsfhnpt121y" path="res://模块/战斗场/gashapon_pos.gd" id="1_eydqg"]
+[ext_resource type="Texture2D" uid="uid://cuc1ebm3qwrla" path="res://实体/扭蛋/图标/fighting.svg" id="2_7686i"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_glioy"]
 radius = 31.06445
@@ -10,7 +11,7 @@ content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
+bg_color = Color(1, 1, 1, 0.23529412)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -19,28 +20,36 @@ corner_radius_top_left = 36
 corner_radius_top_right = 36
 corner_radius_bottom_right = 36
 corner_radius_bottom_left = 36
-corner_detail = 5
+shadow_color = Color(0, 0, 0, 0.2509804)
+shadow_size = 4
 
 [node name="GashaponPos" type="Node2D" unique_id=550588782]
 script = ExtResource("1_eydqg")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1135680637]
+collision_layer = 8
+collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1805716471]
 shape = SubResource("CircleShape2D_glioy")
 
-[node name="Panel" type="Panel" parent="." unique_id=70596169]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1362686498]
 custom_minimum_size = Vector2(72, 72)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
 offset_left = -36.0
 offset_top = -36.0
-offset_right = 36.0
-offset_bottom = 36.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_right = 4.0
+offset_bottom = 4.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_02dre")
+
+[node name="CenterContainer" type="CenterContainer" parent="PanelContainer" unique_id=1231694703]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="PanelContainer/CenterContainer" unique_id=409450279]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+texture = ExtResource("2_7686i")
+expand_mode = 1
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
