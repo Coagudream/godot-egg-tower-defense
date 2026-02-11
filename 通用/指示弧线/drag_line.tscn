@@ -33,9 +33,7 @@ monitorable = false
 position = Vector2(8, 8)
 shape = SubResource("RectangleShape2D_jkbps")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=672574668]
-
-[node name="Line2D" type="Line2D" parent="CanvasLayer" unique_id=1360384177]
+[node name="Line2D" type="Line2D" parent="." unique_id=1360384177]
 material = SubResource("ShaderMaterial_a0jlo")
 width_curve = SubResource("Curve_6g1ub")
 texture_mode = 1

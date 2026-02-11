@@ -1,11 +1,22 @@
 [gd_scene format=3 uid="uid://da7rlhrsmb1ja"]
 
+[ext_resource type="Shader" uid="uid://b4ybo7mxg2lbc" path="res://着色器/back_ground.gdshader" id="1_5vw27"]
 [ext_resource type="PackedScene" uid="uid://xqq7x8vfg5s2" path="res://模块/扭蛋机/gashapon_machine.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://ccihe0e5br0go" path="res://模块/传送带/conveyor_belt.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dorght7p2gwr7" path="res://通用/旋钮式指示器/ring_indicator.tscn" id="2_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://bs07q880ru4uv" path="res://通用/旋钮式指示器/heart.png" id="2_lquwl"]
 [ext_resource type="PackedScene" uid="uid://ckmqygy4l40gr" path="res://模块/战斗场/battle_field.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://duuak5wymxthk" path="res://通用/指示弧线/drag_line.tscn" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://c0cvo3qahegub" path="res://camera_2d.gd" id="7_272bh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kek77"]
+shader = ExtResource("1_5vw27")
+shader_parameter/color_one = Color(0.70131457, 0.70131457, 0.70131457, 1)
+shader_parameter/color_two = Color(1, 1, 0.8509804, 1)
+shader_parameter/angle = 45.0
+shader_parameter/line_count = 850.0
+shader_parameter/speed = 10.0
+shader_parameter/blur = 0.1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
 content_margin_left = 0.0
@@ -15,10 +26,12 @@ content_margin_bottom = 0.0
 bg_color = Color(1, 1, 0.8509804, 1)
 border_width_left = 8
 border_width_right = 8
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_size = 52
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_h2yge"]
 color = Color(0.5, 0.5, 0.5, 1)
@@ -37,7 +50,7 @@ vertical = true
 offsets = PackedFloat32Array(0, 0.32012194, 0.6802974)
 colors = PackedColorArray(0.88291997, 4.4520943e-06, 8.663535e-07, 1, 0.98148745, 0.49372095, 0.3575006, 1, 0.7411765, 0.9764706, 0.87058824, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_7mycd"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5vw27"]
 resource_local_to_scene = true
 gradient = SubResource("Gradient_pm25p")
 
@@ -51,6 +64,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="BackGround" unique_id=1837221416]
+material = SubResource("ShaderMaterial_kek77")
+layout_mode = 0
+offset_left = -1487.0
+offset_top = -1648.0
+offset_right = 3513.0
+offset_bottom = 2852.0
 
 [node name="Panel" type="Panel" parent="BackGround" unique_id=261961814]
 layout_mode = 1
@@ -103,7 +124,7 @@ offset_left = 911.0
 offset_top = 711.0
 offset_right = 1167.0
 offset_bottom = 965.0
-gradient = SubResource("GradientTexture1D_7mycd")
+gradient = SubResource("GradientTexture1D_5vw27")
 texture = ExtResource("2_lquwl")
 
 [node name="World" type="Node2D" parent="." unique_id=573836698]
@@ -119,3 +140,10 @@ metadata/_edit_lock_ = true
 [node name="BattleField" parent="World" unique_id=1776831806 instance=ExtResource("3_h2yge")]
 
 [node name="DragLine" parent="World" unique_id=31414782 instance=ExtResource("6_7mycd")]
+
+[node name="Camera" type="Node2D" parent="." unique_id=823175449]
+position = Vector2(952, 541)
+
+[node name="Camera2D" type="Camera2D" parent="Camera" unique_id=2015882978]
+script = ExtResource("7_272bh")
+sensitivity = 0.15

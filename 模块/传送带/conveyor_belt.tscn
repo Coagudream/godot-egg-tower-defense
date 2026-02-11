@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://ccihe0e5br0go"]
 
 [ext_resource type="Script" uid="uid://cmgo1jxfolx54" path="res://模块/传送带/conveyor_belt.gd" id="1_pagqd"]
-[ext_resource type="Texture2D" uid="uid://c28wmv287g54m" path="res://模块/传送带/34.png" id="2_dxu8t"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6ocgt"]
 distance = 3.0
@@ -83,21 +82,12 @@ anchors_preset = 0
 [node name="ColorRect" type="ColorRect" parent="ConveyorBeltUI2" unique_id=2083651535]
 z_index = 1
 layout_mode = 0
-offset_left = -1788.0
+offset_left = -1743.0
 offset_top = -5.0
-offset_right = 190.0
+offset_right = 177.0
 offset_bottom = 17.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 color = Color(0.13725491, 0.12156863, 0.1254902, 1)
-
-[node name="ConveyorBeltUI" type="Node2D" parent="." unique_id=1339787075]
-visible = false
-
-[node name="Sprite2D" type="Sprite2D" parent="ConveyorBeltUI" unique_id=1122711415]
-z_index = 1
-position = Vector2(-795.00006, 1)
-scale = Vector2(13.146667, 2.3999999)
-texture = ExtResource("2_dxu8t")
 
 [connection signal="body_entered" from="Impulse" to="." method="_on_impulse_body_entered"]
 [connection signal="body_entered" from="Force" to="." method="_on_force_body_entered"]

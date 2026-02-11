@@ -4,8 +4,8 @@ extends Node2D
 const ARC_POINTS := 15
 
 @onready var area_2d: Area2D = $Area2D
-@onready var line_2d: Line2D = $CanvasLayer/Line2D
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
+@onready var line_2d: Line2D = $Line2D
 
 
 var targeting := false
