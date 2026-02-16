@@ -11,8 +11,8 @@ func on_gui_inpot(event:InputEvent) -> void:
 
 func exit() -> void:
 	Events.gashapon_grag_end.emit(target)
-	
-	
+
+
 func on_inpot(_event:InputEvent) -> void:
 	pass
 	

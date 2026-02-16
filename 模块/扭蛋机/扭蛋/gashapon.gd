@@ -11,6 +11,7 @@ const UNIQUE = preload("uid://mcoeh1fspgae")
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var gashapon_state_machine: GashaponStateMachine = $GashaponStateMachine
 @onready var rect_outline: TextureRect = $GashaponUI/RectOutline
+@onready var shadow: Panel = $Shadow
 
 static var is_draging:bool = false
 
@@ -65,3 +66,10 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		# 直接设置物理状态的位置，不会被覆盖
 		state.transform.origin = new_position  # 新的全局位置
 		new_position = Vector2.ZERO
+
+
+func  _physics_process(_delta: float) -> void:
+	shadow.rotation =- self.rotation
+
+func die() -> void:
+	queue_free()

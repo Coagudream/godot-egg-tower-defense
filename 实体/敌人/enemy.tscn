@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bubxxrufj3o88"]
+
+[ext_resource type="Script" uid="uid://rfqmd6urnqe0" path="res://实体/敌人/enemy.gd" id="1_6bxoh"]
+[ext_resource type="Texture2D" uid="uid://c1aiavcsf5ll5" path="res://模块/战斗场/放置区/敌人1.png" id="1_p2588"]
+[ext_resource type="Script" uid="uid://b82f2h3l2bt2j" path="res://通用/属性组件/health_component.gd" id="3_d7b3f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6bxoh"]
+radius = 37.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=163225695]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_6bxoh")
+metadata/_custom_type_script = "uid://c5qpdmvd63ugb"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=943283105]
+shape = SubResource("CircleShape2D_6bxoh")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1151887367]
+texture = ExtResource("1_p2588")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1168359029]
+script = ExtResource("3_d7b3f")
+metadata/_custom_type_script = "uid://b82f2h3l2bt2j"

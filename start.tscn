@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://cf1ox85l8m1x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1svla"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 0.8509804, 1)
+border_width_left = 25
+border_width_top = 25
+border_width_right = 25
+border_width_bottom = 25
+corner_radius_top_left = 80
+corner_radius_top_right = 80
+corner_radius_bottom_right = 80
+corner_radius_bottom_left = 80
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ots34"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="Start" type="Control" unique_id=365551337]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=769845445]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1svla")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1428235626]
+layout_mode = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 167
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 80
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1431726770]
+layout_mode = 2
+theme_override_constants/separation = 345
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1445517306]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 187
+text = "游戏标题占位符"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1939458394]
+layout_mode = 2
+theme_override_constants/separation = 134
+alignment = 1
+
+[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1670468899]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ots34")
+
+[node name="Button2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1460301189]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ots34")
+
+[node name="Button3" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=386383918]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ots34")
+
+[node name="Button4" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1549443659]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ots34")

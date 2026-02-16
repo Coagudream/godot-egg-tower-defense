@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dx0nmesx1vxr"]
+
+[ext_resource type="Script" uid="uid://dololncn63lq0" path="res://模块/战斗场/放置区/gashapon_area.gd" id="1_b0qk3"]
+[ext_resource type="Script" uid="uid://c0ukfjrnx577d" path="res://模块/战斗场/放置区/direction_selection_manager.gd" id="2_so2g7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qtf0y"]
+size = Vector2(1220, 103)
+
+[sub_resource type="Gradient" id="Gradient_qtf0y"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 1, 1, 0.45882353)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nxlbk"]
+gradient = SubResource("Gradient_qtf0y")
+width = 819
+height = 103
+
+[node name="GashaponArea" type="Area2D" unique_id=389472541]
+collision_layer = 8
+collision_mask = 16
+script = ExtResource("1_b0qk3")
+metadata/_custom_type_script = "uid://cburu6b4ckehs"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2068852673]
+position = Vector2(0, 438.5)
+shape = SubResource("RectangleShape2D_qtf0y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1256036121]
+position = Vector2(-9.179115e-06, 438.25)
+scale = Vector2(1.4896215, 1.0048543)
+texture = SubResource("GradientTexture2D_nxlbk")
+
+[node name="DirectionSelectionManager" type="Node2D" parent="." unique_id=1738591364]
+position = Vector2(0, 438.5)
+script = ExtResource("2_so2g7")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="input_event" from="." to="." method="_on_input_event"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dv15v3f0f8brv"
-path="res://.godot/imported/位图.png-1d1f42aad8949146d57c7c0d8a048c88.ctex"
+uid="uid://cuc1ebm3qwrla"
+path="res://.godot/imported/sword.svg-b8ba6030ac4f0d5deb6791dff474e8a7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://模块/战斗场/位图.png"
-dest_files=["res://.godot/imported/位图.png-1d1f42aad8949146d57c7c0d8a048c88.ctex"]
+source_file="res://实体/扭蛋/具体/sword.svg"
+dest_files=["res://.godot/imported/sword.svg-b8ba6030ac4f0d5deb6791dff474e8a7.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=2.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

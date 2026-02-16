@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://dr33ifvv6wys8"]
+
+[ext_resource type="Script" uid="uid://b20oydsicctga" path="res://模块/界面背景/world_ui.gd" id="1_b46ci"]
+[ext_resource type="PackedScene" uid="uid://bpohs4y1fokpr" path="res://模块/界面背景/game_ui_1.tscn" id="2_b46ci"]
+[ext_resource type="PackedScene" uid="uid://c5lintltlm2kl" path="res://通用/squishy_toggle/squishy_toggle.tscn" id="4_xvdnk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvdnk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kek77"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 0.8509804, 1)
+border_width_bottom = 8
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+expand_margin_bottom = 8.0
+shadow_size = 17
+shadow_offset = Vector2(-4, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dg77c"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 0.8509804, 1)
+border_width_right = 15
+shadow_size = 8
+shadow_offset = Vector2(4, -8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c57u"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 0.8509804, 1)
+border_width_bottom = 8
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+expand_margin_bottom = 8.0
+shadow_size = 17
+shadow_offset = Vector2(-17, 0)
+
+[node name="WorldUI" type="Control" unique_id=960402173]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_b46ci")
+
+[node name="Control" type="Control" parent="." unique_id=1620823744]
+anchors_preset = 0
+
+[node name="Mark" type="Panel" parent="Control" unique_id=1774964198]
+clip_children = 1
+z_index = 1
+layout_mode = 0
+offset_left = 130.0
+offset_right = 1351.0
+offset_bottom = 981.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xvdnk")
+
+[node name="GameUI1" parent="Control/Mark" unique_id=1839957067 instance=ExtResource("2_b46ci")]
+layout_mode = 0
+offset_left = 1220.0
+offset_right = 3009.9993
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="Control" unique_id=1831667032]
+z_index = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1351.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kek77")
+
+[node name="Panel4" type="Panel" parent="Control" unique_id=100254076]
+z_index = 1
+layout_mode = 1
+offset_right = 131.0
+offset_bottom = 981.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dg77c")
+
+[node name="Panel2" type="Panel" parent="Control" unique_id=129638371]
+z_index = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = 981.0
+offset_right = 1353.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4c57u")
+
+[node name="GameUI2" type="Control" parent="." unique_id=383927387]
+z_index = 1
+layout_mode = 1
+anchors_preset = 0
+
+[node name="CheckButton" parent="GameUI2" unique_id=687197609 instance=ExtResource("4_xvdnk")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.9999995
+offset_right = 318.0
+offset_bottom = 175.0
+scale = Vector2(0.35, 0.35)

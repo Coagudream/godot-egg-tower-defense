@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c1v0yeu0wswd1" path="res://通用/指示弧线/drag_line.gd" id="1_38qc7"]
 [ext_resource type="Shader" uid="uid://17wkuaka8r2h" path="res://通用/指示弧线/line.gdshader" id="1_t4fic"]
+[ext_resource type="Script" uid="uid://cg4muglt6fv71" path="res://通用/指示弧线/area_2d.gd" id="2_g1v03"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jkbps"]
 size = Vector2(16, 16)
@@ -21,13 +22,16 @@ _data = [Vector2(0, 0.13137043), 0.0, 2.0326147, 0, 0, Vector2(0.7614379, 1), 0.
 point_count = 3
 
 [node name="DragLine" type="Node2D" unique_id=31414782]
+z_index = 99
 script = ExtResource("1_38qc7")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1334947477]
+[node name="Area2D" type="Area2D" parent="." unique_id=1199926321]
 collision_layer = 16
 collision_mask = 8
 monitoring = false
 monitorable = false
+script = ExtResource("2_g1v03")
+metadata/_custom_type_script = "uid://cburu6b4ckehs"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1338746900]
 position = Vector2(8, 8)

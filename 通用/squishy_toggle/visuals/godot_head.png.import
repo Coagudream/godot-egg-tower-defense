@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c28wmv287g54m"
-path="res://.godot/imported/34.png-28b606c1eb5b59bc177ed7c336494503.ctex"
+uid="uid://bvbsmc8whinmv"
+path="res://.godot/imported/godot_head.png-0f873ef4f5e712d472906e883a880df6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://模块/传送带/34.png"
-dest_files=["res://.godot/imported/34.png-28b606c1eb5b59bc177ed7c336494503.ctex"]
+source_file="res://通用/squishy_toggle/visuals/godot_head.png"
+dest_files=["res://.godot/imported/godot_head.png-0f873ef4f5e712d472906e883a880df6.ctex"]
 
 [params]
 

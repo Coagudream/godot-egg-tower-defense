@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://ccihe0e5br0go"]
 
 [ext_resource type="Script" uid="uid://cmgo1jxfolx54" path="res://模块/传送带/conveyor_belt.gd" id="1_pagqd"]
+[ext_resource type="Script" uid="uid://busd3yfk5p1mx" path="res://addons/godot-rapier2d/custom_nodes/rapier_static_body_2d.gd" id="2_dxu8t"]
+[ext_resource type="Script" uid="uid://cburu6b4ckehs" path="res://addons/godot-rapier2d/custom_nodes/rapier_area_2d.gd" id="3_2qjqo"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6ocgt"]
 distance = 3.0
@@ -12,24 +14,27 @@ size = Vector2(30, 314.00003)
 size = Vector2(8, 94.000015)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dxu8t"]
-size = Vector2(1179.5, 4)
+size = Vector2(1307.7501, 4)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2qjqo"]
-size = Vector2(92.442245, 4.256306)
+size = Vector2(67.989, 4.6249437)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1io2t"]
 size = Vector2(620, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
-size = Vector2(1283, 88)
+size = Vector2(1282.5, 88)
 
 [node name="ConveyorBelt" type="Node2D" unique_id=1107836245]
+z_index = 2
 script = ExtResource("1_pagqd")
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=552964885]
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1376709982]
 collision_layer = 4
 collision_mask = 2
 collision_priority = 3.0
+script = ExtResource("2_dxu8t")
+metadata/_custom_type_script = "uid://busd3yfk5p1mx"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=196961157]
 shape = SubResource("WorldBoundaryShape2D_6ocgt")
@@ -45,49 +50,39 @@ scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_0xm2m")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1416703146]
-position = Vector2(-1150.75, -98.00001)
+position = Vector2(-1089.125, -98.00001)
 scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_dxu8t")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1983496402]
-position = Vector2(-518.2942, -113.80836)
-rotation = -0.34906584
-scale = Vector2(0.9999998, 0.9999998)
+position = Vector2(-407.16476, -118.21518)
+rotation = -0.6422811
+scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_2qjqo")
 
-[node name="Impulse" type="Area2D" parent="." unique_id=1571912617]
+[node name="Impulse" type="Area2D" parent="." unique_id=242921629]
 unique_name_in_owner = true
 collision_layer = 4
 collision_mask = 2
+script = ExtResource("3_2qjqo")
+metadata/_custom_type_script = "uid://cburu6b4ckehs"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Impulse" unique_id=1829007055]
 position = Vector2(-141, -38)
 shape = SubResource("RectangleShape2D_1io2t")
 debug_color = Color(0.6905861, 0.33363682, 0.9255077, 0.41960785)
 
-[node name="Force" type="Area2D" parent="." unique_id=2124209472]
+[node name="Force" type="Area2D" parent="." unique_id=1800350308]
 unique_name_in_owner = true
 collision_layer = 4
 collision_mask = 2
+script = ExtResource("3_2qjqo")
+metadata/_custom_type_script = "uid://cburu6b4ckehs"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Force" unique_id=873208694]
-position = Vector2(-1102, -50)
+position = Vector2(-1101.75, -50)
 shape = SubResource("RectangleShape2D_h2yge")
 debug_color = Color(0.6905861, 0.33363682, 0.9255077, 0.41960785)
-
-[node name="ConveyorBeltUI2" type="Control" parent="." unique_id=1731981513]
-layout_mode = 3
-anchors_preset = 0
-
-[node name="ColorRect" type="ColorRect" parent="ConveyorBeltUI2" unique_id=2083651535]
-z_index = 1
-layout_mode = 0
-offset_left = -1743.0
-offset_top = -5.0
-offset_right = 177.0
-offset_bottom = 17.0
-pivot_offset_ratio = Vector2(0.5, 0.5)
-color = Color(0.13725491, 0.12156863, 0.1254902, 1)
 
 [connection signal="body_entered" from="Impulse" to="." method="_on_impulse_body_entered"]
 [connection signal="body_entered" from="Force" to="." method="_on_force_body_entered"]

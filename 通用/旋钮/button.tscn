@@ -14,6 +14,8 @@ corner_radius_top_left = 48
 corner_radius_top_right = 48
 corner_radius_bottom_right = 48
 corner_radius_bottom_left = 48
+shadow_size = 1
+shadow_offset = Vector2(-5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwjeh"]
 bg_color = Color(0, 0, 0, 1)

@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://bpohs4y1fokpr"]
+
+[ext_resource type="PackedScene" uid="uid://dorght7p2gwr7" path="res://通用/旋钮式指示器/ring_indicator.tscn" id="1_wljf6"]
+[ext_resource type="Texture2D" uid="uid://bs07q880ru4uv" path="res://通用/旋钮式指示器/heart.png" id="2_wrm20"]
+[ext_resource type="Shader" uid="uid://0r7q84enm75" path="res://着色器/2D_dashed_rounded_corner_rect_outline.gdshader" id="3_wrm20"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efxa6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 0.8509804, 1)
+border_width_left = 15
+shadow_size = 8
+shadow_offset = Vector2(-4, -8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wljf6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.83425945, 0.8931859, 0.882173, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_size = 1
+shadow_offset = Vector2(-10, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wrm20"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.5163938, 0.5163938, 0.5163937, 0.6)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="Gradient" id="Gradient_pm25p"]
+offsets = PackedFloat32Array(0, 0.32012194, 0.6802974)
+colors = PackedColorArray(0.88291997, 4.4520943e-06, 8.663535e-07, 1, 0.98148745, 0.49372095, 0.3575006, 1, 0.7411765, 0.9764706, 0.87058824, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wrm20"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_pm25p")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s6gpn"]
+shader = ExtResource("3_wrm20")
+shader_parameter/radius = 3.0000001425
+shader_parameter/thickness = 1.0000000475
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/dash_count = 10.0
+shader_parameter/dash_ratio = 0.5
+shader_parameter/speed = 2.0
+
+[sub_resource type="Gradient" id="Gradient_wrm20"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cnxc4"]
+gradient = SubResource("Gradient_wrm20")
+
+[node name="GameUI1" type="Panel" unique_id=1839957067]
+offset_right = 1790.0002
+offset_bottom = 981.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_efxa6")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1065140274]
+custom_minimum_size = Vector2(280, 300)
+layout_mode = 0
+offset_left = 56.0
+offset_top = 56.0
+offset_right = 352.0
+offset_bottom = 356.00012
+theme_override_styles/panel = SubResource("StyleBoxFlat_wljf6")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1958315949]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Panel" type="Panel" parent="PanelContainer/MarginContainer" unique_id=907213752]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wrm20")
+
+[node name="RingIndicatorLabel" parent="PanelContainer/MarginContainer" unique_id=64882277 instance=ExtResource("1_wljf6")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+gradient = SubResource("GradientTexture1D_wrm20")
+texture = ExtResource("2_wrm20")
+
+[node name="RectOutline" type="TextureRect" parent="PanelContainer" unique_id=11462563]
+visible = false
+material = SubResource("ShaderMaterial_s6gpn")
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_cnxc4")

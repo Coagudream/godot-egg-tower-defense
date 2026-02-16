@@ -9,7 +9,10 @@ const ARC_POINTS := 15
 
 
 var targeting := false
-var current_gashapon :Gashapon
+var current_gashapon :Gashapon:
+	set(v):
+		current_gashapon = v
+		area_2d.current_gashapon = current_gashapon
 
 func _ready() -> void:
 	#开始和结束的信号
@@ -25,7 +28,11 @@ func _process(_delta: float) -> void:
 
 func _get_points() -> Array:
 	var points :Array = []
-	var start = current_gashapon.global_position
+	var start :Vector2
+	if not current_gashapon:
+		_on_card_aim_ended(null)
+		return []
+	start = current_gashapon.global_position
 	var target :Vector2 = get_local_mouse_position()
 	var distance :Vector2 = (target - start)
 	
@@ -48,13 +55,17 @@ func _on_card_aim_started(gashapon:Gashapon) -> void:
 	area_2d.monitorable = true
 	current_gashapon = gashapon
 	current_gashapon.is_draging =  true
+	
 
 
 func _on_card_aim_ended(_gashapon:Gashapon) -> void:
+	if not current_gashapon:
+		return
 	targeting = false
 	line_2d.clear_points()
 	area_2d.position = Vector2.ZERO
 	area_2d.monitoring = false
 	area_2d.monitorable = false
 	current_gashapon.is_draging = false
+	await get_tree().create_timer(0.02).timeout
 	current_gashapon = null

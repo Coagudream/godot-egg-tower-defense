@@ -66,6 +66,7 @@ gradient = SubResource("GradientTexture1D_5mtng")
 
 [node name="RingIndicator" type="CenterContainer" parent="." unique_id=405196615]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ColorRect" type="ColorRect" parent="RingIndicator" unique_id=380267013]
 unique_name_in_owner = true
@@ -82,6 +83,7 @@ mouse_filter = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(140, 140)
 layout_mode = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_3jdre")
 
 [node name="Panel" type="Panel" parent="RingIndicator/Group/Panel" unique_id=1865222678]
@@ -96,6 +98,7 @@ offset_top = 10.0
 offset_right = 16.0
 offset_bottom = 18.0
 rotation = -1.5707964
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_5mtng")
 
 [node name="TextureRect" type="TextureRect" parent="RingIndicator/Group" unique_id=842511396]
@@ -110,15 +113,16 @@ expand_mode = 1
 custom_minimum_size = Vector2(128, 32)
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 
 [node name="MinValue" type="Label" parent="HBoxContainer" unique_id=487788025]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
-offset_left = 6.0
-offset_top = -40.0
-offset_right = -238.0
-offset_bottom = -12.0
+offset_left = 19.0
+offset_top = -36.0
+offset_right = -225.0
+offset_bottom = -8.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
@@ -146,10 +150,10 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.99200004
-offset_left = 236.0
-offset_top = -39.0
-offset_right = 33.04799
-offset_bottom = -11.0
+offset_left = 212.0
+offset_top = -35.0
+offset_right = 9.047989
+offset_bottom = -7.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "233"
