@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://0d5kq8vmmxgx"]
+
+[ext_resource type="Script" uid="uid://c4bbiauppk6kf" path="res://通用/程序性动画/test_2.gd" id="1_yrb4f"]
+[ext_resource type="PackedScene" uid="uid://cva6s3ffprakk" path="res://通用/程序性动画/point.tscn" id="2_k7glv"]
+[ext_resource type="Script" uid="uid://bns078li5r5kq" path="res://通用/程序性动画/line.gd" id="3_etlhb"]
+[ext_resource type="Script" uid="uid://b2qvvo0niurjm" path="res://通用/程序性动画/line_2.gd" id="5_pt0bp"]
+
+[sub_resource type="Gradient" id="Gradient_etlhb"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5761194, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2c2nu"]
+gradient = SubResource("Gradient_etlhb")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_etlhb"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0, 4), 0.0, 0.0, 0, 0, Vector2(0.90000004, 4), 0.0, 0.0, 0, 0]
+point_count = 2
+metadata/_snap_enabled = true
+
+[node name="Node" type="Node" unique_id=1800879302]
+
+[node name="Test2" type="Node2D" parent="." unique_id=1980774287]
+script = ExtResource("1_yrb4f")
+all_constrained_radius = 21.0
+all_min_angle_threshold = 65.8
+metadata/_edit_lock_ = true
+
+[node name="Point" parent="Test2" unique_id=689347922 node_paths=PackedStringArray("down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(696, 670)
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_2c2nu")
+down_point = NodePath("../Point2")
+constrained_radius = 21.0
+min_angle_threshold = 65.8
+
+[node name="Point2" parent="Test2" unique_id=1081457005 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(694.85095, 690.96857)
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_2c2nu")
+up_point = NodePath("../Point")
+down_point = NodePath("../Point3")
+constrained_radius = 21.0
+min_angle_threshold = 65.8
+
+[node name="Point3" parent="Test2" unique_id=464341530 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(704.5321, 709.6039)
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_2c2nu")
+up_point = NodePath("../Point2")
+down_point = NodePath("../Point4")
+constrained_radius = 21.0
+min_angle_threshold = 65.8
+
+[node name="Point4" parent="Test2" unique_id=1818126369 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(717.06036, 726.45746)
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_2c2nu")
+up_point = NodePath("../Point3")
+down_point = NodePath("../Point5")
+constrained_radius = 21.0
+min_angle_threshold = 65.8
+
+[node name="Point5" parent="Test2" unique_id=466129062 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(732.18933, 741.02155)
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_2c2nu")
+up_point = NodePath("../Point4")
+down_point = NodePath("../Point6")
+constrained_radius = 21.0
+min_angle_threshold = 65.8
+
+[node name="Point6" parent="Test2" unique_id=1107877519 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(749.82184, 752.4275)
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_2c2nu")
+up_point = NodePath("../Point5")
+down_point = NodePath("../Point7")
+constrained_radius = 21.0
+min_angle_threshold = 65.8
+
+[node name="Point7" parent="Test2" unique_id=1019918261 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(769.6004, 759.4849)
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_2c2nu")
+up_point = NodePath("../Point6")
+down_point = NodePath("../Point8")
+constrained_radius = 21.0
+min_angle_threshold = 65.8
+
+[node name="Point8" parent="Test2" unique_id=1719779609 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(790.5233, 761.28265)
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_2c2nu")
+up_point = NodePath("../Point7")
+down_point = NodePath("../Point9")
+constrained_radius = 21.0
+min_angle_threshold = 65.8
+
+[node name="Point9" parent="Test2" unique_id=1193707890 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(811.2393, 757.8407)
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_2c2nu")
+up_point = NodePath("../Point8")
+down_point = NodePath("../Point10")
+constrained_radius = 21.0
+min_angle_threshold = 65.8
+
+[node name="Point10" parent="Test2" unique_id=65468885 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(830.79565, 750.18884)
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_2c2nu")
+up_point = NodePath("../Point9")
+down_point = NodePath("../Point11")
+constrained_radius = 21.0
+min_angle_threshold = 65.8
+
+[node name="Point11" parent="Test2" unique_id=1902418331 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(849.0523, 739.8113)
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_2c2nu")
+up_point = NodePath("../Point10")
+down_point = NodePath("../Point12")
+constrained_radius = 21.0
+min_angle_threshold = 65.8
+
+[node name="Point12" parent="Test2" unique_id=1894479005 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(866.49207, 728.1128)
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_2c2nu")
+up_point = NodePath("../Point11")
+down_point = NodePath("../Point13")
+constrained_radius = 21.0
+min_angle_threshold = 65.8
+
+[node name="Point13" parent="Test2" unique_id=1381959917 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(883.8337, 716.26935)
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_2c2nu")
+up_point = NodePath("../Point12")
+down_point = NodePath("../Point14")
+constrained_radius = 21.0
+min_angle_threshold = 65.8
+
+[node name="Point14" parent="Test2" unique_id=748733821 node_paths=PackedStringArray("up_point") instance=ExtResource("2_k7glv")]
+position = Vector2(901.7608, 705.3324)
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_2c2nu")
+up_point = NodePath("../Point13")
+constrained_radius = 21.0
+min_angle_threshold = 65.8
+
+[node name="Line" type="Node2D" parent="." unique_id=16782438]
+script = ExtResource("3_etlhb")
+interpolation_step = 2
+
+[node name="Line2D" type="Line2D" parent="Line" unique_id=1273159640]
+z_index = 1
+points = PackedVector2Array(696, 670, 694.85095, 690.96857, 704.5321, 709.6039, 717.06036, 726.45746, 732.18933, 741.02155, 749.82184, 752.4275, 769.6004, 759.4849, 790.5233, 761.28265, 811.2393, 757.8407, 830.79565, 750.18884, 849.0523, 739.8113, 866.49207, 728.1128, 883.8337, 716.26935, 901.7608, 705.3324)
+width_curve = SubResource("Curve_etlhb")
+default_color = Color(0.36011422, 0.56750643, 0.35535017, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line2DLine" type="Line2D" parent="Line" unique_id=1610524021]
+points = PackedVector2Array(696, 670, 694.85095, 690.96857, 704.5321, 709.6039, 717.06036, 726.45746, 732.18933, 741.02155, 749.82184, 752.4275, 769.6004, 759.4849, 790.5233, 761.28265, 811.2393, 757.8407, 830.79565, 750.18884, 849.0523, 739.8113, 866.49207, 728.1128, 883.8337, 716.26935, 901.7608, 705.3324)
+width = 12.0
+width_curve = SubResource("Curve_etlhb")
+default_color = Color(0, 0, 0, 1)
+texture_mode = 1
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line2" type="Node2D" parent="." unique_id=1109104160]
+visible = false
+position = Vector2(35, -14)
+script = ExtResource("5_pt0bp")
+line_wight = 20.0
+
+[node name="Anchor" type="Marker2D" parent="." unique_id=1354342917]
+position = Vector2(767, 543)

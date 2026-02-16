@@ -26,8 +26,8 @@ var target_gashapon:Gashapon:
 
 
 func _process(delta: float) -> void:
-	effect_interval_time -= delta
-	if effect_interval_time <= 0 and gashapon_res:
+	effect_interval_time = max(effect_interval_time - delta, 0.0)
+	if is_zero_approx(effect_interval_time) and gashapon_res:
 		gashapon_res.direction = direction
 		gashapon_res.apply_effect()
 		effect_interval_time = gashapon_res.effect_interval_time

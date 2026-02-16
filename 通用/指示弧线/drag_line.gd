@@ -27,11 +27,12 @@ func _process(_delta: float) -> void:
 	line_2d.points = _get_points()
 
 func _get_points() -> Array:
-	var points :Array = []
-	var start :Vector2
 	if not current_gashapon:
 		_on_card_aim_ended(null)
 		return []
+		
+	var points :Array = []
+	var start :Vector2
 	start = current_gashapon.global_position
 	var target :Vector2 = get_local_mouse_position()
 	var distance :Vector2 = (target - start)

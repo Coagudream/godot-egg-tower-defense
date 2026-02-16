@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dvbm5r3vxt274"]
+
+[ext_resource type="Script" uid="uid://caw5k3amelbhs" path="res://通用/属性系统/AttributeComponent.gd" id="1_af46s"]
+
+[node name="AttributeComponent" type="Node" unique_id=1497853584]
+script = ExtResource("1_af46s")

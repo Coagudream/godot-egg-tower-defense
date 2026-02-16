@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cva6s3ffprakk"]
+
+[ext_resource type="Script" uid="uid://3ywm48781xn2" path="res://程序性动画/point.gd" id="1_g6asp"]
+
+[node name="Point" type="Sprite2D"]
+script = ExtResource("1_g6asp")

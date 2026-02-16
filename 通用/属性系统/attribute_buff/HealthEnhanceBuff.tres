@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AttributeBuff" format=3 uid="uid://bq5ewi6by5jol"]
+
+[ext_resource type="Script" uid="uid://2jblftskoeg2" path="res://通用/属性系统/属性buff类/AttributeBuff.gd" id="1_x87q2"]
+
+[resource]
+script = ExtResource("1_x87q2")
+buff_name = "HealthEnhance"
+operation = 2
+value = 2.0
+metadata/_custom_type_script = "uid://dkwrihpi0kobp"
