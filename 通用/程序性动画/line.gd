@@ -31,18 +31,18 @@ func _process(_delta: float) -> void:
 
 
 func interpolate_points(points: PackedVector2Array, steps: int) -> PackedVector2Array:
-	var result = PackedVector2Array()
+	var result :PackedVector2Array = PackedVector2Array()
 	if points.size() < 2:
 		return points
 	
 	for i in range(points.size() - 1):
-		var a = points[i]
-		var b = points[i + 1]
+		var a : = points[i]
+		var b : = points[i + 1]
 		
 		# 在 a 和 b 之间插值
 		for s in range(steps):
-			var t = float(s) / float(steps)
-			var p = a.lerp(b, t)  # Vector2 自带 lerp 方法
+			var t : = float(s) / float(steps)
+			var p : = a.lerp(b, t)  # Vector2 自带 lerp 方法
 			result.append(p)
 	# 记得加上最后一个点
 	result.append(points[points.size() - 1])

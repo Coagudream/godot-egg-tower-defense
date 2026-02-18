@@ -25,11 +25,11 @@ enum DurationMerging {
 var attribute_modifier: AttributeModifier
 var remaining_time: float
 var is_pending_remove := false
-var applied_attribute:
+var applied_attribute:Variant:
 	get():
 		return applied_attribute.get_ref() if is_instance_valid(applied_attribute) else null
 
-func _init(_operation := AttributeModifier.OperationType.ADD, _value: float = 0.0, _name := ""):
+func _init(_operation := AttributeModifier.OperationType.ADD, _value: float = 0.0, _name := "") -> void:
 	attribute_modifier = AttributeModifier.new(_operation, _value)
 	operation = _operation
 	value = _value
@@ -38,7 +38,7 @@ func _init(_operation := AttributeModifier.OperationType.ADD, _value: float = 0.
 
 func duplicate_buff() -> AttributeBuff:
 	if is_instance_valid(attribute_modifier):
-		var duplicated_buff = duplicate(true)
+		var duplicated_buff :AttributeBuff = duplicate(true)
 		duplicated_buff.attribute_modifier = attribute_modifier.duplicate(true)
 		duplicated_buff.attribute_modifier.type = attribute_modifier.type
 		duplicated_buff.attribute_modifier.value = attribute_modifier.value
@@ -48,7 +48,7 @@ func duplicate_buff() -> AttributeBuff:
 
 
 ## 由应用目标属性驱动
-func run_process(delta: float):
+func run_process(delta: float) -> void:
 	if has_duration() and not is_pending_remove:
 		remaining_time = max(remaining_time - delta, 0.0)
 		if is_zero_approx(remaining_time):
@@ -79,7 +79,7 @@ func has_duration() -> bool:
 	return policy == DurationPolicy.HasDuration
 
 
-func set_merging(_mergin: DurationMerging):
+func set_merging(_mergin: DurationMerging) -> void:
 	merging = _mergin
 
 
@@ -91,9 +91,9 @@ func set_duration(_time: float) -> AttributeBuff:
 	return self
 
 
-func restart_duration():
+func restart_duration() -> void:
 	remaining_time = duration
 
 
-func extend_duration(_time: float):
+func extend_duration(_time: float) -> void:
 	remaining_time += _time

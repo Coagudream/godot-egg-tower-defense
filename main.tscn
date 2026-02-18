@@ -41,9 +41,9 @@ shadow_size = 52
 resource_local_to_scene = true
 script = ExtResource("10_efxa6")
 rarity = 2
-effect_interval_time = 0.5
 icon = ExtResource("9_4c57u")
 introduction = "这是一个测试资源"
+effect_interval_time = 0.5
 metadata/_custom_type_script = "uid://ckgxmewpm05x4"
 
 [node name="Main" type="Node" unique_id=654798282]

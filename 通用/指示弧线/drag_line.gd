@@ -32,8 +32,7 @@ func _get_points() -> Array:
 		return []
 		
 	var points :Array = []
-	var start :Vector2
-	start = current_gashapon.global_position
+	var start :Vector2= current_gashapon.global_position
 	var target :Vector2 = get_local_mouse_position()
 	var distance :Vector2 = (target - start)
 	

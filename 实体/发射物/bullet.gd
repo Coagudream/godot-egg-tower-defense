@@ -7,11 +7,13 @@ extends RapierCharacterBody2D
 
 func _ready() -> void:
 	velocity = direction * init_speed
-	
 	await get_tree().create_timer(5).timeout
-	queue_free()
+	die()
 
 func _process(delta: float) -> void:
 	rotation = lerp_angle(rotation,velocity.angle() + PI/2,0.2)
-	
 	move_and_slide()
+
+
+func die() -> void:
+	queue_free()

@@ -11,7 +11,7 @@ func _physics_process(delta: float) -> void:
 func get_attribute_value(attribute_name: String) -> float:
 	if not is_instance_valid(attribute_set):
 		return 0.0
-	var attribute = attribute_set.find_attribute(attribute_name)
+	var attribute :Attribute = attribute_set.find_attribute(attribute_name)
 	return attribute.get_value()
 
 

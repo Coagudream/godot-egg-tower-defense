@@ -7,7 +7,7 @@
 resource_local_to_scene = true
 script = ExtResource("2_bbk3y")
 rarity = 2
-effect_interval_time = 0.5
 icon = ExtResource("1_bbk3y")
 introduction = "这是一个测试资源"
+effect_interval_time = 0.5
 metadata/_custom_type_script = "uid://ckgxmewpm05x4"

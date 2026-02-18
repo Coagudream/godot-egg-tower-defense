@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cburu6b4ckehs" path="res://addons/godot-rapier2d/custom_nodes/rapier_area_2d.gd" id="3_4lxsw"]
 [ext_resource type="PackedScene" uid="uid://blyjeqis5conq" path="res://通用/旋钮/button.tscn" id="5_ashue"]
 [ext_resource type="Texture2D" uid="uid://dtpwguy6js310" path="res://通用/旋钮/旋钮.png" id="6_nxof5"]
+[ext_resource type="Script" uid="uid://b72hnp3jv3ir8" path="res://模块/扭蛋机/gashapon_manager.gd" id="7_4lxsw"]
 [ext_resource type="Texture2D" uid="uid://ddytx6uixifr3" path="res://通用/旋钮/旋钮2.png" id="7_yat1u"]
 [ext_resource type="Texture2D" uid="uid://b641m4hbdjtye" path="res://实体/扭蛋/具体/剑.svg" id="8_3ymm5"]
 [ext_resource type="Script" uid="uid://qm4tgaldwep8" path="res://实体/扭蛋/具体/test.gd" id="9_0eva5"]
@@ -83,15 +84,6 @@ corner_radius_top_right = 50
 corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
 
-[sub_resource type="Resource" id="Resource_g2rle"]
-resource_local_to_scene = true
-script = ExtResource("9_0eva5")
-rarity = 2
-effect_interval_time = 0.5
-icon = ExtResource("8_3ymm5")
-introduction = "这是一个测试资源"
-metadata/_custom_type_script = "uid://ckgxmewpm05x4"
-
 [sub_resource type="Resource" id="Resource_4lxsw"]
 resource_local_to_scene = true
 script = ExtResource("9_0eva5")
@@ -156,6 +148,33 @@ introduction = "这是一个测试资源"
 metadata/_custom_type_script = "uid://ckgxmewpm05x4"
 
 [sub_resource type="Resource" id="Resource_hedpn"]
+resource_local_to_scene = true
+script = ExtResource("9_0eva5")
+rarity = 2
+effect_interval_time = 0.5
+icon = ExtResource("8_3ymm5")
+introduction = "这是一个测试资源"
+metadata/_custom_type_script = "uid://ckgxmewpm05x4"
+
+[sub_resource type="Resource" id="Resource_d0qen"]
+resource_local_to_scene = true
+script = ExtResource("9_0eva5")
+rarity = 2
+effect_interval_time = 0.5
+icon = ExtResource("8_3ymm5")
+introduction = "这是一个测试资源"
+metadata/_custom_type_script = "uid://ckgxmewpm05x4"
+
+[sub_resource type="Resource" id="Resource_lqf3a"]
+resource_local_to_scene = true
+script = ExtResource("9_0eva5")
+rarity = 2
+effect_interval_time = 0.5
+icon = ExtResource("8_3ymm5")
+introduction = "这是一个测试资源"
+metadata/_custom_type_script = "uid://ckgxmewpm05x4"
+
+[sub_resource type="Resource" id="Resource_p4r27"]
 resource_local_to_scene = true
 script = ExtResource("9_0eva5")
 rarity = 2
@@ -255,6 +274,7 @@ offset_right = 257.0
 offset_bottom = 482.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yat1u")
+metadata/_edit_use_anchors_ = true
 
 [node name="Panel3" type="Panel" parent="GashaponMachineUI2" unique_id=573320837]
 layout_mode = 1
@@ -269,6 +289,7 @@ offset_right = 163.22525
 offset_bottom = 478.99994
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_g2rle")
+metadata/_edit_use_anchors_ = true
 
 [node name="RotationButtonX1" parent="GashaponMachineUI2" unique_id=1665183918 instance=ExtResource("5_ashue")]
 layout_mode = 0
@@ -302,40 +323,51 @@ grow_vertical = 1
 texture_button = ExtResource("7_yat1u")
 rotation_value = 360.0
 
+[node name="OutedGashapon" type="Node2D" parent="." unique_id=944715003]
+
 [node name="GashaponManager" type="Node2D" parent="." unique_id=647993898]
+script = ExtResource("7_4lxsw")
 
 [node name="Gashapon" parent="GashaponManager" unique_id=1673759620 instance=ExtResource("2_yat1u")]
 position = Vector2(59, 152)
-gashapon_res = SubResource("Resource_g2rle")
+gashapon_res = SubResource("Resource_4lxsw")
 
 [node name="Gashapon2" parent="GashaponManager" unique_id=1332815436 instance=ExtResource("2_yat1u")]
 position = Vector2(151, -126)
-gashapon_res = SubResource("Resource_4lxsw")
+gashapon_res = SubResource("Resource_3ymm5")
 
 [node name="Gashapon6" parent="GashaponManager" unique_id=823305229 instance=ExtResource("2_yat1u")]
 position = Vector2(151, -126)
-gashapon_res = SubResource("Resource_3ymm5")
+gashapon_res = SubResource("Resource_0eva5")
 
 [node name="Gashapon7" parent="GashaponManager" unique_id=441038966 instance=ExtResource("2_yat1u")]
 position = Vector2(151, -126)
-gashapon_res = SubResource("Resource_0eva5")
+gashapon_res = SubResource("Resource_mr4jg")
 
 [node name="Gashapon8" parent="GashaponManager" unique_id=827527268 instance=ExtResource("2_yat1u")]
 position = Vector2(151, -126)
-gashapon_res = SubResource("Resource_mr4jg")
+gashapon_res = SubResource("Resource_ddg2e")
 
 [node name="Gashapon9" parent="GashaponManager" unique_id=1313342733 instance=ExtResource("2_yat1u")]
 position = Vector2(14, -86)
-gashapon_res = SubResource("Resource_ddg2e")
+gashapon_res = SubResource("Resource_fyo5o")
 
 [node name="Gashapon3" parent="GashaponManager" unique_id=460118285 instance=ExtResource("2_yat1u")]
 position = Vector2(-87, -149)
-gashapon_res = SubResource("Resource_fyo5o")
+gashapon_res = SubResource("Resource_pxdfd")
 
 [node name="Gashapon4" parent="GashaponManager" unique_id=644373451 instance=ExtResource("2_yat1u")]
 position = Vector2(-158, 76)
-gashapon_res = SubResource("Resource_pxdfd")
+gashapon_res = SubResource("Resource_hedpn")
 
 [node name="Gashapon5" parent="GashaponManager" unique_id=821266339 instance=ExtResource("2_yat1u")]
 position = Vector2(203, 63)
-gashapon_res = SubResource("Resource_hedpn")
+gashapon_res = SubResource("Resource_d0qen")
+
+[node name="Gashapon10" parent="GashaponManager" unique_id=440211331 instance=ExtResource("2_yat1u")]
+position = Vector2(203, 63)
+gashapon_res = SubResource("Resource_lqf3a")
+
+[node name="Gashapon11" parent="GashaponManager" unique_id=316322698 instance=ExtResource("2_yat1u")]
+position = Vector2(203, 63)
+gashapon_res = SubResource("Resource_p4r27")

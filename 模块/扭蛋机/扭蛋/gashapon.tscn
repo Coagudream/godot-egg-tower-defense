@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://qcjveegps2ap"]
 
 [ext_resource type="Script" uid="uid://nvsqilijxb5o" path="res://模块/扭蛋机/扭蛋/gashapon.gd" id="1_baqia"]
+[ext_resource type="Resource" uid="uid://d1w2ng5qmbva4" path="res://实体/扭蛋/新具体/test1.tres" id="2_6bemu"]
 [ext_resource type="Texture2D" uid="uid://b4uxf70lpd6wi" path="res://实体/扭蛋/unknown.svg" id="2_baqia"]
 [ext_resource type="StyleBox" uid="uid://mcoeh1fspgae" path="res://模块/扭蛋机/扭蛋/主题/Unique.tres" id="3_psn2q"]
 [ext_resource type="Shader" uid="uid://0r7q84enm75" path="res://着色器/2D_dashed_rounded_corner_rect_outline.gdshader" id="4_6bemu"]
@@ -40,6 +41,7 @@ z_index = 2
 collision_layer = 2
 collision_mask = 7
 script = ExtResource("1_baqia")
+gashapon_data = ExtResource("2_6bemu")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1204728424]

@@ -13,7 +13,7 @@ var type: OperationType
 var value: float
 
 
-func _init(_type: OperationType = OperationType.ADD, _value: float = 0.0):
+func _init(_type: OperationType = OperationType.ADD, _value: float = 0.0) -> void:
 	type = _type
 	value = _value
 

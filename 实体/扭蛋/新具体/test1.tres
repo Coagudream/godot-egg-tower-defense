@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="GashaponData" format=3 uid="uid://d1w2ng5qmbva4"]
+
+[ext_resource type="Script" uid="uid://d3ip0b4ixkjlh" path="res://自定义资源/扭蛋/projectile_data.gd" id="1_bhwlj"]
+[ext_resource type="PackedScene" uid="uid://dtvmi6s7nagsm" path="res://实体/发射物/bullet.tscn" id="1_dd2h0"]
+[ext_resource type="Texture2D" uid="uid://b641m4hbdjtye" path="res://实体/扭蛋/具体/剑.svg" id="1_tcsa5"]
+[ext_resource type="Script" uid="uid://bfso7wjpsxe06" path="res://自定义资源/扭蛋/gashapon_visual_data.gd" id="2_n7yaw"]
+[ext_resource type="Script" uid="uid://cqvj6kr1r0rsl" path="res://自定义资源/扭蛋/gashapon_stats_data.gd" id="3_grond"]
+
+[sub_resource type="Resource" id="Resource_kg4qb"]
+script = ExtResource("3_grond")
+damage = 10
+speed = 300.0
+interval_time = 0.5
+pierce_count = 3
+metadata/_custom_type_script = "uid://cqvj6kr1r0rsl"
+
+[sub_resource type="Resource" id="Resource_grond"]
+script = ExtResource("2_n7yaw")
+icon = ExtResource("1_tcsa5")
+metadata/_custom_type_script = "uid://bfso7wjpsxe06"
+
+[resource]
+script = ExtResource("1_bhwlj")
+id = 1
+name = "Sawad"
+rarity = 1
+introduction = "这是一个测试资源"
+visual = SubResource("Resource_grond")
+stats = SubResource("Resource_kg4qb")
+projectile_scene = ExtResource("1_dd2h0")
+metadata/_custom_type_script = "uid://d3ip0b4ixkjlh"

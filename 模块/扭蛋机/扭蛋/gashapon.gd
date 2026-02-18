@@ -21,13 +21,13 @@ var can_drag:bool = false
 ## 新的全局位置
 var new_position:Vector2 = Vector2.ZERO
 
-@export var gashapon_res:GashaponRes:
+@export var gashapon_data:GashaponData:
 	set(v):
 		if not is_node_ready():
 			await ready
-		gashapon_res = v
-		icon.texture = gashapon_res.icon
-		_set_theme(gashapon_res.rarity)
+		gashapon_data = v
+		icon.texture = gashapon_data.visual.icon
+		_set_theme(gashapon_data.rarity)
 
 func _ready() -> void:
 	gashapon_state_machine.set_all_state(self)
@@ -47,15 +47,15 @@ func _on_margin_container_gui_input(event: InputEvent) -> void:
 
 
 ##设置稀有度主题
-func _set_theme(tag:GashaponRes.Rarity) -> void:
+func _set_theme(tag:GashaponData.Rarity) -> void:
 	match tag:
-		GashaponRes.Rarity.Common:
+		GashaponData.Rarity.Common:
 			panel.set("theme_override_styles/panel",COMMON)
-		GashaponRes.Rarity.Rare:
+		GashaponData.Rarity.Rare:
 			panel.set("theme_override_styles/panel",RARE)
-		GashaponRes.Rarity.Epic:
+		GashaponData.Rarity.Epic:
 			panel.set("theme_override_styles/panel",EPIC)
-		GashaponRes.Rarity.Unique:
+		GashaponData.Rarity.Unique:
 			panel.set("theme_override_styles/panel",UNIQUE)
 		_:
 			pass
