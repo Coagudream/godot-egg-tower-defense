@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddytx6uixifr3"
-path="res://.godot/imported/旋钮2.png-9c9eeeabcdf71c830fb34d8533abdd2d.ctex"
+uid="uid://4olkc5cfh02h"
+path="res://.godot/imported/eyes_off.png-b70e2f4eecd78744f3cfc0a6dc8ccedb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://通用/旋钮/旋钮2.png"
-dest_files=["res://.godot/imported/旋钮2.png-9c9eeeabcdf71c830fb34d8533abdd2d.ctex"]
+source_file="res://通用/UI类/squishy_toggle/visuals/eyes_off.png"
+dest_files=["res://.godot/imported/eyes_off.png-b70e2f4eecd78744f3cfc0a6dc8ccedb.ctex"]
 
 [params]
 

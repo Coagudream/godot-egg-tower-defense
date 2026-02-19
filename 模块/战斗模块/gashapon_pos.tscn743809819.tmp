@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c3aeney71ovs6"]
+
+[ext_resource type="Script" uid="uid://ctsfhnpt121y" path="res://模块/战斗模块/gashapon_pos.gd" id="1_eydqg"]
+[ext_resource type="Resource" uid="uid://d1w2ng5qmbva4" path="res://实体/扭蛋/新具体/test1.tres" id="2_iuyav"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_02dre"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.69799274, 0.69799274, 0.69799274, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
+[node name="GashaponPos" type="Node2D" unique_id=550588782]
+script = ExtResource("1_eydqg")
+gashapon_data = ExtResource("2_iuyav")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1362686498]
+custom_minimum_size = Vector2(72, 72)
+offset_left = -36.0
+offset_top = -36.0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_02dre")
+
+[node name="CenterContainer" type="CenterContainer" parent="PanelContainer" unique_id=1231694703]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="PanelContainer/CenterContainer" unique_id=409450279]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1

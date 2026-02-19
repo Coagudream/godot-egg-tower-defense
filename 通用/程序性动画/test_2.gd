@@ -15,7 +15,7 @@ extends Node2D
 		for points in get_children():
 			points.min_angle_threshold = all_min_angle_threshold
 
-
-func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		point.global_position = get_global_mouse_position()
+#
+#func _input(event: InputEvent) -> void:
+	#if event is InputEventMouseMotion:
+		#point.global_position = get_global_mouse_position()

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bpohs4y1fokpr"]
 
-[ext_resource type="PackedScene" uid="uid://dorght7p2gwr7" path="res://通用/旋钮式指示器/ring_indicator.tscn" id="1_wljf6"]
-[ext_resource type="Texture2D" uid="uid://bs07q880ru4uv" path="res://通用/旋钮式指示器/heart.png" id="2_wrm20"]
+[ext_resource type="PackedScene" uid="uid://dorght7p2gwr7" path="res://通用/UI类/旋钮式指示器/ring_indicator.tscn" id="1_wljf6"]
+[ext_resource type="Texture2D" uid="uid://bs07q880ru4uv" path="res://通用/UI类/旋钮式指示器/heart.png" id="2_wrm20"]
 [ext_resource type="Shader" uid="uid://0r7q84enm75" path="res://着色器/2D_dashed_rounded_corner_rect_outline.gdshader" id="3_wrm20"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efxa6"]

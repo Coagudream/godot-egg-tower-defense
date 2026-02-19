@@ -1,6 +1,40 @@
 [gd_scene format=3 uid="uid://c3aeney71ovs6"]
 
 [ext_resource type="Script" uid="uid://ctsfhnpt121y" path="res://模块/战斗模块/gashapon_pos.gd" id="1_eydqg"]
+[ext_resource type="Script" uid="uid://caw5k3amelbhs" path="res://通用/属性系统/AttributeComponent.gd" id="3_f3b0d"]
+[ext_resource type="Script" uid="uid://dx4gnl7q3w600" path="res://通用/属性系统/属性buff类/Attribute.gd" id="4_54hs4"]
+[ext_resource type="Script" uid="uid://cc0pwdweer34d" path="res://通用/属性系统/属性buff类/AttributeSet.gd" id="5_c5bxv"]
+
+[sub_resource type="Resource" id="Resource_u0fsi"]
+script = ExtResource("4_54hs4")
+attribute_name = "damage"
+metadata/_custom_type_script = "uid://dx4gnl7q3w600"
+
+[sub_resource type="Resource" id="Resource_1obgl"]
+script = ExtResource("4_54hs4")
+attribute_name = "speed"
+metadata/_custom_type_script = "uid://dx4gnl7q3w600"
+
+[sub_resource type="Resource" id="Resource_k8b6s"]
+script = ExtResource("4_54hs4")
+attribute_name = "interval_time"
+metadata/_custom_type_script = "uid://dx4gnl7q3w600"
+
+[sub_resource type="Resource" id="Resource_f3b0d"]
+script = ExtResource("4_54hs4")
+attribute_name = "pierce_count"
+metadata/_custom_type_script = "uid://dx4gnl7q3w600"
+
+[sub_resource type="Resource" id="Resource_54hs4"]
+script = ExtResource("4_54hs4")
+attribute_name = "homing_strength"
+metadata/_custom_type_script = "uid://dx4gnl7q3w600"
+
+[sub_resource type="Resource" id="Resource_0nx4k"]
+resource_local_to_scene = true
+script = ExtResource("5_c5bxv")
+attributes = Array[ExtResource("4_54hs4")]([SubResource("Resource_u0fsi"), SubResource("Resource_1obgl"), SubResource("Resource_k8b6s"), SubResource("Resource_f3b0d"), SubResource("Resource_54hs4")])
+metadata/_custom_type_script = "uid://cc0pwdweer34d"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_02dre"]
 content_margin_left = 0.0
@@ -19,6 +53,11 @@ corner_radius_bottom_left = 36
 
 [node name="GashaponPos" type="Node2D" unique_id=550588782]
 script = ExtResource("1_eydqg")
+
+[node name="AttributeComponent" type="Node" parent="." unique_id=92682048]
+script = ExtResource("3_f3b0d")
+attribute_set = SubResource("Resource_0nx4k")
+metadata/_custom_type_script = "uid://caw5k3amelbhs"
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1362686498]
 custom_minimum_size = Vector2(72, 72)

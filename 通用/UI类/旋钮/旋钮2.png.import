@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bs07q880ru4uv"
-path="res://.godot/imported/heart.png-6e73b94a217c4d5abb0dda7a247e7d3f.ctex"
+uid="uid://ddytx6uixifr3"
+path="res://.godot/imported/旋钮2.png-8594654dff9dc85a28ad56556202ed81.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://通用/旋钮式指示器/heart.png"
-dest_files=["res://.godot/imported/heart.png-6e73b94a217c4d5abb0dda7a247e7d3f.ctex"]
+source_file="res://通用/UI类/旋钮/旋钮2.png"
+dest_files=["res://.godot/imported/旋钮2.png-8594654dff9dc85a28ad56556202ed81.ctex"]
 
 [params]
 

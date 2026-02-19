@@ -21,18 +21,15 @@ collision_mask = 16
 script = ExtResource("1_b0qk3")
 metadata/_custom_type_script = "uid://cburu6b4ckehs"
 
+[node name="DirectionSelectionManager" type="Node2D" parent="." unique_id=1738591364]
+script = ExtResource("2_so2g7")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2068852673]
-position = Vector2(0, 438.5)
 shape = SubResource("RectangleShape2D_qtf0y")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1256036121]
-position = Vector2(-9.179115e-06, 438.25)
 scale = Vector2(1.4896215, 1.0048543)
 texture = SubResource("GradientTexture2D_nxlbk")
-
-[node name="DirectionSelectionManager" type="Node2D" parent="." unique_id=1738591364]
-position = Vector2(0, 438.5)
-script = ExtResource("2_so2g7")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

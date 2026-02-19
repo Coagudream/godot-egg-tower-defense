@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dorght7p2gwr7"]
 
-[ext_resource type="Script" uid="uid://bfat4k6bce2w7" path="res://通用/旋钮式指示器/ring_indicator_label.gd" id="1_hsuow"]
-[ext_resource type="Shader" uid="uid://bejjrq2h7dh0x" path="res://通用/旋钮式指示器/rng_count_down.gdshader" id="2_1fb8q"]
-[ext_resource type="Texture2D" uid="uid://bs07q880ru4uv" path="res://通用/旋钮式指示器/heart.png" id="4_nawvf"]
+[ext_resource type="Script" uid="uid://bfat4k6bce2w7" path="res://通用/UI类/旋钮式指示器/ring_indicator_label.gd" id="1_hsuow"]
+[ext_resource type="Shader" uid="uid://bejjrq2h7dh0x" path="res://通用/UI类/旋钮式指示器/rng_count_down.gdshader" id="2_1fb8q"]
+[ext_resource type="Texture2D" uid="uid://bs07q880ru4uv" path="res://通用/UI类/旋钮式指示器/heart.png" id="4_nawvf"]
 
 [sub_resource type="Gradient" id="Gradient_pm25p"]
 offsets = PackedFloat32Array(0, 0.32012194, 0.6802974)

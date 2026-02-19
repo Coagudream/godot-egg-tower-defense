@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b20oydsicctga" path="res://模块/界面背景/world_ui.gd" id="1_b46ci"]
 [ext_resource type="PackedScene" uid="uid://bpohs4y1fokpr" path="res://模块/界面背景/game_ui_1.tscn" id="2_b46ci"]
-[ext_resource type="PackedScene" uid="uid://c5lintltlm2kl" path="res://通用/squishy_toggle/squishy_toggle.tscn" id="4_xvdnk"]
+[ext_resource type="PackedScene" uid="uid://c5lintltlm2kl" path="res://通用/UI类/squishy_toggle/squishy_toggle.tscn" id="4_xvdnk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvdnk"]
 

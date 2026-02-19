@@ -35,7 +35,7 @@ func _input(event: InputEvent) -> void:
 			correct_rotation(direction)
 			can_select_direction = false
 			if gashapon:
-				new_gashapon_pos = GASHAPON_POS.instantiate()
+				new_gashapon_pos = GASHAPON_POS.instantiate() as GashaponPos
 				new_gashapon_pos.target_gashapon = gashapon
 				new_gashapon_pos.direction = direction
 				add_child(new_gashapon_pos)

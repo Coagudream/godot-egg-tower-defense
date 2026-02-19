@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://duuak5wymxthk"]
 
-[ext_resource type="Script" uid="uid://c1v0yeu0wswd1" path="res://通用/指示弧线/drag_line.gd" id="1_38qc7"]
-[ext_resource type="Shader" uid="uid://17wkuaka8r2h" path="res://通用/指示弧线/line.gdshader" id="1_t4fic"]
-[ext_resource type="Script" uid="uid://cg4muglt6fv71" path="res://通用/指示弧线/area_2d.gd" id="2_g1v03"]
+[ext_resource type="Script" uid="uid://c1v0yeu0wswd1" path="res://通用/UI类/指示弧线/drag_line.gd" id="1_38qc7"]
+[ext_resource type="Shader" uid="uid://17wkuaka8r2h" path="res://通用/UI类/指示弧线/line.gdshader" id="1_t4fic"]
+[ext_resource type="Script" uid="uid://cg4muglt6fv71" path="res://通用/UI类/指示弧线/area_2d.gd" id="2_g1v03"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jkbps"]
 size = Vector2(16, 16)

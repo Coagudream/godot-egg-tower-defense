@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4olkc5cfh02h"
-path="res://.godot/imported/eyes_off.png-cec24642224c291fb70e5347d4d66d45.ctex"
+uid="uid://pqn5vi3wf2hd"
+path="res://.godot/imported/godot_mouth_nose.png-0c9d9d173b7c83a70df659315dfea3c9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://通用/squishy_toggle/visuals/eyes_off.png"
-dest_files=["res://.godot/imported/eyes_off.png-cec24642224c291fb70e5347d4d66d45.ctex"]
+source_file="res://通用/UI类/squishy_toggle/visuals/godot_mouth_nose.png"
+dest_files=["res://.godot/imported/godot_mouth_nose.png-0c9d9d173b7c83a70df659315dfea3c9.ctex"]
 
 [params]
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://blyjeqis5conq"]
 
-[ext_resource type="Texture2D" uid="uid://dtpwguy6js310" path="res://通用/旋钮/旋钮.png" id="1_c58hy"]
-[ext_resource type="Script" uid="uid://uqami4vqh40t" path="res://通用/旋钮/button.gd" id="1_om72t"]
+[ext_resource type="Texture2D" uid="uid://dtpwguy6js310" path="res://通用/UI类/旋钮/旋钮.png" id="1_c58hy"]
+[ext_resource type="Script" uid="uid://uqami4vqh40t" path="res://通用/UI类/旋钮/button.gd" id="1_om72t"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g5s1x"]
 bg_color = Color(0.9401983, 0.9401984, 0.9401983, 1)
