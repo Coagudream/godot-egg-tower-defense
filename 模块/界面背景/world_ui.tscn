@@ -59,6 +59,7 @@ layout_mode = 0
 offset_left = 130.0
 offset_right = 1351.0
 offset_bottom = 981.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_xvdnk")
 
 [node name="GameUI1" parent="Control/Mark" unique_id=1839957067 instance=ExtResource("2_b46ci")]

@@ -5,8 +5,10 @@ extends RapierCharacterBody2D
 @onready var attribute_component: AttributeComponent = $AttributeComponent
 
 @export var speed:float = 500
+@export var health:float = 100
 
 func _ready() -> void:
+	attribute_component.find_attribute("health").set_value(health)
 	attribute_component.find_attribute("health").attribute_changed.connect(on_health_change)
 	velocity = Vector2.DOWN * speed
 

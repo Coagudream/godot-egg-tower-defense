@@ -24,7 +24,7 @@ enum CREATION_MOVEMENT {
 		creation_position = v
 		set_pos_move_strategy.call_deferred(creation_position,creation_movement)
 		
-@export var creation_movement:CREATION_MOVEMENT = CREATION_MOVEMENT.Homing:
+@export var creation_movement:CREATION_MOVEMENT = CREATION_MOVEMENT.Straight:
 	set(v):
 		creation_movement = v
 		set_pos_move_strategy.call_deferred(creation_position,creation_movement)

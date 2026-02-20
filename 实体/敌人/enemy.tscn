@@ -13,7 +13,7 @@ radius = 37.0
 [sub_resource type="Resource" id="Resource_4i81j"]
 script = ExtResource("3_rytlh")
 attribute_name = "health"
-base_value = 500.0
+base_value = 100.0
 metadata/_custom_type_script = "uid://dx4gnl7q3w600"
 
 [sub_resource type="Resource" id="Resource_j41ly"]
@@ -29,6 +29,8 @@ radius = 40.1995
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_6bxoh")
+speed = null
+body_skin = null
 metadata/_custom_type_script = "uid://c5qpdmvd63ugb"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=943283105]

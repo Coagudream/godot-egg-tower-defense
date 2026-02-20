@@ -4,3 +4,11 @@
 
 [node name="EnemyManager" type="Node2D" unique_id=792220764]
 script = ExtResource("1_t5jrx")
+
+[node name="Button" type="Button" parent="." unique_id=788590296]
+offset_left = -80.0
+offset_top = -95.0
+offset_right = 87.0
+offset_bottom = -27.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
