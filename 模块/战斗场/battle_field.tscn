@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dte7nfbnser60" path="res://模块/战斗场/battle_field.gd" id="1_sui6e"]
 [ext_resource type="Script" uid="uid://cpxmuvyvsg4my" path="res://模块/战斗场/battle_manager.gd" id="2_qtf0y"]
 [ext_resource type="Shader" uid="uid://mqqu1jii1u2h" path="res://着色器/2D_grid.gdshader" id="3_qtf0y"]
+[ext_resource type="PackedScene" uid="uid://dcohj0f705glf" path="res://模块/敌人模块/enemy_manager.tscn" id="4_nxlbk"]
 [ext_resource type="PackedScene" uid="uid://dx0nmesx1vxr" path="res://模块/战斗场/放置区/gashapon_area.tscn" id="5_nxlbk"]
 
 [sub_resource type="Gradient" id="Gradient_jh3oi"]
@@ -57,6 +58,7 @@ texture = SubResource("GradientTexture2D_sui6e")
 material = SubResource("ShaderMaterial_qtf0y")
 texture = SubResource("GradientTexture2D_a8mxs")
 
-[node name="EnemyManager" type="Node2D" parent="." unique_id=433211346]
+[node name="EnemyManager" parent="." unique_id=792220764 instance=ExtResource("4_nxlbk")]
 
 [node name="GashaponArea" parent="." unique_id=1207973744 instance=ExtResource("5_nxlbk")]
+position = Vector2(0, 439)

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b641m4hbdjtye"
-path="res://.godot/imported/剑.svg-e64770e26b96ee57338a904f13e75864.ctex"
+path="res://.godot/imported/剑.svg-5178ba02f0015c82236d65d7b6e4d058.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://实体/扭蛋/具体/剑.svg"
-dest_files=["res://.godot/imported/剑.svg-e64770e26b96ee57338a904f13e75864.ctex"]
+source_file="res://实体/扭蛋/新具体/剑.svg"
+dest_files=["res://.godot/imported/剑.svg-5178ba02f0015c82236d65d7b6e4d058.ctex"]
 
 [params]
 

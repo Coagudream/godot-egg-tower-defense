@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dcohj0f705glf"]
+
+[ext_resource type="Script" uid="uid://xlppyun7gge4" path="res://模块/敌人模块/enemy_manager.gd" id="1_t5jrx"]
+
+[node name="EnemyManager" type="Node2D" unique_id=792220764]
+script = ExtResource("1_t5jrx")

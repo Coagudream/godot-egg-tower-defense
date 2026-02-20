@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cmce0cexfkvkj"]
+
+[ext_resource type="Shader" uid="uid://nwcifn4gtcqx" path="res://通用/UI类/涟漪按钮/button.gdshader" id="1_3oesi"]
+[ext_resource type="Script" uid="uid://cu3bmcm2kms4k" path="res://通用/UI类/涟漪按钮/button.gd" id="1_h4iou"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2tpji"]
+shader = ExtResource("1_3oesi")
+shader_parameter/size = Vector2(0, 0)
+shader_parameter/center1 = Vector2(0, 0)
+shader_parameter/center2 = Vector2(0, 0)
+shader_parameter/time1 = 0.1310000062225
+shader_parameter/time2 = 0.20400000969
+shader_parameter/width1 = 0.230000010925
+shader_parameter/width2 = 0.1690000080275
+shader_parameter/corner_radius = 0.0
+shader_parameter/glow = 0.030000001425
+shader_parameter/color = Color(0.71129656, 0.71129656, 0.7112965, 1)
+
+[node name="Button" type="Button" unique_id=122152226]
+material = SubResource("ShaderMaterial_2tpji")
+offset_right = 43.0
+offset_bottom = 15.0
+script = ExtResource("1_h4iou")

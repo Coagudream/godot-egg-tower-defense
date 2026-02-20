@@ -87,8 +87,8 @@ position = Vector2(-952, -541)
 [node name="WorldUI" parent="." unique_id=960402173 instance=ExtResource("2_272bh")]
 
 [node name="Enemy" parent="." unique_id=163225695 instance=ExtResource("11_efxa6")]
-position = Vector2(310, 768)
-speed = 0.0
+position = Vector2(474, 37)
+speed = 100.0
 
 [node name="Gashapon2" parent="." unique_id=1673759620 instance=ExtResource("8_5vw27")]
 position = Vector2(73, 1030)

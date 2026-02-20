@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://nnfakwkk5yg1"]
+
+[ext_resource type="Script" uid="uid://bvf6u5dqlh61t" path="res://通用/攻击和受击组件/受击框/hitbox.gd" id="1_rpxmd"]
+
+[node name="Hitbox" type="Area2D" unique_id=732995924]
+collision_layer = 128
+collision_mask = 256
+script = ExtResource("1_rpxmd")
+metadata/_custom_type_script = "uid://cburu6b4ckehs"

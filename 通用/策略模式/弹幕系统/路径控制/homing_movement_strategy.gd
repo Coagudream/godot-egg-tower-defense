@@ -2,7 +2,7 @@
 class_name HomingMovementStrategy
 extends BulletMovementStrategy
 
-@export var turn_speed_deg: float = 180.0   # 每秒最大转向角度
+var turn_speed_deg: float = 100.0   # 每秒最大转向角度
 
 func get_desired_direction(
 	current_pos: Vector2,

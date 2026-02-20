@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://11i2t154n6bo"]
+
+[ext_resource type="Script" uid="uid://dad657qecdfxf" path="res://通用/攻击和受击组件/攻击框/hurtbox.gd" id="1_mrner"]
+
+[node name="Hurtbox" type="Area2D" unique_id=328022887]
+collision_layer = 256
+collision_mask = 128
+script = ExtResource("1_mrner")
+metadata/_custom_type_script = "uid://cburu6b4ckehs"
