@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dx0nmesx1vxr"]
 
-[ext_resource type="Script" uid="uid://dololncn63lq0" path="res://模块/战斗场/放置区/gashapon_area.gd" id="1_b0qk3"]
-[ext_resource type="Script" uid="uid://c0ukfjrnx577d" path="res://模块/战斗场/放置区/direction_selection_manager.gd" id="2_so2g7"]
+[ext_resource type="Script" uid="uid://dololncn63lq0" path="res://模块/战斗模块/放置区/gashapon_area.gd" id="1_b0qk3"]
+[ext_resource type="Script" uid="uid://c0ukfjrnx577d" path="res://模块/战斗模块/放置区/direction_selection_manager.gd" id="2_so2g7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qtf0y"]
 size = Vector2(1220, 103)

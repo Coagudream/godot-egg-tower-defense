@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://i32bhbwho12b"]
+
+[ext_resource type="Script" uid="uid://bnrue64fbio84" path="res://通用/波动外观/text.gd" id="1_xbint"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t7o4u"]
+size = Vector2(51, 50)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=817341779]
+collision_layer = 416
+collision_mask = 512
+script = ExtResource("1_xbint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=878092262]
+position = Vector2(15.5, 15)
+shape = SubResource("RectangleShape2D_t7o4u")

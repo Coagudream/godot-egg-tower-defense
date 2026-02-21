@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://da7rlhrsmb1ja"]
 
 [ext_resource type="Shader" uid="uid://b4ybo7mxg2lbc" path="res://着色器/back_ground.gdshader" id="1_5vw27"]
-[ext_resource type="PackedScene" uid="uid://xqq7x8vfg5s2" path="res://模块/扭蛋机/gashapon_machine.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://xqq7x8vfg5s2" path="res://模块/扭蛋模块/扭蛋机/gashapon_machine.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://ccihe0e5br0go" path="res://模块/传送带/conveyor_belt.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dr33ifvv6wys8" path="res://模块/界面背景/world_ui.tscn" id="2_272bh"]
-[ext_resource type="PackedScene" uid="uid://ckmqygy4l40gr" path="res://模块/战斗场/battle_field.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://ckmqygy4l40gr" path="res://模块/战斗模块/battle_field.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://duuak5wymxthk" path="res://通用/UI类/指示弧线/drag_line.tscn" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://c0cvo3qahegub" path="res://camera_2d.gd" id="7_272bh"]
-[ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋机/扭蛋/gashapon.tscn" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋模块/扭蛋机/扭蛋/gashapon.tscn" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://0d5kq8vmmxgx" path="res://通用/程序性动画/test2.tscn" id="9_dg77c"]
 [ext_resource type="PackedScene" uid="uid://bubxxrufj3o88" path="res://实体/敌人/enemy.tscn" id="11_efxa6"]
 
@@ -87,8 +87,7 @@ position = Vector2(-952, -541)
 [node name="WorldUI" parent="." unique_id=960402173 instance=ExtResource("2_272bh")]
 
 [node name="Enemy" parent="." unique_id=163225695 instance=ExtResource("11_efxa6")]
-position = Vector2(474, 37)
-speed = 100.0
+position = Vector2(452, 102)
 
 [node name="Gashapon2" parent="." unique_id=1673759620 instance=ExtResource("8_5vw27")]
 position = Vector2(73, 1030)

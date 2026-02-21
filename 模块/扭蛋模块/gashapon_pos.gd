@@ -18,19 +18,22 @@ enum CREATION_MOVEMENT {
 	Spiral
 }
 
-@export var count: int = 3 ##多个位置生成点个数
-@export var creation_position:CREATION_POSITION = CREATION_POSITION.FanSpread:
+@export var can_attack:bool = false ##能不能攻击 
+@export var interval_time:float ##间隔时间
+@export var direction:Vector2 ##方向    来自DirectionSelection赋值
+
+@export var count: int = 3 ##多个位置策略生成点个数
+var position_strategy: BulletPositionStrategy ##位置生成策略（GashaponPos使用）
+var movement_strategy: BulletMovementStrategy ##路径策略（Bullet使用）
+
+@export var creation_position:CREATION_POSITION = CREATION_POSITION.FanSpread: ##（自定义）
 	set(v):
 		creation_position = v
 		set_pos_move_strategy.call_deferred(creation_position,creation_movement)
-		
-@export var creation_movement:CREATION_MOVEMENT = CREATION_MOVEMENT.Straight:
+@export var creation_movement:CREATION_MOVEMENT = CREATION_MOVEMENT.Straight: ##（自定义）
 	set(v):
 		creation_movement = v
 		set_pos_move_strategy.call_deferred(creation_position,creation_movement)
-		
-var position_strategy: BulletPositionStrategy ##位置生成策略（GashaponPos使用）
-var movement_strategy: BulletMovementStrategy ##路径策略（Bullet使用）
 
 @export var gashapon_data:GashaponData:
 	set(v):
@@ -39,11 +42,7 @@ var movement_strategy: BulletMovementStrategy ##路径策略（Bullet使用）
 		gashapon_data = v
 		set_pos_move_strategy(creation_position,creation_movement)
 		_init_set_gashapon_data(gashapon_data)
-@export var can_attack:bool = false ##能不能攻击
-@export var interval_time:float ##间隔时间
-@export var direction:Vector2 ##方向
-
-
+		
 var target_gashapon:Gashapon:
 	set(v):
 		target_gashapon = v
@@ -56,9 +55,9 @@ func _process(delta: float) -> void:
 		fire(self.global_position,direction)
 		interval_time = attribute_component.get_attribute_value("interval_time")
 
-##每帧调用
+##每帧调用（变量设置）
 func fire(center: Vector2, base_dir: Vector2 = Vector2.RIGHT) -> void:
-	var positions :Array[Vector2] = position_strategy.generate_positions(center, base_dir, count)
+	var positions :Array[Vector2] = position_strategy.generate_positions(center, base_dir, attribute_component.get_attribute_value("count"))
 	for pos in positions:
 		var bullet :Node = gashapon_data.projectile_scene.instantiate() as Bullet
 		bullet.global_position = pos
@@ -78,7 +77,7 @@ func _init_set_gashapon_data(gashapon_data_:GashaponData) -> void:
 	attribute_component.find_attribute("interval_time").set_value(gashapon_data_.stats.interval_time)
 	attribute_component.find_attribute("pierce_count").set_value(gashapon_data_.stats.pierce_count)
 	attribute_component.find_attribute("homing_strength").set_value(gashapon_data_.stats.homing_strength)
-
+	attribute_component.find_attribute("count").set_value(count)
 
 func set_pos_move_strategy(pos_strategy:CREATION_POSITION, move_strategy:CREATION_MOVEMENT) -> void:
 	match pos_strategy:

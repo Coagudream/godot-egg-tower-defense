@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b5yxe2lgb6bbt"]
+
+[ext_resource type="Script" uid="uid://rcmj3i78ecpu" path="res://通用/波动外观/水面波动/波动点/fluctuate_drop.gd" id="1_iuw3t"]
+[ext_resource type="Script" uid="uid://cburu6b4ckehs" path="res://addons/godot-rapier2d/custom_nodes/rapier_area_2d.gd" id="2_psm5i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0nnt"]
+size = Vector2(19.5, 19.5)
+
+[node name="FluctuateDrop" type="Node2D" unique_id=1258156156]
+script = ExtResource("1_iuw3t")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1219400805]
+visible = false
+texture_filter = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=422483724]
+collision_layer = 512
+collision_mask = 416
+script = ExtResource("2_psm5i")
+metadata/_custom_type_script = "uid://cburu6b4ckehs"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1325326251]
+shape = SubResource("RectangleShape2D_d0nnt")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

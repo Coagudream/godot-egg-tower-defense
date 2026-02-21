@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgfy016yw6vrv"
-path="res://.godot/imported/箭头.png-2b0497f5598699adbc7ab9d6077498af.ctex"
+path="res://.godot/imported/箭头.png-e2a0828d692bd588ba9ebaa826513514.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://模块/战斗场/方向选择器/箭头.png"
-dest_files=["res://.godot/imported/箭头.png-2b0497f5598699adbc7ab9d6077498af.ctex"]
+source_file="res://模块/扭蛋模块/方向选择器/箭头.png"
+dest_files=["res://.godot/imported/箭头.png-e2a0828d692bd588ba9ebaa826513514.ctex"]
 
 [params]
 

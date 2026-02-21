@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dnx33p25vvuj"]
 
-[ext_resource type="Script" uid="uid://vw3ul872lw6g" path="res://模块/战斗场/方向选择器/direction_selection.gd" id="1_yrx4t"]
+[ext_resource type="Script" uid="uid://vw3ul872lw6g" path="res://模块/扭蛋模块/方向选择器/direction_selection.gd" id="1_yrx4t"]
 [ext_resource type="Shader" uid="uid://0r7q84enm75" path="res://着色器/2D_dashed_rounded_corner_rect_outline.gdshader" id="2_iee6y"]
-[ext_resource type="Texture2D" uid="uid://bgfy016yw6vrv" path="res://模块/战斗场/方向选择器/箭头.png" id="3_o7j6i"]
+[ext_resource type="Texture2D" uid="uid://bgfy016yw6vrv" path="res://模块/扭蛋模块/方向选择器/箭头.png" id="3_o7j6i"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_k2taj"]
 shader = ExtResource("2_iee6y")

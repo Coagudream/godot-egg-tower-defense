@@ -1,5 +1,5 @@
 @tool
-extends Sprite2D
+extends Marker2D
 
 @onready var anchor: Marker2D = $"../../Anchor"
 

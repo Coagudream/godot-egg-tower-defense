@@ -1,15 +1,26 @@
 class_name EnemyManager
 extends Node2D
 
+
 const ENEMY = preload("uid://bubxxrufj3o88")
+
+@export var enmy_rect2:Rect2
 
 var movement_strategy:EnemyMovementStrategy
 
-func add_enemy() -> void:
-	var new_enemy:Node = ENEMY.instantiate() as Enemy
-	new_enemy.speed = 100
-	add_child(new_enemy)
-
+func _ready() -> void:
+	enmy_rect2 = Rect2(Vector2(-522,-490),Vector2(1050,50))
 
 func _on_button_pressed() -> void:
 	add_enemy()
+
+func add_enemy() -> void:
+	var new_enemy:Node = ENEMY.instantiate() as Enemy
+	new_enemy.init_speed = 300
+	new_enemy.position = _get_random_position(enmy_rect2)
+	add_child(new_enemy)
+
+func _get_random_position(new_rect:Rect2) -> Vector2:
+	var new_x :float = randf_range(new_rect.position.x,new_rect.end.x)
+	var new_y :float = randf_range(new_rect.position.y,new_rect.end.y)
+	return Vector2(new_x,new_y)

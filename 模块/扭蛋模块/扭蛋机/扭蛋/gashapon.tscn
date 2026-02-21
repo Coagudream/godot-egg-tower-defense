@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://qcjveegps2ap"]
 
-[ext_resource type="Script" uid="uid://nvsqilijxb5o" path="res://模块/扭蛋机/扭蛋/gashapon.gd" id="1_baqia"]
+[ext_resource type="Script" uid="uid://nvsqilijxb5o" path="res://模块/扭蛋模块/扭蛋机/扭蛋/gashapon.gd" id="1_baqia"]
 [ext_resource type="Resource" uid="uid://d1w2ng5qmbva4" path="res://实体/扭蛋/新具体/test1.tres" id="2_6bemu"]
 [ext_resource type="Texture2D" uid="uid://b4uxf70lpd6wi" path="res://实体/扭蛋/unknown.svg" id="2_baqia"]
-[ext_resource type="StyleBox" uid="uid://mcoeh1fspgae" path="res://模块/扭蛋机/扭蛋/主题/Unique.tres" id="3_psn2q"]
+[ext_resource type="StyleBox" uid="uid://mcoeh1fspgae" path="res://模块/扭蛋模块/扭蛋机/扭蛋/主题/Unique.tres" id="3_psn2q"]
 [ext_resource type="Shader" uid="uid://0r7q84enm75" path="res://着色器/2D_dashed_rounded_corner_rect_outline.gdshader" id="4_6bemu"]
 [ext_resource type="Script" uid="uid://dc7huergqspia" path="res://通用/状态机/item_state_machine.gd" id="5_40q2l"]
-[ext_resource type="Script" uid="uid://dcqlm62fi26xn" path="res://模块/扭蛋机/扭蛋/状态机/idle.gd" id="6_yfn4l"]
-[ext_resource type="Script" uid="uid://bhei3ewu8shyh" path="res://模块/扭蛋机/扭蛋/状态机/selected.gd" id="7_ke432"]
-[ext_resource type="Script" uid="uid://ctx08t7w8empp" path="res://模块/扭蛋机/扭蛋/状态机/drag.gd" id="8_6bemu"]
-[ext_resource type="Script" uid="uid://dq6hx3y21mjst" path="res://模块/扭蛋机/扭蛋/状态机/relsese.gd" id="9_wyx3f"]
+[ext_resource type="Script" uid="uid://dcqlm62fi26xn" path="res://模块/扭蛋模块/扭蛋机/扭蛋/状态机/idle.gd" id="6_yfn4l"]
+[ext_resource type="Script" uid="uid://bhei3ewu8shyh" path="res://模块/扭蛋模块/扭蛋机/扭蛋/状态机/selected.gd" id="7_ke432"]
+[ext_resource type="Script" uid="uid://ctx08t7w8empp" path="res://模块/扭蛋模块/扭蛋机/扭蛋/状态机/drag.gd" id="8_6bemu"]
+[ext_resource type="Script" uid="uid://dq6hx3y21mjst" path="res://模块/扭蛋模块/扭蛋机/扭蛋/状态机/relsese.gd" id="9_wyx3f"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tsa8h"]
 radius = 40.0

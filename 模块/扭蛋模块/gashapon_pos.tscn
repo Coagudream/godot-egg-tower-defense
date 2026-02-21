@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3aeney71ovs6"]
 
-[ext_resource type="Script" uid="uid://ctsfhnpt121y" path="res://模块/战斗模块/gashapon_pos.gd" id="1_eydqg"]
+[ext_resource type="Script" uid="uid://ctsfhnpt121y" path="res://模块/扭蛋模块/gashapon_pos.gd" id="1_eydqg"]
 [ext_resource type="Script" uid="uid://caw5k3amelbhs" path="res://通用/属性系统/AttributeComponent.gd" id="3_f3b0d"]
 [ext_resource type="Script" uid="uid://dx4gnl7q3w600" path="res://通用/属性系统/属性buff类/Attribute.gd" id="4_54hs4"]
 [ext_resource type="Script" uid="uid://cc0pwdweer34d" path="res://通用/属性系统/属性buff类/AttributeSet.gd" id="5_c5bxv"]
@@ -30,10 +30,16 @@ script = ExtResource("4_54hs4")
 attribute_name = "homing_strength"
 metadata/_custom_type_script = "uid://dx4gnl7q3w600"
 
+[sub_resource type="Resource" id="Resource_7o2wo"]
+script = ExtResource("4_54hs4")
+attribute_name = "count"
+base_value = 1.0
+metadata/_custom_type_script = "uid://dx4gnl7q3w600"
+
 [sub_resource type="Resource" id="Resource_0nx4k"]
 resource_local_to_scene = true
 script = ExtResource("5_c5bxv")
-attributes = Array[ExtResource("4_54hs4")]([SubResource("Resource_u0fsi"), SubResource("Resource_1obgl"), SubResource("Resource_k8b6s"), SubResource("Resource_f3b0d"), SubResource("Resource_54hs4")])
+attributes = Array[ExtResource("4_54hs4")]([SubResource("Resource_u0fsi"), SubResource("Resource_1obgl"), SubResource("Resource_k8b6s"), SubResource("Resource_f3b0d"), SubResource("Resource_54hs4"), SubResource("Resource_7o2wo")])
 metadata/_custom_type_script = "uid://cc0pwdweer34d"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_02dre"]

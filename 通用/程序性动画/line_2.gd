@@ -18,7 +18,7 @@ func _draw() -> void:
 	#draw_polyline(points_array,Color.WHITE,line_wight)
 	
 	for points_position in points_array:
-		draw_circle(points_position,line_wight/1.5,Color.WHITE)
+		draw_circle(points_position,line_wight/1.5,Color.ORANGE)
 	points_array.clear()
 	
 	

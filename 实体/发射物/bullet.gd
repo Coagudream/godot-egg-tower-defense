@@ -16,7 +16,7 @@ var wheal:Node
 
 func _process(delta: float) -> void:
 	rotation = lerp_angle(rotation,velocity.angle() + PI/2,0.2)
-	move_and_slide()
+	
 
 
 func _ready() -> void:
@@ -36,6 +36,7 @@ func _physics_process(delta: float) -> void:
 		get_global_mouse_position())
 	# 这里可以传入玩家位置（上面）
 	velocity = direction * init_speed
+	move_and_slide()
 
 func _on_hurted() -> void:
 	queue_free()

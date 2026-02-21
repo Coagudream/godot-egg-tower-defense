@@ -20,9 +20,14 @@ fill_to = Vector2(0.5, 0)
 
 [sub_resource type="Curve" id="Curve_etlhb"]
 _limits = [0.0, 10.0, 0.0, 1.0]
-_data = [Vector2(0, 4), 0.0, 0.0, 0, 0, Vector2(0.90000004, 4), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 4), 0.0, 0.0, 0, 0, Vector2(0.90000004, 10), 0.0, 0.0, 0, 0]
 point_count = 2
 metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_0eqgt"]
+offsets = PackedFloat32Array(0.004716981, 1)
+colors = PackedColorArray(0, 0.84950393, 0.91586804, 1, 0.75165915, 0.17282641, 0.48056537, 1)
+metadata/_snap_count = 100
 
 [node name="Node" type="Node" unique_id=1800879302]
 
@@ -33,7 +38,7 @@ all_min_angle_threshold = 65.8
 metadata/_edit_lock_ = true
 
 [node name="Point" parent="Test2" unique_id=689347922 node_paths=PackedStringArray("down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(696, 670)
+position = Vector2(2095, 725.99994)
 scale = Vector2(0.28, 0.28)
 texture = SubResource("GradientTexture2D_2c2nu")
 down_point = NodePath("../Point2")
@@ -41,7 +46,7 @@ constrained_radius = 21.0
 min_angle_threshold = 65.8
 
 [node name="Point2" parent="Test2" unique_id=1081457005 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(694.85095, 690.96857)
+position = Vector2(2086.3416, 745.1319)
 scale = Vector2(0.28, 0.28)
 texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point")
@@ -50,7 +55,7 @@ constrained_radius = 21.0
 min_angle_threshold = 65.8
 
 [node name="Point3" parent="Test2" unique_id=464341530 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(704.5321, 709.6039)
+position = Vector2(2074.7424, 762.6379)
 scale = Vector2(0.28, 0.28)
 texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point2")
@@ -59,7 +64,7 @@ constrained_radius = 21.0
 min_angle_threshold = 65.8
 
 [node name="Point4" parent="Test2" unique_id=1818126369 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(717.06036, 726.45746)
+position = Vector2(2059.4148, 776.99274)
 scale = Vector2(0.28, 0.28)
 texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point3")
@@ -68,7 +73,7 @@ constrained_radius = 21.0
 min_angle_threshold = 65.8
 
 [node name="Point5" parent="Test2" unique_id=466129062 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(732.18933, 741.02155)
+position = Vector2(2041.1237, 787.30945)
 scale = Vector2(0.28, 0.28)
 texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point4")
@@ -77,7 +82,7 @@ constrained_radius = 21.0
 min_angle_threshold = 65.8
 
 [node name="Point6" parent="Test2" unique_id=1107877519 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(749.82184, 752.4275)
+position = Vector2(2021.1141, 793.68286)
 scale = Vector2(0.28, 0.28)
 texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point5")
@@ -86,7 +91,7 @@ constrained_radius = 21.0
 min_angle_threshold = 65.8
 
 [node name="Point7" parent="Test2" unique_id=1019918261 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(769.6004, 759.4849)
+position = Vector2(2000.3445, 796.7844)
 scale = Vector2(0.28, 0.28)
 texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point6")
@@ -95,7 +100,7 @@ constrained_radius = 21.0
 min_angle_threshold = 65.8
 
 [node name="Point8" parent="Test2" unique_id=1719779609 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(790.5233, 761.28265)
+position = Vector2(1979.3535, 797.4009)
 scale = Vector2(0.28, 0.28)
 texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point7")
@@ -104,7 +109,7 @@ constrained_radius = 21.0
 min_angle_threshold = 65.8
 
 [node name="Point9" parent="Test2" unique_id=1193707890 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(811.2393, 757.8407)
+position = Vector2(1958.3884, 796.1903)
 scale = Vector2(0.28, 0.28)
 texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point8")
@@ -113,7 +118,7 @@ constrained_radius = 21.0
 min_angle_threshold = 65.8
 
 [node name="Point10" parent="Test2" unique_id=65468885 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(830.79565, 750.18884)
+position = Vector2(1937.5454, 793.627)
 scale = Vector2(0.28, 0.28)
 texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point9")
@@ -122,7 +127,7 @@ constrained_radius = 21.0
 min_angle_threshold = 65.8
 
 [node name="Point11" parent="Test2" unique_id=1902418331 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(849.0523, 739.8113)
+position = Vector2(1916.8541, 790.0395)
 scale = Vector2(0.28, 0.28)
 texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point10")
@@ -131,7 +136,7 @@ constrained_radius = 21.0
 min_angle_threshold = 65.8
 
 [node name="Point12" parent="Test2" unique_id=1894479005 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(866.49207, 728.1128)
+position = Vector2(1896.3138, 785.6696)
 scale = Vector2(0.28, 0.28)
 texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point11")
@@ -140,7 +145,7 @@ constrained_radius = 21.0
 min_angle_threshold = 65.8
 
 [node name="Point13" parent="Test2" unique_id=1381959917 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(883.8337, 716.26935)
+position = Vector2(1875.9005, 780.7405)
 scale = Vector2(0.28, 0.28)
 texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point12")
@@ -149,7 +154,7 @@ constrained_radius = 21.0
 min_angle_threshold = 65.8
 
 [node name="Point14" parent="Test2" unique_id=748733821 node_paths=PackedStringArray("up_point") instance=ExtResource("2_k7glv")]
-position = Vector2(901.7608, 705.3324)
+position = Vector2(1855.5399, 775.59796)
 scale = Vector2(0.28, 0.28)
 texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point13")
@@ -157,24 +162,28 @@ constrained_radius = 21.0
 min_angle_threshold = 65.8
 
 [node name="Line" type="Node2D" parent="." unique_id=16782438]
+visible = false
 script = ExtResource("3_etlhb")
 interpolation_step = 2
 
 [node name="Line2D" type="Line2D" parent="Line" unique_id=1273159640]
+visible = false
 z_index = 1
-points = PackedVector2Array(696, 670, 694.85095, 690.96857, 704.5321, 709.6039, 717.06036, 726.45746, 732.18933, 741.02155, 749.82184, 752.4275, 769.6004, 759.4849, 790.5233, 761.28265, 811.2393, 757.8407, 830.79565, 750.18884, 849.0523, 739.8113, 866.49207, 728.1128, 883.8337, 716.26935, 901.7608, 705.3324)
+points = PackedVector2Array(2095, 725.99994, 2086.3416, 745.1319, 2074.7424, 762.6379, 2059.4148, 776.99274, 2041.1237, 787.30945, 2021.1141, 793.68286, 2000.3445, 796.7844, 1979.3535, 797.4009, 1958.3884, 796.1903, 1937.5454, 793.627, 1916.8541, 790.0395, 1896.3138, 785.6696, 1875.9005, 780.7405, 1855.5399, 775.59796)
 width_curve = SubResource("Curve_etlhb")
 default_color = Color(0.36011422, 0.56750643, 0.35535017, 1)
+gradient = SubResource("Gradient_0eqgt")
 joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2
 antialiased = true
 
 [node name="Line2DLine" type="Line2D" parent="Line" unique_id=1610524021]
-points = PackedVector2Array(696, 670, 694.85095, 690.96857, 704.5321, 709.6039, 717.06036, 726.45746, 732.18933, 741.02155, 749.82184, 752.4275, 769.6004, 759.4849, 790.5233, 761.28265, 811.2393, 757.8407, 830.79565, 750.18884, 849.0523, 739.8113, 866.49207, 728.1128, 883.8337, 716.26935, 901.7608, 705.3324)
+visible = false
+position = Vector2(1, 0)
+points = PackedVector2Array(2095, 725.99994, 2086.3416, 745.1319, 2074.7424, 762.6379, 2059.4148, 776.99274, 2041.1237, 787.30945, 2021.1141, 793.68286, 2000.3445, 796.7844, 1979.3535, 797.4009, 1958.3884, 796.1903, 1937.5454, 793.627, 1916.8541, 790.0395, 1896.3138, 785.6696, 1875.9005, 780.7405, 1855.5399, 775.59796)
 width = 12.0
 width_curve = SubResource("Curve_etlhb")
-default_color = Color(0, 0, 0, 1)
 texture_mode = 1
 joint_mode = 2
 begin_cap_mode = 2
@@ -182,7 +191,6 @@ end_cap_mode = 2
 antialiased = true
 
 [node name="Line2" type="Node2D" parent="." unique_id=1109104160]
-visible = false
 position = Vector2(35, -14)
 script = ExtResource("5_pt0bp")
 line_wight = 20.0

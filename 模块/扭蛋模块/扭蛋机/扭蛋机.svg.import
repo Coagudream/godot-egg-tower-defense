@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1aiavcsf5ll5"
-path="res://.godot/imported/敌人1.png-151f75e7db39303c885148abcc9bd078.ctex"
+uid="uid://dcr17fmigfpmy"
+path="res://.godot/imported/扭蛋机.svg-71625dd96d0d652863474d934f022b22.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://模块/战斗场/放置区/敌人1.png"
-dest_files=["res://.godot/imported/敌人1.png-151f75e7db39303c885148abcc9bd078.ctex"]
+source_file="res://模块/扭蛋模块/扭蛋机/扭蛋机.svg"
+dest_files=["res://.godot/imported/扭蛋机.svg-71625dd96d0d652863474d934f022b22.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=2.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

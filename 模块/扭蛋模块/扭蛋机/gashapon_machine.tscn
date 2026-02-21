@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://xqq7x8vfg5s2"]
 
-[ext_resource type="Script" uid="uid://civkwo1faea0j" path="res://模块/扭蛋机/gashapon_machine.gd" id="1_6ocgt"]
+[ext_resource type="Script" uid="uid://civkwo1faea0j" path="res://模块/扭蛋模块/扭蛋机/gashapon_machine.gd" id="1_6ocgt"]
 [ext_resource type="Script" uid="uid://busd3yfk5p1mx" path="res://addons/godot-rapier2d/custom_nodes/rapier_static_body_2d.gd" id="2_g2rle"]
-[ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋机/扭蛋/gashapon.tscn" id="2_yat1u"]
+[ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋模块/扭蛋机/扭蛋/gashapon.tscn" id="2_yat1u"]
 [ext_resource type="Script" uid="uid://cburu6b4ckehs" path="res://addons/godot-rapier2d/custom_nodes/rapier_area_2d.gd" id="3_4lxsw"]
 [ext_resource type="PackedScene" uid="uid://blyjeqis5conq" path="res://通用/UI类/旋钮/button.tscn" id="5_ashue"]
 [ext_resource type="Texture2D" uid="uid://dtpwguy6js310" path="res://通用/UI类/旋钮/旋钮.png" id="6_nxof5"]
-[ext_resource type="Script" uid="uid://b72hnp3jv3ir8" path="res://模块/扭蛋机/gashapon_manager.gd" id="7_4lxsw"]
+[ext_resource type="Script" uid="uid://b72hnp3jv3ir8" path="res://模块/扭蛋模块/扭蛋机/gashapon_manager.gd" id="7_4lxsw"]
 [ext_resource type="Texture2D" uid="uid://ddytx6uixifr3" path="res://通用/UI类/旋钮/旋钮2.png" id="7_yat1u"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_tsa8h"]
