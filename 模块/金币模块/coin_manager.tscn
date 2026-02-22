@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bb7doodx26gsa"]
+
+[ext_resource type="Script" uid="uid://d4gfg2ah13u4j" path="res://模块/金币模块/coin_manager.gd" id="1_bp0f5"]
+[ext_resource type="Texture2D" uid="uid://c8rstq1d8e5pl" path="res://模块/扭蛋模块/coins-line.svg" id="1_nrel2"]
+[ext_resource type="FontFile" uid="uid://dvb57xjv7q1vl" path="res://通用/UI类/字体/jf_open_粉圓字型.ttf" id="2_bp0f5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b46ci"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 0.8509804, 1)
+border_width_left = 14
+border_width_top = 14
+border_width_right = 14
+border_width_bottom = 14
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_size = 1
+shadow_offset = Vector2(-14, 14)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3affo"]
+font = ExtResource("2_bp0f5")
+font_size = 74
+font_color = Color(0, 0, 0, 1)
+
+[node name="CoinManager" type="PanelContainer" unique_id=1682074642]
+custom_minimum_size = Vector2(500, 0)
+offset_right = 523.0
+offset_bottom = 136.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_b46ci")
+script = ExtResource("1_bp0f5")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1210746942]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1249490035]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1943730910]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+texture = ExtResource("1_nrel2")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1986091228]
+layout_mode = 2
+size_flags_vertical = 1
+text = "114514"
+label_settings = SubResource("LabelSettings_3affo")
+horizontal_alignment = 1
+vertical_alignment = 1

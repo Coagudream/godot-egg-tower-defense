@@ -4,7 +4,7 @@ extends BulletPositionStrategy
 
 var spiral_turns: float = 2.5   # 螺旋圈数
 
-func generate_positions(center: Vector2, base_direction: Vector2, count: int) -> Array[Vector2]:
+func generate_positions(center: Vector2, _base_direction: Vector2, count: int) -> Array[Vector2]:
 	var positions: Array[Vector2] = []
 	if count <= 0: return positions
 	for i in count:

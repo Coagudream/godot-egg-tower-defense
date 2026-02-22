@@ -1,22 +1,9 @@
 [gd_scene format=3 uid="uid://0d5kq8vmmxgx"]
 
-[ext_resource type="Script" uid="uid://c4bbiauppk6kf" path="res://通用/程序性动画/test_2.gd" id="1_yrb4f"]
+[ext_resource type="Script" uid="uid://c4bbiauppk6kf" path="res://通用/程序性动画/point_manager.gd" id="1_yrb4f"]
 [ext_resource type="PackedScene" uid="uid://cva6s3ffprakk" path="res://通用/程序性动画/point.tscn" id="2_k7glv"]
 [ext_resource type="Script" uid="uid://bns078li5r5kq" path="res://通用/程序性动画/line.gd" id="3_etlhb"]
 [ext_resource type="Script" uid="uid://b2qvvo0niurjm" path="res://通用/程序性动画/line_2.gd" id="5_pt0bp"]
-
-[sub_resource type="Gradient" id="Gradient_etlhb"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.5761194, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2c2nu"]
-gradient = SubResource("Gradient_etlhb")
-width = 128
-height = 128
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
 
 [sub_resource type="Curve" id="Curve_etlhb"]
 _limits = [0.0, 10.0, 0.0, 1.0]
@@ -31,145 +18,130 @@ metadata/_snap_count = 100
 
 [node name="Node" type="Node" unique_id=1800879302]
 
-[node name="Test2" type="Node2D" parent="." unique_id=1980774287]
+[node name="PointManager" type="Node2D" parent="." unique_id=1980774287]
 script = ExtResource("1_yrb4f")
-all_constrained_radius = 21.0
+all_constrained_radius = 34.945
 all_min_angle_threshold = 65.8
 metadata/_edit_lock_ = true
 
-[node name="Point" parent="Test2" unique_id=689347922 node_paths=PackedStringArray("down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(2095, 725.99994)
+[node name="Point" parent="PointManager" unique_id=689347922 node_paths=PackedStringArray("down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(1548, 723.99994)
 scale = Vector2(0.28, 0.28)
-texture = SubResource("GradientTexture2D_2c2nu")
 down_point = NodePath("../Point2")
-constrained_radius = 21.0
+constrained_radius = 34.945
 min_angle_threshold = 65.8
 
-[node name="Point2" parent="Test2" unique_id=1081457005 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(2086.3416, 745.1319)
+[node name="Point2" parent="PointManager" unique_id=1081457005 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(1518.2028, 742.2559)
 scale = Vector2(0.28, 0.28)
-texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point")
 down_point = NodePath("../Point3")
-constrained_radius = 21.0
+constrained_radius = 34.945
 min_angle_threshold = 65.8
 
-[node name="Point3" parent="Test2" unique_id=464341530 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(2074.7424, 762.6379)
+[node name="Point3" parent="PointManager" unique_id=464341530 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(1508.6632, 708.6382)
 scale = Vector2(0.28, 0.28)
-texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point2")
 down_point = NodePath("../Point4")
-constrained_radius = 21.0
+constrained_radius = 34.945
 min_angle_threshold = 65.8
 
-[node name="Point4" parent="Test2" unique_id=1818126369 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(2059.4148, 776.99274)
+[node name="Point4" parent="PointManager" unique_id=1818126369 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(1479.5696, 689.2807)
 scale = Vector2(0.28, 0.28)
-texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point3")
 down_point = NodePath("../Point5")
-constrained_radius = 21.0
+constrained_radius = 34.945
 min_angle_threshold = 65.8
 
-[node name="Point5" parent="Test2" unique_id=466129062 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(2041.1237, 787.30945)
+[node name="Point5" parent="PointManager" unique_id=466129062 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(1473.3468, 654.8942)
 scale = Vector2(0.28, 0.28)
-texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point4")
 down_point = NodePath("../Point6")
-constrained_radius = 21.0
+constrained_radius = 34.945
 min_angle_threshold = 65.8
 
-[node name="Point6" parent="Test2" unique_id=1107877519 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(2021.1141, 793.68286)
+[node name="Point6" parent="PointManager" unique_id=1107877519 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(1486.3765, 622.46924)
 scale = Vector2(0.28, 0.28)
-texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point5")
 down_point = NodePath("../Point7")
-constrained_radius = 21.0
+constrained_radius = 34.945
 min_angle_threshold = 65.8
 
-[node name="Point7" parent="Test2" unique_id=1019918261 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(2000.3445, 796.7844)
+[node name="Point7" parent="PointManager" unique_id=1019918261 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(1521.1561, 619.0735)
 scale = Vector2(0.28, 0.28)
-texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point6")
 down_point = NodePath("../Point8")
-constrained_radius = 21.0
+constrained_radius = 34.945
 min_angle_threshold = 65.8
 
-[node name="Point8" parent="Test2" unique_id=1719779609 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(1979.3535, 797.4009)
+[node name="Point8" parent="PointManager" unique_id=1719779609 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(1553.3599, 632.6407)
 scale = Vector2(0.28, 0.28)
-texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point7")
 down_point = NodePath("../Point9")
-constrained_radius = 21.0
+constrained_radius = 34.945
 min_angle_threshold = 65.8
 
-[node name="Point9" parent="Test2" unique_id=1193707890 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(1958.3884, 796.1903)
+[node name="Point9" parent="PointManager" unique_id=1193707890 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(1579.8794, 655.3974)
 scale = Vector2(0.28, 0.28)
-texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point8")
 down_point = NodePath("../Point10")
-constrained_radius = 21.0
+constrained_radius = 34.945
 min_angle_threshold = 65.8
 
-[node name="Point10" parent="Test2" unique_id=65468885 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(1937.5454, 793.627)
+[node name="Point10" parent="PointManager" unique_id=65468885 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(1599.3689, 684.4028)
 scale = Vector2(0.28, 0.28)
-texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point9")
 down_point = NodePath("../Point11")
-constrained_radius = 21.0
+constrained_radius = 34.945
 min_angle_threshold = 65.8
 
-[node name="Point11" parent="Test2" unique_id=1902418331 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(1916.8541, 790.0395)
+[node name="Point11" parent="PointManager" unique_id=1902418331 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(1599.23, 719.3475)
 scale = Vector2(0.28, 0.28)
-texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point10")
 down_point = NodePath("../Point12")
-constrained_radius = 21.0
+constrained_radius = 34.945
 min_angle_threshold = 65.8
 
-[node name="Point12" parent="Test2" unique_id=1894479005 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(1896.3138, 785.6696)
+[node name="Point12" parent="PointManager" unique_id=1894479005 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(1580.5034, 748.8512)
 scale = Vector2(0.28, 0.28)
-texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point11")
 down_point = NodePath("../Point13")
-constrained_radius = 21.0
+constrained_radius = 34.945
 min_angle_threshold = 65.8
 
-[node name="Point13" parent="Test2" unique_id=1381959917 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
-position = Vector2(1875.9005, 780.7405)
+[node name="Point13" parent="PointManager" unique_id=1381959917 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("2_k7glv")]
+position = Vector2(1547.8413, 761.27454)
 scale = Vector2(0.28, 0.28)
-texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point12")
 down_point = NodePath("../Point14")
-constrained_radius = 21.0
+constrained_radius = 34.945
 min_angle_threshold = 65.8
 
-[node name="Point14" parent="Test2" unique_id=748733821 node_paths=PackedStringArray("up_point") instance=ExtResource("2_k7glv")]
-position = Vector2(1855.5399, 775.59796)
+[node name="Point14" parent="PointManager" unique_id=748733821 node_paths=PackedStringArray("up_point") instance=ExtResource("2_k7glv")]
+position = Vector2(1515.1617, 748.8972)
 scale = Vector2(0.28, 0.28)
-texture = SubResource("GradientTexture2D_2c2nu")
 up_point = NodePath("../Point13")
-constrained_radius = 21.0
+constrained_radius = 34.945
 min_angle_threshold = 65.8
 
-[node name="Line" type="Node2D" parent="." unique_id=16782438]
-visible = false
+[node name="Line" type="Node2D" parent="." unique_id=16782438 node_paths=PackedStringArray("point_manager")]
 script = ExtResource("3_etlhb")
+point_manager = NodePath("../PointManager")
 interpolation_step = 2
 
 [node name="Line2D" type="Line2D" parent="Line" unique_id=1273159640]
-visible = false
 z_index = 1
-points = PackedVector2Array(2095, 725.99994, 2086.3416, 745.1319, 2074.7424, 762.6379, 2059.4148, 776.99274, 2041.1237, 787.30945, 2021.1141, 793.68286, 2000.3445, 796.7844, 1979.3535, 797.4009, 1958.3884, 796.1903, 1937.5454, 793.627, 1916.8541, 790.0395, 1896.3138, 785.6696, 1875.9005, 780.7405, 1855.5399, 775.59796)
+points = PackedVector2Array(1548, 723.99994, 1518.2028, 742.2559, 1508.6632, 708.6382, 1479.5696, 689.2807, 1473.3468, 654.8942, 1486.3765, 622.46924, 1521.1561, 619.0735, 1553.3599, 632.6407, 1579.8794, 655.3974, 1599.3689, 684.4028, 1599.23, 719.3475, 1580.5034, 748.8512, 1547.8413, 761.27454, 1515.1617, 748.8972)
 width_curve = SubResource("Curve_etlhb")
 default_color = Color(0.36011422, 0.56750643, 0.35535017, 1)
 gradient = SubResource("Gradient_0eqgt")
@@ -179,9 +151,8 @@ end_cap_mode = 2
 antialiased = true
 
 [node name="Line2DLine" type="Line2D" parent="Line" unique_id=1610524021]
-visible = false
 position = Vector2(1, 0)
-points = PackedVector2Array(2095, 725.99994, 2086.3416, 745.1319, 2074.7424, 762.6379, 2059.4148, 776.99274, 2041.1237, 787.30945, 2021.1141, 793.68286, 2000.3445, 796.7844, 1979.3535, 797.4009, 1958.3884, 796.1903, 1937.5454, 793.627, 1916.8541, 790.0395, 1896.3138, 785.6696, 1875.9005, 780.7405, 1855.5399, 775.59796)
+points = PackedVector2Array(1548, 723.99994, 1518.2028, 742.2559, 1508.6632, 708.6382, 1479.5696, 689.2807, 1473.3468, 654.8942, 1486.3765, 622.46924, 1521.1561, 619.0735, 1553.3599, 632.6407, 1579.8794, 655.3974, 1599.3689, 684.4028, 1599.23, 719.3475, 1580.5034, 748.8512, 1547.8413, 761.27454, 1515.1617, 748.8972)
 width = 12.0
 width_curve = SubResource("Curve_etlhb")
 texture_mode = 1
@@ -191,9 +162,11 @@ end_cap_mode = 2
 antialiased = true
 
 [node name="Line2" type="Node2D" parent="." unique_id=1109104160]
+visible = false
 position = Vector2(35, -14)
 script = ExtResource("5_pt0bp")
 line_wight = 20.0
 
 [node name="Anchor" type="Marker2D" parent="." unique_id=1354342917]
+visible = false
 position = Vector2(767, 543)

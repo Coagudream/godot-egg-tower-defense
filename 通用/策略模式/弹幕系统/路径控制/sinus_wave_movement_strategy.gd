@@ -6,7 +6,7 @@ extends BulletMovementStrategy
 @export var frequency: float = 10.0
 var base_direction: Vector2
 
-func _init(base_dir: Vector2 = Vector2.RIGHT):
+func _init(base_dir: Vector2 = Vector2.RIGHT) -> void:
 	base_direction = base_dir.normalized()
 
 func get_desired_direction(
@@ -16,6 +16,6 @@ func get_desired_direction(
 	delta: float,
 	_target: Vector2 = Vector2.INF
 ) -> Vector2:
-	var perp = base_direction.rotated(deg_to_rad(90))
-	var wave = sin(time_alive * frequency) * amplitude * delta
+	var perp : Vector2 = base_direction.rotated(deg_to_rad(90))
+	var wave : float = sin(time_alive * frequency) * amplitude * delta
 	return (current_vel + perp * wave).normalized()

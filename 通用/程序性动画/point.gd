@@ -1,7 +1,6 @@
 @tool
 extends Marker2D
 
-@onready var anchor: Marker2D = $"../../Anchor"
 
 @export var up_point:Node2D
 @export var down_point:Node2D
@@ -17,13 +16,9 @@ func constrained() -> void:
 			#中间的点
 			var down_point_position :Vector2 =enforce_min_angle_signed(up_point.global_position,self.global_position,down_point.global_position,min_angle_threshold)
 			down_point.global_position = (down_point_position - self.global_position).normalized()*constrained_radius + self.global_position
-			
 		#第一个点
 		down_point.global_position = (down_point.global_position - self.global_position).normalized()*constrained_radius + self.global_position
-		
 	else:
-		#最后的点
-		#self.global_position = anchor.global_position
 		pass
 
 

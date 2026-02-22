@@ -22,10 +22,7 @@ size = Vector2(13.999994, 630.0001)
 size = Vector2(14.0000105, 524.00006)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g5s1x"]
-size = Vector2(14.000002, 556.00006)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yat1u"]
-size = Vector2(211.90622, 15.000023)
+size = Vector2(14.000002, 524)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mwjeh"]
 size = Vector2(704.47754, 862.6865)
@@ -64,7 +61,7 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
 shadow_size = 1
-shadow_offset = Vector2(-14, 14)
+shadow_offset = Vector2(-14, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g2rle"]
 content_margin_left = 0.0
@@ -81,6 +78,22 @@ corner_radius_top_left = 50
 corner_radius_top_right = 50
 corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fjie2"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 0.8509804, 0)
+border_width_left = 14
+border_width_top = 14
+border_width_right = 14
+border_width_bottom = 14
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 50
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [node name="GashaponMachine" type="Node2D" unique_id=707712087]
 script = ExtResource("1_6ocgt")
@@ -109,16 +122,10 @@ scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_deeuj")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=438021359]
-position = Vector2(14.99998, 216.99998)
+position = Vector2(30.999977, 216.99998)
 rotation = 1.5707964
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_g5s1x")
-
-[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=677374129]
-position = Vector2(-255.5, 315.95313)
-rotation = 1.5707964
-scale = Vector2(0.9999999, 0.9999999)
-shape = SubResource("RectangleShape2D_yat1u")
 
 [node name="GashaponArea" type="Area2D" parent="." unique_id=48833843]
 position = Vector2(-9, -67)
@@ -137,10 +144,10 @@ position = Vector2(42, 431)
 [node name="Marker2D" type="Marker2D" parent="MarkerGroup" unique_id=1960198494]
 
 [node name="Marker2D2" type="Marker2D" parent="MarkerGroup" unique_id=634579172]
-position = Vector2(49, 0)
+position = Vector2(61, 1)
 
 [node name="Marker2D3" type="Marker2D" parent="MarkerGroup" unique_id=441104559]
-position = Vector2(-58, 0)
+position = Vector2(-69, 0)
 
 [node name="GashaponMachineUI2" type="Control" parent="." unique_id=1153695942]
 z_index = 2
@@ -178,16 +185,26 @@ metadata/_edit_use_anchors_ = true
 [node name="Panel3" type="Panel" parent="GashaponMachineUI2" unique_id=573320837]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.0155000305
-anchor_top = 0.06
-anchor_right = 0.0155000305
-anchor_bottom = 0.06
-offset_left = -88.775
-offset_top = 378.0
-offset_right = 163.22525
-offset_bottom = 478.99994
+offset_left = -88.0
+offset_top = 380.0
+offset_right = 172.0
+offset_bottom = 481.99994
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_g2rle")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel4" type="Panel" parent="GashaponMachineUI2" unique_id=350038119]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 5.76
+anchor_top = -8.120001
+anchor_right = 5.86
+anchor_bottom = -8.120001
+offset_left = -99.0
+offset_top = 3.0517578e-05
+offset_bottom = 254.00003
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_fjie2")
 metadata/_edit_use_anchors_ = true
 
 [node name="RotationButtonX1" parent="GashaponMachineUI2" unique_id=1665183918 instance=ExtResource("5_ashue")]
@@ -240,7 +257,7 @@ position = Vector2(151, -126)
 position = Vector2(151, -126)
 
 [node name="Gashapon8" parent="GashaponManager" unique_id=827527268 instance=ExtResource("2_yat1u")]
-position = Vector2(151, -126)
+position = Vector2(61, -240)
 
 [node name="Gashapon9" parent="GashaponManager" unique_id=1313342733 instance=ExtResource("2_yat1u")]
 position = Vector2(14, -86)

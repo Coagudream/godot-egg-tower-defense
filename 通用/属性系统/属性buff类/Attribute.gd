@@ -24,7 +24,7 @@ var buffs: Array[AttributeBuff] = []
 
 ## 该属性位于的属性集
 # TODO不确定
-var attribute_set:
+var attribute_set:Variant:
 	get():
 		return attribute_set.get_ref()
 

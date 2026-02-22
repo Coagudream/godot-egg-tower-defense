@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dtvmi6s7nagsm" path="res://实体/发射物/bullet.tscn" id="1_dd2h0"]
 [ext_resource type="Script" uid="uid://bfso7wjpsxe06" path="res://自定义资源/扭蛋/gashapon_visual_data.gd" id="2_n7yaw"]
 [ext_resource type="Script" uid="uid://cqvj6kr1r0rsl" path="res://自定义资源/扭蛋/gashapon_stats_data.gd" id="3_grond"]
-[ext_resource type="PackedScene" uid="uid://dlpo4fl5lrkb" path="res://粒子/wheal.tscn" id="5_kg4qb"]
+[ext_resource type="PackedScene" uid="uid://dlpo4fl5lrkb" path="res://动画/粒子/wheal.tscn" id="5_kg4qb"]
 
 [sub_resource type="Resource" id="Resource_kg4qb"]
 script = ExtResource("3_grond")

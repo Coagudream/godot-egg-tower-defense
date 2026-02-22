@@ -21,7 +21,7 @@ var current_gasgapon:Array[Node2D]:
 
 func _ready() -> void:
 	rotation_button_x_1.end_rotation.connect(start_random_selection)
-	rotation_button_x_5.end_rotation.connect(func()-> void:start_random_selection(3))
+	rotation_button_x_5.end_rotation.connect(func()-> void:start_random_selection(5))
 
 
 func start_random_selection(count:int = 1) -> void:

@@ -1,10 +1,10 @@
 @tool
 extends Node2D
 
-@onready var test_2: Node2D = $"../Test2"
 @onready var line_2d: Line2D = $Line2D
 @onready var line_2d_line: Line2D = $Line2DLine
 
+@export var point_manager: PointManager
 @export var interpolation:bool = false
 @export var interpolation_step:int = 1
 
@@ -14,7 +14,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if not interpolation:
 		var points_array: PackedVector2Array
-		for points:Node2D in test_2.get_children():
+		for points:Node2D in point_manager.get_children():
 			points_array.append(points.global_position)
 		line_2d.points = points_array
 		line_2d_line.points = points_array
@@ -22,7 +22,7 @@ func _process(_delta: float) -> void:
 	
 	else:
 		var points_array: PackedVector2Array
-		for points:Node2D in test_2.get_children():
+		for points:Node2D in point_manager.get_children():
 			points_array.append(points.global_position)
 		var interpolated_array:PackedVector2Array = interpolate_points(points_array,interpolation_step)
 		line_2d.points = interpolated_array

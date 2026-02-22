@@ -11,6 +11,6 @@ func get_initial_direction(spawn_pos: Vector2, center: Vector2, target_pos: Vect
 ## @time_alive    子弹已存活时间（秒）
 ## @delta         帧时间
 ## @target_pos    可选的目标位置（追踪用）
-func get_desired_direction(current_pos: Vector2,current_vel: Vector2,time_alive: float,delta: float,target_pos: Vector2 = Vector2.INF) -> Vector2:
+func get_desired_direction(_current_pos: Vector2,current_vel: Vector2,_time_alive: float,_delta: float,_target_pos: Vector2 = Vector2.INF) -> Vector2:
 	# 默认保持直线
 	return current_vel.normalized() if current_vel.length_squared() > 0 else Vector2.RIGHT

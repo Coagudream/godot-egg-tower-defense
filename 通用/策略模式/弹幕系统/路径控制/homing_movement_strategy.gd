@@ -15,7 +15,7 @@ func get_desired_direction(
 		return current_vel.normalized()
 	
 	var desired: Vector2 = (target_pos - current_pos).normalized()
-	var max_turn = deg_to_rad(turn_speed_deg * delta)
-	var angle_diff = current_vel.angle_to(desired)
-	var turn = clamp(angle_diff, -max_turn, max_turn)
+	var max_turn :float= deg_to_rad(turn_speed_deg * delta)
+	var angle_diff  :float= current_vel.angle_to(desired)
+	var turn :float= clamp(angle_diff, -max_turn, max_turn)
 	return current_vel.rotated(turn).normalized()

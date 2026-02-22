@@ -1,32 +1,13 @@
 [gd_scene format=3 uid="uid://bubxxrufj3o88"]
 
-[ext_resource type="Script" uid="uid://rfqmd6urnqe0" path="res://实体/敌人/enemy.gd" id="1_6bxoh"]
+[ext_resource type="Script" uid="uid://rfqmd6urnqe0" path="res://实体/敌人/类/单体/enemy.gd" id="1_6bxoh"]
 [ext_resource type="Texture2D" uid="uid://c1aiavcsf5ll5" path="res://模块/战斗模块/放置区/敌人1.png" id="1_p2588"]
 [ext_resource type="Script" uid="uid://caw5k3amelbhs" path="res://通用/属性系统/AttributeComponent.gd" id="2_oql83"]
-[ext_resource type="Script" uid="uid://dx4gnl7q3w600" path="res://通用/属性系统/属性buff类/Attribute.gd" id="3_rytlh"]
-[ext_resource type="Script" uid="uid://cc0pwdweer34d" path="res://通用/属性系统/属性buff类/AttributeSet.gd" id="4_1rxxs"]
+[ext_resource type="Resource" uid="uid://bsdl7evyjgklt" path="res://实体/敌人/类/enemy_attribute_set.tres" id="3_w30qj"]
 [ext_resource type="PackedScene" uid="uid://nnfakwkk5yg1" path="res://通用/攻击和受击组件/受击框/hitbox.tscn" id="5_oql83"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6bxoh"]
 radius = 37.0
-
-[sub_resource type="Resource" id="Resource_4i81j"]
-script = ExtResource("3_rytlh")
-attribute_name = "health"
-base_value = 100.0
-metadata/_custom_type_script = "uid://dx4gnl7q3w600"
-
-[sub_resource type="Resource" id="Resource_oql83"]
-script = ExtResource("3_rytlh")
-attribute_name = "speed"
-base_value = 500.0
-metadata/_custom_type_script = "uid://dx4gnl7q3w600"
-
-[sub_resource type="Resource" id="Resource_j41ly"]
-resource_local_to_scene = true
-script = ExtResource("4_1rxxs")
-attributes = Array[ExtResource("3_rytlh")]([SubResource("Resource_4i81j"), SubResource("Resource_oql83")])
-metadata/_custom_type_script = "uid://cc0pwdweer34d"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_oql83"]
 radius = 40.1995
@@ -45,7 +26,7 @@ disabled = true
 
 [node name="AttributeComponent" type="Node" parent="." unique_id=1293319557]
 script = ExtResource("2_oql83")
-attribute_set = SubResource("Resource_j41ly")
+attribute_set = ExtResource("3_w30qj")
 metadata/_custom_type_script = "uid://caw5k3amelbhs"
 
 [node name="Hitbox" parent="." unique_id=1587182582 node_paths=PackedStringArray("target") instance=ExtResource("5_oql83")]

@@ -1,4 +1,5 @@
 @tool
+class_name PointManager
 extends Node2D
 
 @onready var point: Marker2D = $Point
@@ -14,8 +15,3 @@ extends Node2D
 		all_min_angle_threshold = v
 		for points in get_children():
 			points.min_angle_threshold = all_min_angle_threshold
-
-
-func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		point.global_position = get_global_mouse_position()

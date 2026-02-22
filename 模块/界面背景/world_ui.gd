@@ -7,7 +7,7 @@ var tween_position:Tween
 func _ready() -> void:
 	Events.request_open_wood_ui.connect(open_wood_ui)
 	Events.request_close_wood_ui.connect(close_wood_ui)
-	
+
 
 func open_wood_ui() -> void:
 	if tween_position and tween_position.is_running():

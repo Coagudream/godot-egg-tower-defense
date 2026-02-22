@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttributeSet" format=3 uid="uid://bsdl7evyjgklt"]
+
+[ext_resource type="Script" uid="uid://dx4gnl7q3w600" path="res://通用/属性系统/属性buff类/Attribute.gd" id="1_b7s2t"]
+[ext_resource type="Script" uid="uid://cc0pwdweer34d" path="res://通用/属性系统/属性buff类/AttributeSet.gd" id="2_srk68"]
+
+[sub_resource type="Resource" id="Resource_4i81j"]
+script = ExtResource("1_b7s2t")
+attribute_name = "health"
+base_value = 100.0
+metadata/_custom_type_script = "uid://dx4gnl7q3w600"
+
+[sub_resource type="Resource" id="Resource_oql83"]
+script = ExtResource("1_b7s2t")
+attribute_name = "speed"
+base_value = 500.0
+metadata/_custom_type_script = "uid://dx4gnl7q3w600"
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("2_srk68")
+attributes = Array[ExtResource("1_b7s2t")]([SubResource("Resource_4i81j"), SubResource("Resource_oql83")])
+metadata/_custom_type_script = "uid://cc0pwdweer34d"

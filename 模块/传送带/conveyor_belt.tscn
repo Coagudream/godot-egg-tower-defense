@@ -11,19 +11,16 @@ distance = 3.0
 size = Vector2(30, 314.00003)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
-size = Vector2(8, 94.000015)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dxu8t"]
-size = Vector2(1307.7501, 4)
+size = Vector2(8, 225.00002)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2qjqo"]
-size = Vector2(67.989, 4.6249437)
+size = Vector2(199.99998, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1io2t"]
-size = Vector2(620, 64)
+size = Vector2(620, 63)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
-size = Vector2(1282.5, 88)
+size = Vector2(1273.5, 139)
 
 [node name="ConveyorBelt" type="Node2D" unique_id=1107836245]
 z_index = 2
@@ -45,19 +42,13 @@ scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_6ocgt")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D2" unique_id=2115265452]
-position = Vector2(-1739, -53.000004)
+position = Vector2(-1739, -118.499985)
 scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_0xm2m")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1416703146]
-position = Vector2(-1089.125, -98.00001)
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1035044014]
+position = Vector2(-1643, -227)
 scale = Vector2(0.9999998, 0.9999998)
-shape = SubResource("RectangleShape2D_dxu8t")
-
-[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1983496402]
-position = Vector2(-407.16476, -118.21518)
-rotation = -0.6422811
-scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_2qjqo")
 
 [node name="Impulse" type="Area2D" parent="." unique_id=242921629]
@@ -68,7 +59,7 @@ script = ExtResource("3_2qjqo")
 metadata/_custom_type_script = "uid://cburu6b4ckehs"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Impulse" unique_id=1829007055]
-position = Vector2(-141, -38)
+position = Vector2(-141, -38.5)
 shape = SubResource("RectangleShape2D_1io2t")
 debug_color = Color(0.6905861, 0.33363682, 0.9255077, 0.41960785)
 
@@ -80,7 +71,7 @@ script = ExtResource("3_2qjqo")
 metadata/_custom_type_script = "uid://cburu6b4ckehs"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Force" unique_id=873208694]
-position = Vector2(-1101.75, -50)
+position = Vector2(-1097.25, -76.5)
 shape = SubResource("RectangleShape2D_h2yge")
 debug_color = Color(0.6905861, 0.33363682, 0.9255077, 0.41960785)
 

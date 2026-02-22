@@ -8,12 +8,12 @@ extends BulletMovementStrategy
 var initial_angle: float = 0.0
 var initial_radius: float = 0.0
 
-func _init(start_angle: float = 0.0, start_radius: float = 50.0):
+func _init(start_angle: float = 0.0, start_radius: float = 50.0) -> void:
 	initial_angle = start_angle
 	initial_radius = start_radius
 
 func get_desired_direction(
-	current_pos: Vector2,
+	_current_pos: Vector2,
 	_current_vel: Vector2,
 	time_alive: float,
 	_delta: float,

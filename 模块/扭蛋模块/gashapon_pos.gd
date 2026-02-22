@@ -57,7 +57,7 @@ func _process(delta: float) -> void:
 
 ##每帧调用（变量设置）
 func fire(center: Vector2, base_dir: Vector2 = Vector2.RIGHT) -> void:
-	var positions :Array[Vector2] = position_strategy.generate_positions(center, base_dir, attribute_component.get_attribute_value("count"))
+	var positions :Array[Vector2] = position_strategy.generate_positions(center, base_dir, int(attribute_component.get_attribute_value("count")))
 	for pos in positions:
 		var bullet :Node = gashapon_data.projectile_scene.instantiate() as Bullet
 		bullet.global_position = pos

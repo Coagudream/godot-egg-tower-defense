@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dlpo4fl5lrkb"]
 
-[ext_resource type="Texture2D" uid="uid://cvf8qlaa044yc" path="res://粒子/粒子1.png" id="1_57u3v"]
+[ext_resource type="Texture2D" uid="uid://cvf8qlaa044yc" path="res://动画/粒子/粒子1.png" id="1_57u3v"]
 
 [sub_resource type="Curve" id="Curve_8qmbf"]
 _limits = [0.0, 0.3, 0.0, 1.0]

@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://drxtlted2e083"]
+
+[ext_resource type="Script" uid="uid://da4xb0x38njnw" path="res://实体/敌人/类/蠕虫/enemy_2.gd" id="1_r4ups"]
+[ext_resource type="Script" uid="uid://c4bbiauppk6kf" path="res://通用/程序性动画/point_manager.gd" id="2_58kdl"]
+[ext_resource type="Script" uid="uid://caw5k3amelbhs" path="res://通用/属性系统/AttributeComponent.gd" id="2_a5gkw"]
+[ext_resource type="PackedScene" uid="uid://cva6s3ffprakk" path="res://通用/程序性动画/point.tscn" id="3_58kdl"]
+[ext_resource type="Script" uid="uid://bvf6u5dqlh61t" path="res://通用/攻击和受击组件/受击框/hitbox.gd" id="3_nmbt2"]
+[ext_resource type="Script" uid="uid://bns078li5r5kq" path="res://通用/程序性动画/line.gd" id="3_vb6ns"]
+[ext_resource type="Resource" uid="uid://bsdl7evyjgklt" path="res://实体/敌人/类/enemy_attribute_set.tres" id="3_x2har"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x2har"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c6kxn"]
+
+[sub_resource type="Curve" id="Curve_0h4kr"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0, 4), 0.0, 0.0, 0, 0, Vector2(1, 4), 0.0, 0.0, 0, 0]
+point_count = 2
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_k4fi6"]
+offsets = PackedFloat32Array(0.004716981, 0.4544025, 1)
+colors = PackedColorArray(0, 0.84950393, 0.91586804, 1, 0.8244699, 0.54189956, 0.85128444, 1, 0.75165915, 0.17282641, 0.48056537, 1)
+metadata/_snap_count = 100
+
+[node name="Node2D" type="Node2D" unique_id=883057271]
+
+[node name="Enemy2" type="CharacterBody2D" parent="." unique_id=869273182]
+script = ExtResource("1_r4ups")
+init_speed = 100.0
+metadata/_custom_type_script = "uid://c5qpdmvd63ugb"
+
+[node name="AttributeComponent" type="Node" parent="Enemy2" unique_id=469289424]
+script = ExtResource("2_a5gkw")
+attribute_set = ExtResource("3_x2har")
+metadata/_custom_type_script = "uid://caw5k3amelbhs"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy2" unique_id=2003697564]
+shape = SubResource("RectangleShape2D_x2har")
+disabled = true
+
+[node name="Hitbox" type="Area2D" parent="Enemy2" unique_id=467094182 node_paths=PackedStringArray("target")]
+collision_layer = 128
+collision_mask = 256
+script = ExtResource("3_nmbt2")
+target = NodePath("..")
+metadata/_custom_type_script = "uid://bvf6u5dqlh61t"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy2/Hitbox" unique_id=2029650884]
+shape = SubResource("RectangleShape2D_c6kxn")
+
+[node name="Label" type="Label" parent="Enemy2" unique_id=1525184339]
+offset_left = -19.0
+offset_top = -70.0
+offset_right = 21.0
+offset_bottom = -47.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+
+[node name="PointManager" type="Node2D" parent="." unique_id=295436869]
+script = ExtResource("2_58kdl")
+
+[node name="Point" parent="PointManager" unique_id=1327376053 node_paths=PackedStringArray("down_point") instance=ExtResource("3_58kdl")]
+position = Vector2(2, 1)
+down_point = NodePath("../Point2")
+constrained_radius = 20.0
+
+[node name="Point2" parent="PointManager" unique_id=497353715 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("3_58kdl")]
+position = Vector2(-2.4435391, -18.500128)
+up_point = NodePath("../Point")
+down_point = NodePath("../Point3")
+constrained_radius = 20.0
+
+[node name="Point3" parent="PointManager" unique_id=401985104 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("3_58kdl")]
+position = Vector2(7.7352004, -35.7162)
+up_point = NodePath("../Point2")
+down_point = NodePath("../Point4")
+constrained_radius = 20.0
+
+[node name="Point4" parent="PointManager" unique_id=1119246440 node_paths=PackedStringArray("up_point", "down_point") instance=ExtResource("3_58kdl")]
+position = Vector2(27.221588, -40.21961)
+up_point = NodePath("../Point3")
+down_point = NodePath("../Point5")
+constrained_radius = 20.0
+
+[node name="Point5" parent="PointManager" unique_id=1303541189 node_paths=PackedStringArray("up_point") instance=ExtResource("3_58kdl")]
+position = Vector2(39.599804, -24.51038)
+up_point = NodePath("../Point4")
+constrained_radius = 20.0
+
+[node name="Line" type="Node2D" parent="." unique_id=1762520936 node_paths=PackedStringArray("point_manager")]
+script = ExtResource("3_vb6ns")
+point_manager = NodePath("../PointManager")
+interpolation_step = 2
+
+[node name="Line2D" type="Line2D" parent="Line" unique_id=657772650]
+z_index = 1
+points = PackedVector2Array(2, 1, -2.4435391, -18.500128, 7.7352004, -35.7162, 27.221588, -40.21961, 39.599804, -24.51038)
+width_curve = SubResource("Curve_0h4kr")
+gradient = SubResource("Gradient_k4fi6")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line2DLine" type="Line2D" parent="Line" unique_id=969377768]
+points = PackedVector2Array(2, 1, -2.4435391, -18.500128, 7.7352004, -35.7162, 27.221588, -40.21961, 39.599804, -24.51038)
+width = 12.0
+width_curve = SubResource("Curve_0h4kr")
+default_color = Color(0, 0, 0, 1)
+texture_mode = 1
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true

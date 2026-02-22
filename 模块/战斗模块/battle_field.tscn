@@ -78,14 +78,14 @@ offset_bottom = -297.0
 [node name="GashaponArea" parent="." unique_id=1207973744 instance=ExtResource("5_nxlbk")]
 position = Vector2(0, 439)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2050946396]
+[node name="WaterMainMark" type="Sprite2D" parent="." unique_id=2050946396]
 clip_children = 1
 z_index = 1
 position = Vector2(-1.4543533e-05, -445.5)
 scale = Vector2(19.062498, 1.4218745)
 texture = SubResource("GradientTexture2D_346m3")
 
-[node name="WaterMain" parent="Sprite2D" unique_id=2066872891 instance=ExtResource("6_wt6dr")]
+[node name="WaterMain" parent="WaterMainMark" unique_id=2066872891 instance=ExtResource("6_wt6dr")]
 position = Vector2(-35.82951, -8.087921)
 scale = Vector2(0.05245902, 0.70329696)
 distance_between_springs = 45
