@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cf1ox85l8m1x"]
 
+[ext_resource type="Script" uid="uid://cqiqkirwo4lw8" path="res://模块/开始界面/start.gd" id="1_5k37h"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1svla"]
 content_margin_left = 0.0
 content_margin_top = 0.0
@@ -37,6 +39,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_5k37h")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=769845445]
 layout_mode = 1
@@ -71,22 +74,27 @@ layout_mode = 2
 theme_override_constants/separation = 134
 alignment = 1
 
-[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1670468899]
+[node name="Start" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1670468899]
 custom_minimum_size = Vector2(250, 100)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_ots34")
 
-[node name="Button2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1460301189]
+[node name="continue" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1460301189]
 custom_minimum_size = Vector2(250, 100)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_ots34")
 
-[node name="Button3" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=386383918]
+[node name="Set" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=386383918]
 custom_minimum_size = Vector2(250, 100)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_ots34")
 
-[node name="Button4" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1549443659]
+[node name="quit" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1549443659]
 custom_minimum_size = Vector2(250, 100)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_ots34")
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Set" to="." method="_on_set_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/quit" to="." method="_on_quit_pressed"]

@@ -76,6 +76,7 @@ corner_radius_bottom_left = 4
 corner_detail = 6
 
 [node name="WorldUI" type="Control" unique_id=960402173]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

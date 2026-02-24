@@ -23,14 +23,12 @@ func _process(_delta: float) -> void:
 	if not targeting:
 		return
 	if not current_gashapon:
-		reset()
 		return
 	area_2d.position = get_global_mouse_position() - collision_shape_2d.shape.size/2
 	line_2d.points = _get_points()
 
 func _get_points() -> Array:
 	if not current_gashapon:
-		reset()
 		return []
 	var points :Array = []
 	var start :Vector2= current_gashapon.global_position
@@ -62,8 +60,10 @@ func _on_card_aim_ended(_gashapon:Gashapon) -> void:
 		return
 	reset()
 	
-
+var x:int= 0
 func reset()  -> void:
+	x += 1
+	print(x)
 	targeting = false
 	line_2d.clear_points()
 	area_2d.position = Vector2.ZERO

@@ -21,8 +21,3 @@ func _physics_process(delta: float) -> void:
 		if body is not Gashapon:
 			return
 		body.apply_force(Vector2.LEFT*F*10*delta)
-		
-	for body in impulse.get_overlapping_bodies():
-		if body is not Gashapon:
-			return
-		body.apply_force(Vector2.LEFT*F*10*delta)

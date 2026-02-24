@@ -14,7 +14,8 @@ func open_wood_ui() -> void:
 		tween_position.kill()
 	tween_position = create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	tween_position.parallel().tween_property(game_ui_1,"position",Vector2(1220.0,0.0),0.5)
-
+	tween_position.tween_callback(func() -> void: get_tree().paused = false )
+	
 
 
 func close_wood_ui() -> void:
@@ -22,3 +23,4 @@ func close_wood_ui() -> void:
 		tween_position.kill()
 	tween_position = create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	tween_position.parallel().tween_property(game_ui_1,"position",Vector2(0.0,0.0),0.5)
+	tween_position.tween_callback(func() -> void: get_tree().paused = true )

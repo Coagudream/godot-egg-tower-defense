@@ -47,6 +47,7 @@ corner_radius_bottom_left = 100
 corner_detail = 16
 
 [node name="CheckButton" type="CheckButton" unique_id=687197609]
+process_mode = 3
 custom_minimum_size = Vector2(100, 50)
 offset_right = 314.0
 offset_bottom = 168.0

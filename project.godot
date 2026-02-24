@@ -18,6 +18,7 @@ config/features=PackedStringArray("4.6", "Forward Plus")
 [autoload]
 
 Events="*uid://lr340hs5v7vh"
+SceneManager="*uid://dtcsbekr5ygll"
 
 [debug]
 

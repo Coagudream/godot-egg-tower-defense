@@ -71,5 +71,8 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 func  _physics_process(_delta: float) -> void:
 	shadow.rotation =- self.rotation
 
+func _input(event: InputEvent) -> void:
+	pass
+
 func die() -> void:
 	queue_free()
