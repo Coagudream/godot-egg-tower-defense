@@ -12,7 +12,7 @@ extends Node2D
 @onready var rotation_button_x_5: RotationButton = $GashaponMachineUI2/RotationButtonX5
 @onready var marker_group: Node2D = $MarkerGroup
 @onready var gashapon_manager: GashaponManager = $GashaponManager
-
+@onready var add_gashapon: Marker2D = $AddGashapon
 @onready var outed_gashapon: Node2D = $OutedGashapon
 
 
@@ -22,6 +22,8 @@ var current_gasgapon:Array[Node2D]:
 func _ready() -> void:
 	rotation_button_x_1.end_rotation.connect(start_random_selection)
 	rotation_button_x_5.end_rotation.connect(func()-> void:start_random_selection(5))
+	Events.add_gashapon.connect(add_gasgapons)
+	
 
 
 func start_random_selection(count:int = 1) -> void:
@@ -36,3 +38,9 @@ func random_position() -> Vector2:
 	for positions:Marker2D in marker_group.get_children():
 		array_position.append(positions.global_position)
 	return array_position.pick_random()
+
+
+func add_gasgapons(gashapon_data:GashaponData) -> void:
+	var new_gashapon :Gashapon = gashapon_manager.add_gasgapons(gashapon_data)
+	new_gashapon.new_position = add_gashapon.global_position
+	gashapon_manager.add_child(new_gashapon)

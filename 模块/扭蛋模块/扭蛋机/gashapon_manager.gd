@@ -1,10 +1,17 @@
 class_name GashaponManager
 extends Node2D
 
+const GASHAPON = preload("uid://qcjveegps2ap")
 
 var current_gasgapons:Array[Node]:
 	get(): return get_children()
 
+
+
+func add_gasgapons(gashapon_data:GashaponData) -> Gashapon:
+	var new_gasgapons:Node = GASHAPON.instantiate() as Gashapon
+	new_gasgapons.gashapon_data = gashapon_data
+	return new_gasgapons
 
 ##随机选count个扭蛋抽
 func get_random_selections(count:int=1) -> Array:

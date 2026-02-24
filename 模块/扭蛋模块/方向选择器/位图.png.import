@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8rstq1d8e5pl"
-path="res://.godot/imported/coins-line.svg-4a718b11378cad9b42a131aed19393b4.ctex"
+uid="uid://din8tywjkao4t"
+path="res://.godot/imported/位图.png-c6f3837ad3ca4948e25b66592505ecd9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://模块/扭蛋模块/coins-line.svg"
-dest_files=["res://.godot/imported/coins-line.svg-4a718b11378cad9b42a131aed19393b4.ctex"]
+source_file="res://模块/扭蛋模块/方向选择器/位图.png"
+dest_files=["res://.godot/imported/位图.png-c6f3837ad3ca4948e25b66592505ecd9.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=5.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

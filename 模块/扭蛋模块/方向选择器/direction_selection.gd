@@ -2,11 +2,12 @@ class_name DirectionSelection
 extends Node2D
 
 @onready var texture_rect: TextureRect = $TextureRect
+@onready var halo: TextureRect = $Halo
 
 const GASHAPON_POS :PackedScene= preload("uid://c3aeney71ovs6")
 
 var gashapon: Gashapon
-var new_gashapon_pos:Node
+var launcher:Node
 
 
 ##发射方向变量(1.can_change_dir为true（控制）;2.赋值direction)
@@ -14,9 +15,9 @@ var can_change_dir:bool = false
 var direction: Vector2:
 	set(v):
 		direction = v
-		if can_change_dir and new_gashapon_pos:
+		if can_change_dir and launcher:
 			correct_rotation(direction)
-			new_gashapon_pos.direction = direction
+			launcher.direction = direction
 			
 
 var can_select_direction:bool:
@@ -33,12 +34,13 @@ func _input(event: InputEvent) -> void:
 			correct_rotation(direction)
 		if event.is_action_pressed("mouse_left"):
 			correct_rotation(direction)
+			halo_tween_anim()
 			can_select_direction = false
 			if gashapon:
-				new_gashapon_pos = GASHAPON_POS.instantiate() as GashaponPos
-				new_gashapon_pos.target_gashapon = gashapon
-				new_gashapon_pos.direction = direction
-				add_child(new_gashapon_pos)
+				launcher = GASHAPON_POS.instantiate() as Launcher
+				launcher.target_gashapon = gashapon
+				launcher.direction = direction
+				add_child(launcher)
 				gashapon.die()
 
 func correct_rotation(direct:Vector2) -> void:
@@ -47,3 +49,13 @@ func correct_rotation(direct:Vector2) -> void:
 func _process(_delta: float) -> void:
 	if can_change_dir:
 		pass
+
+
+var tween:Tween
+func halo_tween_anim() -> void:
+	if tween and tween.is_running():
+		tween.kill()
+	tween = create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+	tween.parallel().tween_property(halo,"scale",Vector2(1.5,1.5),0.3)
+	tween.parallel().tween_property(halo,"self_modulate:a",0,0.3)
+	tween.tween_callback(halo.queue_free)

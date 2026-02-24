@@ -1,8 +1,9 @@
-class_name GashaponPos
+class_name Launcher
 extends Node2D
 
 @onready var attribute_component: AttributeComponent = $AttributeComponent
 @onready var icon: TextureRect = %Icon
+@onready var panel_container: PanelContainer = $PanelContainer
 
 enum CREATION_POSITION {
 	Single,
@@ -23,7 +24,7 @@ enum CREATION_MOVEMENT {
 @export var direction:Vector2 ##方向    来自DirectionSelection赋值
 
 @export var count: int = 3 ##多个位置策略生成点个数
-var position_strategy: BulletPositionStrategy ##位置生成策略（GashaponPos使用）
+var position_strategy: BulletPositionStrategy ##位置生成策略（Launcher使用）
 var movement_strategy: BulletMovementStrategy ##路径策略（Bullet使用）
 
 @export var creation_position:CREATION_POSITION = CREATION_POSITION.FanSpread: ##（自定义）
@@ -34,7 +35,6 @@ var movement_strategy: BulletMovementStrategy ##路径策略（Bullet使用）
 	set(v):
 		creation_movement = v
 		set_pos_move_strategy.call_deferred(creation_position,creation_movement)
-
 @export var gashapon_data:GashaponData:
 	set(v):
 		if not is_node_ready():
@@ -42,7 +42,7 @@ var movement_strategy: BulletMovementStrategy ##路径策略（Bullet使用）
 		gashapon_data = v
 		set_pos_move_strategy(creation_position,creation_movement)
 		_init_set_gashapon_data(gashapon_data)
-		
+
 var target_gashapon:Gashapon:
 	set(v):
 		target_gashapon = v
@@ -71,6 +71,7 @@ func fire(center: Vector2, base_dir: Vector2 = Vector2.RIGHT) -> void:
 
 func _init_set_gashapon_data(gashapon_data_:GashaponData) -> void:
 	icon.texture = gashapon_data_.visual.icon
+	panel_container.rotation = direction.angle() + PI/2
 	interval_time = gashapon_data_.stats.interval_time
 	attribute_component.find_attribute("damage").set_value(gashapon_data_.stats.damage)
 	attribute_component.find_attribute("speed").set_value(gashapon_data_.stats.speed)

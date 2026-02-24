@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bb7doodx26gsa"]
 
 [ext_resource type="Script" uid="uid://d4gfg2ah13u4j" path="res://模块/金币模块/coin_manager.gd" id="1_bp0f5"]
-[ext_resource type="Texture2D" uid="uid://c8rstq1d8e5pl" path="res://模块/扭蛋模块/coins-line.svg" id="1_nrel2"]
+[ext_resource type="Texture2D" uid="uid://c8rstq1d8e5pl" path="res://模块/金币模块/coins-line.svg" id="1_nrel2"]
 [ext_resource type="FontFile" uid="uid://dvb57xjv7q1vl" path="res://通用/UI类/字体/jf_open_粉圓字型.ttf" id="2_bp0f5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b46ci"]

@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ckmqygy4l40gr" path="res://模块/战斗模块/battle_field.tscn" id="1_ll6xl"]
 [ext_resource type="Script" uid="uid://busd3yfk5p1mx" path="res://addons/godot-rapier2d/custom_nodes/rapier_static_body_2d.gd" id="1_p81jd"]
-[ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋模块/扭蛋机/扭蛋/gashapon.tscn" id="3_fj3no"]
+[ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋模块/扭蛋/gashapon.tscn" id="3_fj3no"]
 [ext_resource type="PackedScene" uid="uid://duuak5wymxthk" path="res://通用/UI类/指示弧线/drag_line.tscn" id="4_fj3no"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qxylp"]

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c5lintltlm2kl" path="res://通用/UI类/squishy_toggle/squishy_toggle.tscn" id="4_xvdnk"]
 [ext_resource type="Texture2D" uid="uid://ckg5aqysxqd0l" path="res://模块/界面背景/focus-line.svg" id="5_d41q2"]
 [ext_resource type="FontFile" uid="uid://dvb57xjv7q1vl" path="res://通用/UI类/字体/jf_open_粉圓字型.ttf" id="6_3affo"]
+[ext_resource type="Script" uid="uid://gudhmpr07rnb" path="res://模块/界面背景/v_slider.gd" id="6_bk07g"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvdnk"]
 
@@ -182,11 +183,12 @@ theme_override_constants/grabber_offset = -1
 theme_override_icons/grabber_disabled = ExtResource("5_d41q2")
 theme_override_styles/slider = SubResource("StyleBoxFlat_3affo")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_bk07g")
-max_value = 1.0
-step = 0.01
+max_value = 10.0
+step = 0.001
 value = 0.67
 editable = false
 scrollable = false
+script = ExtResource("6_bk07g")
 
 [node name="Label" type="Label" parent="GameUI2/VSlider" unique_id=118022096]
 layout_mode = 1

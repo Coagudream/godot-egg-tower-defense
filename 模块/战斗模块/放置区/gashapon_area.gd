@@ -19,20 +19,21 @@ func _on_area_exited(_area: Area2D) -> void:
 		new_direction_node.queue_free()
 		current_are2D = null
 
-func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event.is_action_released("mouse_left") and new_direction_node:
-		new_direction_node.global_position = get_global_mouse_position()
-		new_direction_node.can_select_direction = true
-		if not current_are2D.current_gashapon:
+func _input(event: InputEvent) -> void:
+	var mouse_position:Vector2 = get_global_mouse_position()
+	if event.is_action_released("mouse_left") and new_direction_node and current_are2D:
+		if not current_are2D.current_gashapon: 
 			Events.gashapon_grag_end.emit(null)
 			return
+		new_direction_node.global_position = mouse_position
+		new_direction_node.can_select_direction = true
 		new_direction_node.gashapon = current_are2D.current_gashapon
 		new_direction_node = null
 		current_are2D = null
 		force_refresh_area(self)
 		
 	if event.is_action_pressed("mouse_right") and new_direction_node:
-		new_direction_node = null
+		new_direction_node.queue_free()
 		current_are2D = null
 		force_refresh_area(self)
 

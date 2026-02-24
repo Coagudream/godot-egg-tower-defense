@@ -13,10 +13,15 @@ func _ready() -> void:
 	enemy_rect2 = Rect2(Vector2(-522,-490),Vector2(1050,50))
 
 func _on_button_pressed() -> void:
-	add_enemy()
+	add_enemies(5)
+
+
+func add_enemies(count:int) -> void:
+	for i in count:
+		add_enemy()
 
 func add_enemy() -> void:
-	var new_enemy:Node2D = ENEMY_2.instantiate()
+	var new_enemy:Node2D = ENEMY.instantiate()
 	new_enemy.position = _get_random_position(enemy_rect2)
 	add_child(new_enemy)
 

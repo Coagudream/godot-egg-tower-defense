@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://civkwo1faea0j" path="res://模块/扭蛋模块/扭蛋机/gashapon_machine.gd" id="1_6ocgt"]
 [ext_resource type="Script" uid="uid://busd3yfk5p1mx" path="res://addons/godot-rapier2d/custom_nodes/rapier_static_body_2d.gd" id="2_g2rle"]
-[ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋模块/扭蛋机/扭蛋/gashapon.tscn" id="2_yat1u"]
+[ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋模块/扭蛋/gashapon.tscn" id="2_yat1u"]
 [ext_resource type="Script" uid="uid://cburu6b4ckehs" path="res://addons/godot-rapier2d/custom_nodes/rapier_area_2d.gd" id="3_4lxsw"]
+[ext_resource type="Texture2D" uid="uid://dkrhcwww0kxhl" path="res://模块/扭蛋模块/扭蛋机/Armoury-07.svg" id="4_dcf3n"]
 [ext_resource type="PackedScene" uid="uid://blyjeqis5conq" path="res://通用/UI类/旋钮/button.tscn" id="5_ashue"]
 [ext_resource type="Texture2D" uid="uid://dtpwguy6js310" path="res://通用/UI类/旋钮/旋钮.png" id="6_nxof5"]
 [ext_resource type="Script" uid="uid://b72hnp3jv3ir8" path="res://模块/扭蛋模块/扭蛋机/gashapon_manager.gd" id="7_4lxsw"]
@@ -19,7 +20,7 @@ size = Vector2(14.107426, 630.0001)
 size = Vector2(13.999994, 630.0001)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_deeuj"]
-size = Vector2(14.0000105, 524.00006)
+size = Vector2(14.000006, 524.00006)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g5s1x"]
 size = Vector2(14.000002, 524)
@@ -84,7 +85,7 @@ content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(1, 1, 0.8509804, 0)
+bg_color = Color(1, 1, 0.8509804, 1)
 border_width_left = 14
 border_width_top = 14
 border_width_right = 14
@@ -137,6 +138,9 @@ metadata/_custom_type_script = "uid://cburu6b4ckehs"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GashaponArea" unique_id=586364136]
 position = Vector2(59.701473, -35.820908)
 shape = SubResource("RectangleShape2D_mwjeh")
+
+[node name="AddGashapon" type="Marker2D" parent="." unique_id=1970385956]
+position = Vector2(238, -330)
 
 [node name="MarkerGroup" type="Node2D" parent="." unique_id=1015645620]
 position = Vector2(42, 431)
@@ -194,6 +198,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_g2rle")
 metadata/_edit_use_anchors_ = true
 
 [node name="Panel4" type="Panel" parent="GashaponMachineUI2" unique_id=350038119]
+z_index = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 5.76
@@ -206,6 +211,26 @@ offset_bottom = 254.00003
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_fjie2")
 metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="GashaponMachineUI2/Panel4" unique_id=778930202]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="TextureRect" type="TextureRect" parent="GashaponMachineUI2/Panel4/MarginContainer" unique_id=1209709351]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("4_dcf3n")
+expand_mode = 1
 
 [node name="RotationButtonX1" parent="GashaponMachineUI2" unique_id=1665183918 instance=ExtResource("5_ashue")]
 layout_mode = 0
@@ -248,31 +273,31 @@ script = ExtResource("7_4lxsw")
 position = Vector2(59, 152)
 
 [node name="Gashapon2" parent="GashaponManager" unique_id=1332815436 instance=ExtResource("2_yat1u")]
-position = Vector2(151, -126)
+position = Vector2(73, -177)
 
 [node name="Gashapon6" parent="GashaponManager" unique_id=823305229 instance=ExtResource("2_yat1u")]
-position = Vector2(151, -126)
+position = Vector2(-66, -284)
 
 [node name="Gashapon7" parent="GashaponManager" unique_id=441038966 instance=ExtResource("2_yat1u")]
-position = Vector2(151, -126)
+position = Vector2(-2, -2)
 
 [node name="Gashapon8" parent="GashaponManager" unique_id=827527268 instance=ExtResource("2_yat1u")]
-position = Vector2(61, -240)
+position = Vector2(67, -311)
 
 [node name="Gashapon9" parent="GashaponManager" unique_id=1313342733 instance=ExtResource("2_yat1u")]
-position = Vector2(14, -86)
+position = Vector2(141, -64)
 
 [node name="Gashapon3" parent="GashaponManager" unique_id=460118285 instance=ExtResource("2_yat1u")]
-position = Vector2(-87, -149)
+position = Vector2(1, -98)
 
 [node name="Gashapon4" parent="GashaponManager" unique_id=644373451 instance=ExtResource("2_yat1u")]
 position = Vector2(-158, 76)
 
 [node name="Gashapon5" parent="GashaponManager" unique_id=821266339 instance=ExtResource("2_yat1u")]
-position = Vector2(203, 63)
+position = Vector2(180, 68)
 
 [node name="Gashapon10" parent="GashaponManager" unique_id=440211331 instance=ExtResource("2_yat1u")]
-position = Vector2(203, 63)
+position = Vector2(-93, -88)
 
 [node name="Gashapon11" parent="GashaponManager" unique_id=316322698 instance=ExtResource("2_yat1u")]
-position = Vector2(203, 63)
+position = Vector2(-30, 97)

@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ckmqygy4l40gr" path="res://模块/战斗模块/battle_field.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://duuak5wymxthk" path="res://通用/UI类/指示弧线/drag_line.tscn" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://c0cvo3qahegub" path="res://camera_2d.gd" id="7_272bh"]
-[ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋模块/扭蛋机/扭蛋/gashapon.tscn" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋模块/扭蛋/gashapon.tscn" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://0d5kq8vmmxgx" path="res://通用/程序性动画/test2.tscn" id="9_dg77c"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kek77"]

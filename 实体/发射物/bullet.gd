@@ -28,6 +28,7 @@ func _ready() -> void:
 	die()
 
 
+
 func _physics_process(delta: float) -> void:
 	time_alive += delta
 	

@@ -1,7 +1,7 @@
 class_name DragLine
 extends Node2D
 
-const ARC_POINTS := 15
+const ARC_POINTS := 8
 
 @onready var area_2d: Area2D = $Area2D
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
@@ -22,15 +22,16 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if not targeting:
 		return
-		
+	if not current_gashapon:
+		reset()
+		return
 	area_2d.position = get_global_mouse_position() - collision_shape_2d.shape.size/2
 	line_2d.points = _get_points()
 
 func _get_points() -> Array:
 	if not current_gashapon:
-		_on_card_aim_ended(null)
+		reset()
 		return []
-		
 	var points :Array = []
 	var start :Vector2= current_gashapon.global_position
 	var target :Vector2 = get_local_mouse_position()
@@ -55,12 +56,14 @@ func _on_card_aim_started(gashapon:Gashapon) -> void:
 	area_2d.monitorable = true
 	current_gashapon = gashapon
 	current_gashapon.is_draging =  true
-	
-
 
 func _on_card_aim_ended(_gashapon:Gashapon) -> void:
 	if not current_gashapon:
 		return
+	reset()
+	
+
+func reset()  -> void:
 	targeting = false
 	line_2d.clear_points()
 	area_2d.position = Vector2.ZERO
