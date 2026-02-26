@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://couhnw3swraqx"]
+
+[ext_resource type="FontFile" uid="uid://cwu3awpr8b20l" path="res://通用/UI类/字体/寒蝉全圆体.ttf" id="1_r5far"]
+
+[resource]
+font = ExtResource("1_r5far")
+font_size = 28
+font_color = Color(0, 0, 0, 1)

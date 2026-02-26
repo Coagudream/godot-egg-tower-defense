@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b4uxf70lpd6wi" path="res://实体/扭蛋/unknown.svg" id="2_baqia"]
 [ext_resource type="StyleBox" uid="uid://mcoeh1fspgae" path="res://模块/扭蛋模块/扭蛋/主题/Unique.tres" id="3_psn2q"]
 [ext_resource type="Shader" uid="uid://0r7q84enm75" path="res://着色器/2D_dashed_rounded_corner_rect_outline.gdshader" id="4_6bemu"]
+[ext_resource type="Script" uid="uid://dxojji6eujxqu" path="res://模块/扭蛋模块/扭蛋/margin_container.gd" id="4_s63p7"]
 [ext_resource type="Script" uid="uid://dc7huergqspia" path="res://通用/状态机/item_state_machine.gd" id="5_40q2l"]
 [ext_resource type="Script" uid="uid://dcqlm62fi26xn" path="res://模块/扭蛋模块/扭蛋/状态机/idle.gd" id="6_yfn4l"]
 [ext_resource type="Script" uid="uid://bhei3ewu8shyh" path="res://模块/扭蛋模块/扭蛋/状态机/selected.gd" id="7_ke432"]
@@ -80,10 +81,12 @@ theme_override_styles/panel = ExtResource("3_psn2q")
 [node name="MarginContainer" type="MarginContainer" parent="GashaponUI" unique_id=1735349590]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
+tooltip_text = "null"
 theme_override_constants/margin_left = 7
 theme_override_constants/margin_top = 7
 theme_override_constants/margin_right = 7
 theme_override_constants/margin_bottom = 7
+script = ExtResource("4_s63p7")
 
 [node name="Icon" type="TextureRect" parent="GashaponUI/MarginContainer" unique_id=408605612]
 unique_name_in_owner = true

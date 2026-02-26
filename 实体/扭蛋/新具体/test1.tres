@@ -12,7 +12,7 @@ script = ExtResource("3_grond")
 damage = 10
 speed = 300.0
 interval_time = 0.5
-pierce_count = 3
+pierce_count = 1
 metadata/_custom_type_script = "uid://cqvj6kr1r0rsl"
 
 [sub_resource type="Resource" id="Resource_grond"]
@@ -24,9 +24,9 @@ metadata/_custom_type_script = "uid://bfso7wjpsxe06"
 [resource]
 script = ExtResource("1_bhwlj")
 id = 1
-name = "Sawad"
+name = "剑"
 rarity = 1
-introduction = "这是一个测试资源"
+introduction = "只有1个？不！我是3个"
 visual = SubResource("Resource_grond")
 stats = SubResource("Resource_kg4qb")
 projectile_scene = ExtResource("1_dd2h0")

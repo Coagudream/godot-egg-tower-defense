@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dvb57xjv7q1vl"
-path="res://.godot/imported/jf_open_粉圓字型.ttf-5c8b9243694f36aff2686e8cbdcd0636.fontdata"
+uid="uid://c3s6yrgihu0ij"
+path="res://.godot/imported/寒蝉半圆体.ttf-e6fe08fdcb21c70357e2050c256cce58.fontdata"
 
 [deps]
 
-source_file="res://通用/UI类/字体/jf_open_粉圓字型.ttf"
-dest_files=["res://.godot/imported/jf_open_粉圓字型.ttf-5c8b9243694f36aff2686e8cbdcd0636.fontdata"]
+source_file="res://通用/UI类/字体/寒蝉半圆体.ttf"
+dest_files=["res://.godot/imported/寒蝉半圆体.ttf-e6fe08fdcb21c70357e2050c256cce58.fontdata"]
 
 [params]
 
@@ -30,12 +30,7 @@ Fallbacks=null
 fallbacks=[]
 Compress=null
 compress=true
-preload=[{
-"chars": [],
-"glyphs": [],
-"name": "新建配置",
-"size": Vector2i(16, 0)
-}]
+preload=[]
 language_support={}
 script_support={}
 opentype_features={}

@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://4ng0boa73pda"]
+
+[ext_resource type="StyleBox" uid="uid://db4ilfjqyvx2y" path="res://模块/工具提示/tool_tip_box_flat.tres" id="1_6q422"]
+[ext_resource type="Script" uid="uid://bnh7471yccb1r" path="res://模块/工具提示/tool_tip.gd" id="1_85uw3"]
+[ext_resource type="LabelSettings" uid="uid://couhnw3swraqx" path="res://模块/工具提示/tool_tip_label.tres" id="2_x58i2"]
+[ext_resource type="FontFile" uid="uid://cwu3awpr8b20l" path="res://通用/UI类/字体/寒蝉全圆体.ttf" id="3_x58i2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6q422"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.8352941, 0.8352941, 0.6509804, 0.56078434)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w2grn"]
+bg_color = Color(0.8352941, 0.8352941, 0.6509804, 0.56078434)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[node name="ToolTip" type="PanelContainer" unique_id=695557358]
+custom_minimum_size = Vector2(200, 100)
+offset_right = 200.0
+offset_bottom = 100.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("1_6q422")
+script = ExtResource("1_85uw3")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1979496723]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=385206432]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1916523311]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1406991029]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6q422")
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=586575274]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1280176575]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1040560358]
+layout_mode = 2
+alignment = 1
+
+[node name="Gname" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=1245722076]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_w2grn")
+text = "12"
+label_settings = ExtResource("2_x58i2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Raity" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=1930194495]
+unique_name_in_owner = true
+layout_mode = 2
+text = "121"
+label_settings = ExtResource("2_x58i2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Property" type="GridContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=389943345]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+columns = 2
+
+[node name="Damage" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer/Property" unique_id=833113119]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_w2grn")
+text = "12"
+label_settings = ExtResource("2_x58i2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Speed" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer/Property" unique_id=842584698]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_w2grn")
+text = "12"
+label_settings = ExtResource("2_x58i2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Time" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer/Property" unique_id=323479682]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_w2grn")
+text = "12"
+label_settings = ExtResource("2_x58i2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pierce" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer/Property" unique_id=1982369535]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_w2grn")
+text = "12"
+label_settings = ExtResource("2_x58i2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tag" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1982706677]
+unique_name_in_owner = true
+layout_mode = 2
+text = "123"
+label_settings = ExtResource("2_x58i2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=201836253]
+layout_mode = 2
+
+[node name="RichText" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=2004493107]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_x58i2")
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+text = "啊实打实的阿三大苏打撒旦的阿松大阿萨的啊萨的啊"
+autowrap_mode = 1
+horizontal_alignment = 1
+vertical_alignment = 1

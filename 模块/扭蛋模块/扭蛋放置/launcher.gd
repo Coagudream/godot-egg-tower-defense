@@ -11,6 +11,7 @@ enum CREATION_POSITION {
 	Ring,
 	Spiral,
 }
+
 enum CREATION_MOVEMENT {
 	Straight,
 	Homing,
@@ -62,8 +63,8 @@ func fire(center: Vector2, base_dir: Vector2 = Vector2.RIGHT) -> void:
 		var bullet :Node = gashapon_data.projectile_scene.instantiate() as Bullet
 		bullet.global_position = pos
 		bullet.icon = gashapon_data.visual.icon
-		bullet.direction = (pos-global_position).normalized()
-		bullet.wheal = gashapon_data.visual.particle_trail.instantiate()
+		bullet.direction = (pos-global_position).normalized() #这里进行了防御性编程（添加默认值）
+		bullet.wheal = gashapon_data.visual.particle_trail.instantiate() if gashapon_data.visual.particle_trail else Node.new()
 		bullet.movement_strategy = movement_strategy if movement_strategy else StraightMovementStrategy.new()
 		bullet.init_speed = attribute_component.get_attribute_value("speed")
 		bullet.damage = attribute_component.get_attribute_value("damage")

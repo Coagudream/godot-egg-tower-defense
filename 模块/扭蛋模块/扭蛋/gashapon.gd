@@ -6,17 +6,17 @@ const EPIC = preload("uid://ced1n1mpwq0qs")
 const RARE = preload("uid://dqkp0oqo6xoun")
 const UNIQUE = preload("uid://mcoeh1fspgae")
 
+
 @onready var icon: TextureRect = %Icon
 @onready var panel: Panel = $GashaponUI/Panel
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
-@onready var gashapon_state_machine: GashaponStateMachine = $GashaponStateMachine
+@onready var margin_container: MarginContainer = $GashaponUI/MarginContainer
 @onready var rect_outline: TextureRect = $GashaponUI/RectOutline
 @onready var shadow: Panel = $Shadow
-
+@onready var gashapon_state_machine: GashaponStateMachine = $GashaponStateMachine
 static var is_draging:bool = false
 
-var can_drag:bool = false
-
+var can_drag:bool = true
 
 ## 新的全局位置
 var new_position:Vector2 = Vector2.ZERO
@@ -26,6 +26,7 @@ var new_position:Vector2 = Vector2.ZERO
 		if not is_node_ready():
 			await ready
 		gashapon_data = v
+		margin_container.gashapon_data = gashapon_data
 		icon.texture = gashapon_data.visual.icon
 		_set_theme(gashapon_data.rarity)
 
@@ -67,12 +68,13 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		state.transform.origin = new_position  # 新的全局位置
 		new_position = Vector2.ZERO
 
-
+## 处理阴影
 func  _physics_process(_delta: float) -> void:
 	shadow.rotation =- self.rotation
 
-func _input(event: InputEvent) -> void:
-	pass
+
+
+
 
 func die() -> void:
 	queue_free()

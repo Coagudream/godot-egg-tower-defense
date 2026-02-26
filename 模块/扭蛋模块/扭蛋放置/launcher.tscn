@@ -58,7 +58,7 @@ corner_radius_top_right = 36
 corner_radius_bottom_right = 36
 corner_radius_bottom_left = 36
 
-[node name="Launcher" type="Node2D" unique_id=550588782]
+[node name="Launcher" type="Node2D" unique_id=550588782 groups=["launcher"]]
 script = ExtResource("1_7vl81")
 
 [node name="AttributeComponent" type="Node" parent="." unique_id=92682048]
