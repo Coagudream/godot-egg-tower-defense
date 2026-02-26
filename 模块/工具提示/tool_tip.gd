@@ -29,7 +29,7 @@ func set_tool_tip(gashapon_data:GashaponData) -> void:
 	damage.text = "触碰伤害%s" %gashapon_data.stats.damage
 	speed.text = "飞行速度%s" %int(gashapon_data.stats.speed)
 	time.text = "间隔时间%s" %gashapon_data.stats.interval_time
-	pierce.text = "穿透次数%s" %gashapon_data.stats.pierce_count
+	pierce.text = "穿透次数%s" %gashapon_data.stats.effect_count
 	rich_text.text =  gashapon_data.introduction
 	
 	match gashapon_data.tag:

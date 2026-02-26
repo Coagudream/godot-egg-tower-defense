@@ -17,7 +17,7 @@ func _on_option_button_2_item_selected(index: int) -> void:
 		0:L.creation_movement = Launcher.CREATION_MOVEMENT.Straight
 		1:L.creation_movement = Launcher.CREATION_MOVEMENT.Homing
 		2:L.creation_movement = Launcher.CREATION_MOVEMENT.Orbit
-		3:L.creation_movement = Launcher.CREATION_MOVEMENT.Straight
+		3:L.creation_movement = Launcher.CREATION_MOVEMENT.SinusWave
 		4:L.creation_movement = Launcher.CREATION_MOVEMENT.Spiral
 
 

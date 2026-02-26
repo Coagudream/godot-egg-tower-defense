@@ -3,7 +3,7 @@ class_name SinusWaveMovementStrategy
 extends BulletMovementStrategy
 
 @export var amplitude: float = 1200.0
-@export var frequency: float = 1000.0
+@export var frequency: float = 10.0
 var base_direction: Vector2
 
 func _init(base_dir: Vector2 = Vector2.RIGHT) -> void:

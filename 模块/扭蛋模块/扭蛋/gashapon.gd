@@ -16,6 +16,7 @@ const UNIQUE = preload("uid://mcoeh1fspgae")
 @onready var gashapon_state_machine: GashaponStateMachine = $GashaponStateMachine
 static var is_draging:bool = false
 
+## 能否拖拽
 var can_drag:bool = true
 
 ## 新的全局位置

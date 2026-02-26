@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://df0ova70gn3y6"]
+
+[ext_resource type="Script" uid="uid://dmt0u2u8xo58s" path="res://模块/扭蛋模块/扭蛋放置/field.gd" id="1_aakxq"]
+[ext_resource type="Script" uid="uid://caw5k3amelbhs" path="res://通用/属性系统/AttributeComponent.gd" id="1_rpktb"]
+[ext_resource type="Script" uid="uid://dx4gnl7q3w600" path="res://通用/属性系统/属性buff类/Attribute.gd" id="3_8uhr7"]
+[ext_resource type="Script" uid="uid://cc0pwdweer34d" path="res://通用/属性系统/属性buff类/AttributeSet.gd" id="4_ec3ij"]
+
+[sub_resource type="Resource" id="Resource_mifuw"]
+script = ExtResource("3_8uhr7")
+attribute_name = "interval_time"
+metadata/_custom_type_script = "uid://dx4gnl7q3w600"
+
+[sub_resource type="Resource" id="Resource_1thpg"]
+script = ExtResource("3_8uhr7")
+attribute_name = "effect_count"
+metadata/_custom_type_script = "uid://dx4gnl7q3w600"
+
+[sub_resource type="Resource" id="Resource_gm7jr"]
+script = ExtResource("3_8uhr7")
+attribute_name = "radius"
+metadata/_custom_type_script = "uid://dx4gnl7q3w600"
+
+[sub_resource type="Resource" id="Resource_8uhr7"]
+script = ExtResource("3_8uhr7")
+attribute_name = "damage"
+metadata/_custom_type_script = "uid://dx4gnl7q3w600"
+
+[sub_resource type="Resource" id="Resource_ceq1q"]
+script = ExtResource("4_ec3ij")
+attributes = Array[ExtResource("3_8uhr7")]([SubResource("Resource_mifuw"), SubResource("Resource_1thpg"), SubResource("Resource_gm7jr"), SubResource("Resource_8uhr7")])
+metadata/_custom_type_script = "uid://cc0pwdweer34d"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_02dre"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.69799274, 0.69799274, 0.69799274, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
+[node name="Field" type="Node2D" unique_id=550588782 groups=["launcher"]]
+script = ExtResource("1_aakxq")
+
+[node name="AttributeComponent" type="Node" parent="." unique_id=92682048]
+script = ExtResource("1_rpktb")
+attribute_set = SubResource("Resource_ceq1q")
+metadata/_custom_type_script = "uid://caw5k3amelbhs"
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1362686498]
+custom_minimum_size = Vector2(72, 72)
+offset_left = -36.0
+offset_top = -36.0
+offset_right = 4.0
+offset_bottom = 4.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_02dre")
+
+[node name="CenterContainer" type="CenterContainer" parent="PanelContainer" unique_id=1231694703]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="PanelContainer/CenterContainer" unique_id=409450279]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1

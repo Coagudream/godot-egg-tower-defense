@@ -36,6 +36,7 @@ var movement_strategy: BulletMovementStrategy ##路径策略（Bullet使用）
 	set(v):
 		creation_movement = v
 		set_pos_move_strategy.call_deferred(creation_position,creation_movement)
+		
 @export var gashapon_data:GashaponData:
 	set(v):
 		if not is_node_ready():
@@ -50,7 +51,7 @@ var target_gashapon:Gashapon:
 		if target_gashapon:
 			gashapon_data = target_gashapon.gashapon_data
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	interval_time = max(interval_time - delta, 0.0)
 	if is_zero_approx(interval_time) and gashapon_data:
 		fire(self.global_position,direction)
@@ -77,7 +78,7 @@ func _init_set_gashapon_data(gashapon_data_:GashaponData) -> void:
 	attribute_component.find_attribute("damage").set_value(gashapon_data_.stats.damage)
 	attribute_component.find_attribute("speed").set_value(gashapon_data_.stats.speed)
 	attribute_component.find_attribute("interval_time").set_value(gashapon_data_.stats.interval_time)
-	attribute_component.find_attribute("pierce_count").set_value(gashapon_data_.stats.pierce_count)
+	attribute_component.find_attribute("effect_count").set_value(gashapon_data_.stats.effect_count)
 	attribute_component.find_attribute("homing_strength").set_value(gashapon_data_.stats.homing_strength)
 	attribute_component.find_attribute("count").set_value(count)
 
@@ -92,6 +93,6 @@ func set_pos_move_strategy(pos_strategy:CREATION_POSITION, move_strategy:CREATIO
 		CREATION_MOVEMENT.Straight: movement_strategy = StraightMovementStrategy.new()
 		CREATION_MOVEMENT.Homing: movement_strategy = HomingMovementStrategy.new()
 		CREATION_MOVEMENT.Orbit: movement_strategy = OrbitMovementStrategy.new(global_position)
-		CREATION_MOVEMENT.SinusWave: movement_strategy = SinusWaveMovementStrategy.new(global_position)
+		CREATION_MOVEMENT.SinusWave: movement_strategy = SinusWaveMovementStrategy.new(direction)
 		CREATION_MOVEMENT.Spiral: movement_strategy = SpiralMovementStrategy.new()
 	

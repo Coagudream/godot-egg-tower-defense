@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GashaponData" format=3 uid="uid://cew61n5r3kea6"]
+
+[ext_resource type="PackedScene" uid="uid://bfsq7aovdr30b" path="res://实体/区域/scope.tscn" id="1_n2nk0"]
+[ext_resource type="Script" uid="uid://d3ip0b4ixkjlh" path="res://自定义资源/扭蛋/projectile_data.gd" id="1_ytgnv"]
+[ext_resource type="Script" uid="uid://cqvj6kr1r0rsl" path="res://自定义资源/扭蛋/gashapon_stats_data.gd" id="2_cu85c"]
+[ext_resource type="Script" uid="uid://bfso7wjpsxe06" path="res://自定义资源/扭蛋/gashapon_visual_data.gd" id="3_3yn7v"]
+[ext_resource type="Texture2D" uid="uid://cecitxmyvn0ku" path="res://实体/扭蛋/领域/绘图-3.svg" id="3_n2nk0"]
+
+[sub_resource type="Resource" id="Resource_n2nk0"]
+script = ExtResource("2_cu85c")
+damage = 10
+speed = 100.0
+interval_time = 0.5
+effect_count = 1
+metadata/_custom_type_script = "uid://cqvj6kr1r0rsl"
+
+[sub_resource type="Resource" id="Resource_17ykw"]
+script = ExtResource("3_3yn7v")
+icon = ExtResource("3_n2nk0")
+metadata/_custom_type_script = "uid://bfso7wjpsxe06"
+
+[resource]
+script = ExtResource("1_ytgnv")
+id = 2
+name = "耄耋"
+rarity = 1
+tag = 1
+introduction = "喵喵~~~"
+visual = SubResource("Resource_17ykw")
+stats = SubResource("Resource_n2nk0")
+projectile_scene = ExtResource("1_n2nk0")
+metadata/_custom_type_script = "uid://d3ip0b4ixkjlh"

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://duuak5wymxthk" path="res://通用/UI类/指示弧线/drag_line.tscn" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://c0cvo3qahegub" path="res://camera_2d.gd" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋模块/扭蛋/gashapon.tscn" id="8_5vw27"]
+[ext_resource type="Resource" uid="uid://cew61n5r3kea6" path="res://实体/扭蛋/领域/test2.tres" id="9_4c57u"]
 [ext_resource type="PackedScene" uid="uid://0d5kq8vmmxgx" path="res://通用/程序性动画/test2.tscn" id="9_dg77c"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kek77"]
@@ -86,5 +87,6 @@ sensitivity = 0.15
 
 [node name="Gashapon2" parent="." unique_id=1673759620 instance=ExtResource("8_5vw27")]
 position = Vector2(73, 1030)
+gashapon_data = ExtResource("9_4c57u")
 
 [node name="Node" parent="." unique_id=1800879302 instance=ExtResource("9_dg77c")]

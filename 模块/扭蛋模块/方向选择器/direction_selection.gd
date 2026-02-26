@@ -4,7 +4,8 @@ extends Node2D
 @onready var texture_rect: TextureRect = $TextureRect
 @onready var halo: TextureRect = $Halo
 
-const GASHAPON_POS :PackedScene= preload("uid://c3aeney71ovs6")
+const LAUNCHER = preload("uid://c3aeney71ovs6")
+const FIELD = preload("uid://df0ova70gn3y6")
 
 var gashapon: Gashapon
 var launcher:Node
@@ -27,7 +28,30 @@ var can_select_direction:bool:
 			texture_rect.show()
 
 func _input(event: InputEvent) -> void:
-	if event and can_select_direction:
+	if event and can_select_direction and gashapon:
+		match gashapon.gashapon_data.tag:
+			GashaponData.Tag.AttackLaunch:make_attack_launcher(event)
+			GashaponData.Tag.AttackField:make_attack_field(event)
+			GashaponData.Tag.Assist:pass
+		
+
+
+func correct_rotation(direct:Vector2) -> void:
+	texture_rect.rotation = direct.angle() + PI/4
+
+
+func make_attack_field(event: InputEvent) -> void:
+	if event.is_action_pressed("mouse_left"):
+		halo_tween_anim()
+		if gashapon:
+			var new_fiele :Node= FIELD.instantiate() as Field
+			new_fiele.target_gashapon = gashapon
+			add_child(new_fiele)
+			gashapon.die()
+
+
+
+func make_attack_launcher(event: InputEvent) -> void:
 		if event is InputEventMouseMotion:
 			var new_dir :Vector2 = (get_global_mouse_position() - self.global_position).normalized()
 			direction = new_dir
@@ -37,19 +61,11 @@ func _input(event: InputEvent) -> void:
 			halo_tween_anim()
 			can_select_direction = false
 			if gashapon:
-				launcher = GASHAPON_POS.instantiate() as Launcher
+				launcher = LAUNCHER.instantiate() as Launcher
 				launcher.target_gashapon = gashapon
 				launcher.direction = direction
 				add_child(launcher)
 				gashapon.die()
-
-func correct_rotation(direct:Vector2) -> void:
-	texture_rect.rotation = direct.angle() + PI/4
-
-func _process(_delta: float) -> void:
-	if can_change_dir:
-		pass
-
 
 var tween:Tween
 func halo_tween_anim() -> void:

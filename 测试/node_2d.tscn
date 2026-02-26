@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://busd3yfk5p1mx" path="res://addons/godot-rapier2d/custom_nodes/rapier_static_body_2d.gd" id="1_p81jd"]
 [ext_resource type="PackedScene" uid="uid://qcjveegps2ap" path="res://模块/扭蛋模块/扭蛋/gashapon.tscn" id="3_fj3no"]
 [ext_resource type="PackedScene" uid="uid://duuak5wymxthk" path="res://通用/UI类/指示弧线/drag_line.tscn" id="4_fj3no"]
+[ext_resource type="Resource" uid="uid://cew61n5r3kea6" path="res://实体/扭蛋/领域/test2.tres" id="5_2mkal"]
+[ext_resource type="PackedScene" uid="uid://bubxxrufj3o88" path="res://实体/敌人/类/单体/enemy.tscn" id="7_flac1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qxylp"]
 size = Vector2(1920, 70)
@@ -35,7 +37,8 @@ position = Vector2(1557, 923)
 shape = SubResource("RectangleShape2D_ll6xl")
 
 [node name="Gashapon" parent="." unique_id=823305229 instance=ExtResource("3_fj3no")]
-position = Vector2(359, 927)
+position = Vector2(433, 956)
+gashapon_data = ExtResource("5_2mkal")
 
 [node name="DragLine" parent="." unique_id=31414782 instance=ExtResource("4_fj3no")]
 
@@ -77,6 +80,10 @@ offset_top = 454.0
 offset_right = 204.0
 offset_bottom = 498.0
 value = 1.0
+
+[node name="Enemy" parent="." unique_id=163225695 instance=ExtResource("7_flac1")]
+position = Vector2(573, 791)
+init_speed = 0.0
 
 [connection signal="item_selected" from="OptionButton" to="." method="_on_option_button_item_selected"]
 [connection signal="item_selected" from="OptionButton2" to="." method="_on_option_button_2_item_selected"]

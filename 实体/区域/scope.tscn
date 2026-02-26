@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bfsq7aovdr30b"]
+
+[ext_resource type="Script" uid="uid://dagn0j8d21r8n" path="res://实体/区域/scope.gd" id="1_5s58v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0bfkm"]
+radius = 115.01739
+
+[node name="Scope" type="Area2D" unique_id=750671526]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("1_5s58v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=957727331]
+shape = SubResource("CircleShape2D_0bfkm")

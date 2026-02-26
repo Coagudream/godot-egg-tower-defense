@@ -18,7 +18,6 @@ func _process(delta: float) -> void:
 	rotation = lerp_angle(rotation,velocity.angle() + PI/2,0.2)
 	
 
-
 func _ready() -> void:
 	velocity = direction * init_speed
 	sprite_2d.texture = icon
