@@ -41,8 +41,13 @@ func correct_rotation(direct:Vector2) -> void:
 
 
 func make_attack_field(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		var new_dir :Vector2 = (get_global_mouse_position() - self.global_position).normalized()
+		direction = new_dir
+		correct_rotation(direction)
 	if event.is_action_pressed("mouse_left"):
 		halo_tween_anim()
+		texture_rect.hide()
 		if gashapon:
 			var new_fiele :Node= FIELD.instantiate() as Field
 			new_fiele.target_gashapon = gashapon
