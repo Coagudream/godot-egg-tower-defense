@@ -75,7 +75,5 @@ func  _physics_process(_delta: float) -> void:
 
 
 
-
-
 func die() -> void:
 	queue_free()

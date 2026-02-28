@@ -37,7 +37,7 @@ position = Vector2(1557, 923)
 shape = SubResource("RectangleShape2D_ll6xl")
 
 [node name="Gashapon" parent="." unique_id=823305229 instance=ExtResource("3_fj3no")]
-position = Vector2(433, 956)
+position = Vector2(629, 936)
 gashapon_data = ExtResource("5_2mkal")
 
 [node name="DragLine" parent="." unique_id=31414782 instance=ExtResource("4_fj3no")]
@@ -82,7 +82,19 @@ offset_bottom = 498.0
 value = 1.0
 
 [node name="Enemy" parent="." unique_id=163225695 instance=ExtResource("7_flac1")]
-position = Vector2(573, 791)
+position = Vector2(538, 878.99994)
+init_speed = 0.0
+
+[node name="Enemy2" parent="." unique_id=1969176236 instance=ExtResource("7_flac1")]
+position = Vector2(710, 849)
+init_speed = 0.0
+
+[node name="Enemy3" parent="." unique_id=762741622 instance=ExtResource("7_flac1")]
+position = Vector2(590, 811)
+init_speed = 0.0
+
+[node name="Enemy4" parent="." unique_id=1426682639 instance=ExtResource("7_flac1")]
+position = Vector2(718.00006, 930.00006)
 init_speed = 0.0
 
 [connection signal="item_selected" from="OptionButton" to="." method="_on_option_button_item_selected"]

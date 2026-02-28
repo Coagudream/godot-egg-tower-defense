@@ -70,7 +70,7 @@ mouse_filter = 2
 
 [node name="Icon" type="TextureRect" parent="PanelContainer/CenterContainer" unique_id=409450279]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(54, 54)
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1

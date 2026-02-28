@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://boptpbnsik8gm"]
+
+[ext_resource type="Texture2D" uid="uid://bud3uv8gm86be" path="res://动画/命中/scratching.png" id="1_nvqtr"]
+[ext_resource type="Script" uid="uid://caeuql6c0bwri" path="res://动画/命中/scratching.gd" id="2_nmyas"]
+
+[node name="Scratching" type="Sprite2D" unique_id=974648652]
+self_modulate = Color(0, 0, 0, 1)
+top_level = true
+z_index = 1
+texture = ExtResource("1_nvqtr")
+script = ExtResource("2_nmyas")

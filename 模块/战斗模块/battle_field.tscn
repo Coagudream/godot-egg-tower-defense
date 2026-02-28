@@ -74,6 +74,7 @@ offset_left = 420.0
 offset_top = -365.0
 offset_right = 587.0
 offset_bottom = -297.0
+text = "			"
 
 [node name="GashaponArea" parent="." unique_id=1207973744 instance=ExtResource("5_nxlbk")]
 position = Vector2(0, 439)
