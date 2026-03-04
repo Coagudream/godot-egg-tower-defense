@@ -15,11 +15,17 @@ config/tags=PackedStringArray("项目")
 run/main_scene="uid://da7rlhrsmb1ja"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
+[audio]
+
+buses/default_bus_layout="uid://crcqr230n8w38"
+
 [autoload]
 
 Events="*uid://lr340hs5v7vh"
 SceneManager="*uid://dtcsbekr5ygll"
 GameData="*uid://bnqcdfrc7kfjm"
+MusicManager="*uid://bcil5c3fqeukd"
+SfxManager="*uid://613cj8y7xxuj"
 
 [debug]
 

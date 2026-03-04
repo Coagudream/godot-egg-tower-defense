@@ -41,6 +41,8 @@ gradient = SubResource("Gradient_6bemu")
 z_index = 2
 collision_layer = 2
 collision_mask = 7
+contact_monitor = true
+max_contacts_reported = 1
 script = ExtResource("1_baqia")
 gashapon_data = ExtResource("2_6bemu")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
@@ -123,6 +125,7 @@ state = 2
 script = ExtResource("9_wyx3f")
 state = 3
 
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="gui_input" from="GashaponUI/MarginContainer" to="." method="_on_margin_container_gui_input"]
 [connection signal="mouse_entered" from="GashaponUI/MarginContainer" to="." method="_on_margin_container_mouse_entered"]

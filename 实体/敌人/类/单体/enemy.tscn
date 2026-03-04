@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bubxxrufj3o88"]
 
 [ext_resource type="Script" uid="uid://rfqmd6urnqe0" path="res://实体/敌人/类/单体/enemy.gd" id="1_6bxoh"]
-[ext_resource type="Texture2D" uid="uid://c1aiavcsf5ll5" path="res://模块/战斗模块/放置区/敌人1.png" id="1_p2588"]
+[ext_resource type="Texture2D" uid="uid://c1aiavcsf5ll5" path="res://实体/敌人/敌人1.png" id="1_p2588"]
 [ext_resource type="Script" uid="uid://caw5k3amelbhs" path="res://通用/属性系统/AttributeComponent.gd" id="2_oql83"]
 [ext_resource type="Resource" uid="uid://bsdl7evyjgklt" path="res://实体/敌人/类/enemy_attribute_set.tres" id="3_w30qj"]
 [ext_resource type="PackedScene" uid="uid://nnfakwkk5yg1" path="res://通用/攻击和受击组件/受击框/hitbox.tscn" id="5_oql83"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxr0v7fkkjrxj"
-path="res://.godot/imported/1770348925067.png-448cd340b0e0095547fa05490abf2a0a.ctex"
+uid="uid://b5pgiwn0tw24j"
+path="res://.godot/imported/放置.png-4bcda4f5a843af9c437bf34f98b5ee90.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://1770348925067.png"
-dest_files=["res://.godot/imported/1770348925067.png-448cd340b0e0095547fa05490abf2a0a.ctex"]
+source_file="res://模块/战斗模块/放置区/放置.png"
+dest_files=["res://.godot/imported/放置.png-4bcda4f5a843af9c437bf34f98b5ee90.ctex"]
 
 [params]
 

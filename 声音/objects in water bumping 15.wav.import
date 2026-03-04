@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://eiq7ho7pkyw8"
+path="res://.godot/imported/objects in water bumping 15.wav-345363b04ca1d2ffb2ae4d27430218f1.sample"
+
+[deps]
+
+source_file="res://声音/objects in water bumping 15.wav"
+dest_files=["res://.godot/imported/objects in water bumping 15.wav-345363b04ca1d2ffb2ae4d27430218f1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

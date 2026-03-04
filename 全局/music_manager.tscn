@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bcil5c3fqeukd"]
+
+[ext_resource type="Script" uid="uid://dff77erf4ruye" path="res://全局/sound_manager.gd" id="1_embko"]
+
+[node name="music_manager" type="Node" unique_id=1483508849]
+script = ExtResource("1_embko")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=128717275]
+bus = &"Music"
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=573248971]
+bus = &"Music"
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=87088539]
+bus = &"Music"
+
+[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="." unique_id=961212490]
+bus = &"Music"

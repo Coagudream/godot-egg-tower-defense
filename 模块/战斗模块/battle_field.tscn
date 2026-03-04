@@ -5,11 +5,12 @@
 [ext_resource type="Shader" uid="uid://mqqu1jii1u2h" path="res://着色器/2D_grid.gdshader" id="3_qtf0y"]
 [ext_resource type="Script" uid="uid://xlppyun7gge4" path="res://模块/敌人模块/enemy_manager.gd" id="4_nxlbk"]
 [ext_resource type="PackedScene" uid="uid://dx0nmesx1vxr" path="res://模块/战斗模块/放置区/gashapon_area.tscn" id="5_nxlbk"]
+[ext_resource type="PackedScene" uid="uid://b2o1lwmpmdd0s" path="res://模块/战斗模块/核心区/care.tscn" id="6_346m3"]
 [ext_resource type="PackedScene" uid="uid://3yymk8jbagx2" path="res://通用/波动外观/水面波动/水面/water_main.tscn" id="6_wt6dr"]
 
 [sub_resource type="Gradient" id="Gradient_jh3oi"]
 interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.024999976, 0.975)
+offsets = PackedFloat32Array(0, 0.024999976, 1)
 colors = PackedColorArray(1, 1, 0.8509804, 1, 1, 1, 0.8509804, 1, 1, 1, 0.8509804, 1)
 metadata/_snap_enabled = true
 metadata/_snap_count = 40
@@ -65,6 +66,27 @@ texture = SubResource("GradientTexture2D_sui6e")
 [node name="Sprite2D2" type="Sprite2D" parent="BackGround" unique_id=701446608]
 material = SubResource("ShaderMaterial_qtf0y")
 texture = SubResource("GradientTexture2D_a8mxs")
+metadata/_edit_lock_ = true
+
+[node name="GashaponArea" parent="." unique_id=1207973744 instance=ExtResource("5_nxlbk")]
+position = Vector2(0, 399)
+
+[node name="WaterMainMark" type="Sprite2D" parent="." unique_id=2050946396]
+clip_children = 1
+z_index = 1
+position = Vector2(-1.4543533e-05, -445.5)
+scale = Vector2(19.062498, 1.4218745)
+texture = SubResource("GradientTexture2D_346m3")
+metadata/_edit_lock_ = true
+
+[node name="WaterMain" parent="WaterMainMark" unique_id=2066872891 instance=ExtResource("6_wt6dr")]
+position = Vector2(-35.82951, -8.087921)
+scale = Vector2(0.05245902, 0.70329696)
+distance_between_springs = 45
+spring_number = 37
+
+[node name="Care" parent="." unique_id=1860967593 instance=ExtResource("6_346m3")]
+position = Vector2(1, 367)
 
 [node name="EnemyManager" type="Node2D" parent="." unique_id=792220764]
 script = ExtResource("4_nxlbk")
@@ -75,21 +97,5 @@ offset_top = -365.0
 offset_right = 587.0
 offset_bottom = -297.0
 text = "			"
-
-[node name="GashaponArea" parent="." unique_id=1207973744 instance=ExtResource("5_nxlbk")]
-position = Vector2(0, 439)
-
-[node name="WaterMainMark" type="Sprite2D" parent="." unique_id=2050946396]
-clip_children = 1
-z_index = 1
-position = Vector2(-1.4543533e-05, -445.5)
-scale = Vector2(19.062498, 1.4218745)
-texture = SubResource("GradientTexture2D_346m3")
-
-[node name="WaterMain" parent="WaterMainMark" unique_id=2066872891 instance=ExtResource("6_wt6dr")]
-position = Vector2(-35.82951, -8.087921)
-scale = Vector2(0.05245902, 0.70329696)
-distance_between_springs = 45
-spring_number = 37
 
 [connection signal="pressed" from="EnemyManager/Button" to="EnemyManager" method="_on_button_pressed"]
