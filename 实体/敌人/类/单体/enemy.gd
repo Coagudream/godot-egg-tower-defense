@@ -58,4 +58,5 @@ func on_health_change(attribute: Attribute) -> void:
 		die()
 
 func die() -> void:
+	Events.add_coin.emit(5)
 	queue_free()

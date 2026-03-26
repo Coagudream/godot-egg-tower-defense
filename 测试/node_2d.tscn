@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://duuak5wymxthk" path="res://通用/UI类/指示弧线/drag_line.tscn" id="4_fj3no"]
 [ext_resource type="Resource" uid="uid://cew61n5r3kea6" path="res://实体/扭蛋/领域/test2.tres" id="5_2mkal"]
 [ext_resource type="PackedScene" uid="uid://bubxxrufj3o88" path="res://实体/敌人/类/单体/enemy.tscn" id="7_flac1"]
+[ext_resource type="PackedScene" uid="uid://8a5ban7dj83k" path="res://测试/稻草人.tscn" id="8_2yjbx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qxylp"]
 size = Vector2(1920, 70)
@@ -37,7 +38,11 @@ position = Vector2(1557, 923)
 shape = SubResource("RectangleShape2D_ll6xl")
 
 [node name="Gashapon" parent="." unique_id=823305229 instance=ExtResource("3_fj3no")]
-position = Vector2(629, 936)
+position = Vector2(1267, 918)
+gashapon_data = ExtResource("5_2mkal")
+
+[node name="Gashapon2" parent="." unique_id=425376172 instance=ExtResource("3_fj3no")]
+position = Vector2(405, 948)
 gashapon_data = ExtResource("5_2mkal")
 
 [node name="DragLine" parent="." unique_id=31414782 instance=ExtResource("4_fj3no")]
@@ -94,8 +99,11 @@ position = Vector2(590, 811)
 init_speed = 0.0
 
 [node name="Enemy4" parent="." unique_id=1426682639 instance=ExtResource("7_flac1")]
-position = Vector2(718.00006, 930.00006)
+position = Vector2(629.00006, 884)
 init_speed = 0.0
+
+[node name="Enemy5" parent="." unique_id=1528964834 instance=ExtResource("8_2yjbx")]
+position = Vector2(462.99997, 814.99994)
 
 [connection signal="item_selected" from="OptionButton" to="." method="_on_option_button_item_selected"]
 [connection signal="item_selected" from="OptionButton2" to="." method="_on_option_button_2_item_selected"]

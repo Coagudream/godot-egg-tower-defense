@@ -34,6 +34,7 @@ offset_bottom = 136.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_b46ci")
 script = ExtResource("1_bp0f5")
+init_value = 30
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1210746942]
 layout_mode = 2

@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bfat4k6bce2w7" path="res://通用/UI类/旋钮式指示器/ring_indicator_label.gd" id="1_hsuow"]
 [ext_resource type="Shader" uid="uid://bejjrq2h7dh0x" path="res://通用/UI类/旋钮式指示器/rng_count_down.gdshader" id="2_1fb8q"]
+[ext_resource type="Script" uid="uid://caw5k3amelbhs" path="res://通用/属性系统/AttributeComponent.gd" id="2_x1dj8"]
+[ext_resource type="Script" uid="uid://dx4gnl7q3w600" path="res://通用/属性系统/属性buff类/Attribute.gd" id="3_u75bm"]
+[ext_resource type="Script" uid="uid://cc0pwdweer34d" path="res://通用/属性系统/属性buff类/AttributeSet.gd" id="4_2gwg3"]
+[ext_resource type="FontFile" uid="uid://dvb57xjv7q1vl" path="res://通用/UI类/字体/粉圓字型.ttf" id="4_c4bvp"]
 [ext_resource type="Texture2D" uid="uid://bs07q880ru4uv" path="res://通用/UI类/旋钮式指示器/heart.png" id="4_nawvf"]
 
 [sub_resource type="Gradient" id="Gradient_pm25p"]
@@ -11,6 +15,141 @@ colors = PackedColorArray(0.88291997, 4.4520943e-06, 8.663535e-07, 1, 0.9882353,
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_5mtng"]
 resource_local_to_scene = true
 gradient = SubResource("Gradient_pm25p")
+
+[sub_resource type="Resource" id="Resource_xc3nc"]
+script = ExtResource("3_u75bm")
+attribute_name = "max_health"
+base_value = 100.0
+metadata/_custom_type_script = "uid://dx4gnl7q3w600"
+
+[sub_resource type="Resource" id="Resource_nfjdr"]
+script = ExtResource("3_u75bm")
+attribute_name = "health"
+base_value = 100.0
+metadata/_custom_type_script = "uid://dx4gnl7q3w600"
+
+[sub_resource type="Resource" id="Resource_pmi3o"]
+script = ExtResource("4_2gwg3")
+attributes = Array[ExtResource("3_u75bm")]([SubResource("Resource_xc3nc"), SubResource("Resource_nfjdr")])
+metadata/_custom_type_script = "uid://cc0pwdweer34d"
+
+[sub_resource type="Shader" id="Shader_c4bvp"]
+code = "shader_type canvas_item;
+
+uniform float value : hint_range(0.0, 1.0) = 0.68; // 修正了范围建议
+uniform int segments = 1;
+uniform float radius = -0.672;
+uniform float hollow_radius = 0.0;
+uniform float margin : hint_range(0.0, 1.0) = 0.0;
+uniform float rotation : hint_range(-1.0, 1.0);
+uniform float progress_rotation : hint_range(-1.0, 1.0);
+uniform sampler2D gradient : source_color;
+uniform bool use_value_gradient = false;
+uniform sampler2D radius_curve;
+// 新增：控制平滑度的变量，值越小越锐利，越大越模糊
+uniform float smoothing : hint_range(0.0, 0.1) = 0.01; 
+uniform vec4 back_ground :source_color = vec4 (0,0,0,1);
+
+vec4 get_gradient_color(sampler2D src, float position) {
+    position = clamp(position, 0.01, 0.99);
+    return texture(src, vec2(position, 0.5));
+}
+
+float map_range(float min1, float max1, float min2, float max2, float v) {
+    float p = (v - min1) / (max1 - min1);
+    return p * (max2 - min2) + min2;
+}
+
+vec2 rotate_uv(vec2 uv, float p_rotation){
+    float mid = 0.5;
+    return vec2(
+        cos(p_rotation) * (uv.x - mid) + sin(p_rotation) * (uv.y - mid) + mid,
+        cos(p_rotation) * (uv.y - mid) - sin(p_rotation) * (uv.x - mid) + mid
+    );
+}
+
+// 修改：使用 smoothstep 实现圆环边缘平滑
+float circle_shape(vec2 uv, float p_radius, float p_smoothing) {
+    float d = distance(vec2(0.5), uv);
+    // 从 p_radius 到 p_radius - p_smoothing 进行平滑过渡
+    return smoothstep(p_radius, p_radius - p_smoothing, d);
+}
+
+float radial_shape(vec2 uv, int p_segments) {
+    uv -= 0.5;
+    float radial = atan(uv.y, uv.x);
+    radial = map_range(-PI, PI, 0.0, float(p_segments), radial);
+    return mod(radial, 1.0);
+}
+
+void fragment() {
+    vec2 uv = UV;
+    uv = rotate_uv(uv, PI/2.0); 
+    uv = rotate_uv(uv, rotation * PI);
+    
+    float t = radial_shape(uv, 1);
+    if (use_value_gradient) {
+        t = value;
+    }
+    
+    // 获取半径曲线值（默认为1.0）
+    float radius_t = texture(radius_curve, vec2(radial_shape(uv, 1), 0.5)).r;
+    if (radius_t == 0.0) radius_t = 1.0; // 防止未贴图时变0
+
+    // 1. 处理分段(Segments)平滑
+    float shape_radial = radial_shape(uv, segments);
+    float border_size = (1.0 - margin) / 2.0;
+    // 使用 smoothstep 处理分段边缘
+    float segment_mask = smoothstep(border_size - smoothing, border_size, shape_radial) 
+                       * (1.0 - smoothstep(1.0 - border_size - smoothing, 1.0 - border_size, shape_radial));
+
+    // 2. 处理进度条(Arc)末端平滑
+    vec2 arc_uv = rotate_uv(uv, progress_rotation * PI);
+    float arc_radial = radial_shape(arc_uv, 1);
+    float arc_mask = 1.0 - smoothstep(value - smoothing, value, arc_radial);
+
+    // 3. 处理圆环内外径平滑
+    float current_radius = radius * radius_t;
+    float current_hollow = hollow_radius * radius_t;
+    
+    float outer_circle = circle_shape(uv, current_radius, smoothing);
+    float inner_circle = circle_shape(uv, current_hollow, smoothing);
+    float ring_mask = outer_circle * (1.0 - inner_circle);
+
+    // 最终合成 Alpha
+    float final_alpha = segment_mask * arc_mask * ring_mask;
+
+    vec4 gradient_color = get_gradient_color(gradient, t);
+	
+	vec2 back_uv = uv + vec2(0,-TEXTURE_PIXEL_SIZE.y);
+	vec4 color_back = texture(TEXTURE,back_uv);
+	color_back.rgb = back_ground.rgb;
+    COLOR = vec4(gradient_color.rgb, final_alpha);
+	
+	
+}"
+
+[sub_resource type="Gradient" id="Gradient_x1dj8"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kbc70"]
+gradient = SubResource("Gradient_x1dj8")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u75bm"]
+resource_local_to_scene = true
+shader = SubResource("Shader_c4bvp")
+shader_parameter/value = 0.6800000323
+shader_parameter/segments = 1
+shader_parameter/radius = 0.475
+shader_parameter/hollow_radius = 0.37
+shader_parameter/margin = 1.0
+shader_parameter/rotation = -0.67199998442
+shader_parameter/progress_rotation = 0.0
+shader_parameter/gradient = SubResource("GradientTexture2D_kbc70")
+shader_parameter/use_value_gradient = true
+shader_parameter/smoothing = 0.0150000007125
+shader_parameter/back_ground = Color(0, 0, 0, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6j8wx"]
 resource_local_to_scene = true
@@ -37,7 +176,6 @@ border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.9758553, 0.45276767, 0.30618587, 1)
-border_blend = true
 corner_radius_top_left = 70
 corner_radius_top_right = 70
 corner_radius_bottom_right = 70
@@ -56,22 +194,42 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
+[sub_resource type="LabelSettings" id="LabelSettings_x1dj8"]
+font = ExtResource("4_c4bvp")
+font_size = 23
+font_color = Color(0, 0, 0, 1)
+outline_size = 3
+outline_color = Color(0.9999998, 0.89536333, 0.80463696, 1)
+stacked_outline_count = 1
+
 [node name="RingIndicatorLabel" type="VBoxContainer" unique_id=64882277]
 offset_right = 256.0
 offset_bottom = 256.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_constants/separation = -34
 script = ExtResource("1_hsuow")
+init_health = 100.0
+init_max_health = 100.0
 gradient = SubResource("GradientTexture1D_5mtng")
+
+[node name="AttributeComponent" type="Node" parent="." unique_id=842198198]
+script = ExtResource("2_x1dj8")
+attribute_set = SubResource("Resource_pmi3o")
+metadata/_custom_type_script = "uid://caw5k3amelbhs"
 
 [node name="RingIndicator" type="CenterContainer" parent="." unique_id=405196615]
 layout_mode = 2
 mouse_filter = 2
 
+[node name="ColorRect2" type="ColorRect" parent="RingIndicator" unique_id=1264873971]
+material = SubResource("ShaderMaterial_u75bm")
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+
 [node name="ColorRect" type="ColorRect" parent="RingIndicator" unique_id=380267013]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_6j8wx")
-custom_minimum_size = Vector2(256, 256)
+custom_minimum_size = Vector2(250, 250)
 layout_mode = 2
 mouse_filter = 2
 
@@ -119,14 +277,17 @@ mouse_filter = 2
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
-offset_left = 19.0
-offset_top = -36.0
-offset_right = -225.0
-offset_bottom = -8.0
+offset_left = 15.0
+offset_top = -32.0
+offset_right = -221.0
+offset_bottom = 1.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "0"
+label_settings = SubResource("LabelSettings_x1dj8")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="CurrentValue" type="Label" parent="HBoxContainer" unique_id=566475004]
 unique_name_in_owner = true
@@ -136,11 +297,14 @@ anchor_top = -0.441
 anchor_right = 0.989
 anchor_bottom = -0.441
 offset_left = 48.0
-offset_top = -11.006
+offset_top = -19.006
 offset_right = -44.184006
-offset_bottom = 43.994
+offset_bottom = 35.994
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("4_c4bvp")
 theme_override_font_sizes/font_size = 40
 text = "100"
 horizontal_alignment = 1
@@ -150,12 +314,15 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.99200004
-offset_left = 212.0
-offset_top = -35.0
-offset_right = 9.047989
-offset_bottom = -7.0
+offset_left = 190.0
+offset_top = -32.0
+offset_right = -4.952011
+offset_bottom = 1.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "233"
+label_settings = SubResource("LabelSettings_x1dj8")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="gui_input" from="RingIndicator/Group/Panel" to="." method="_on_panel_gui_input"]

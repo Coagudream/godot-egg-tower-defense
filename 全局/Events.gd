@@ -1,10 +1,8 @@
 extends Node
 
 #region 扭蛋机
-
 signal add_gashapon(gashapon_data: GashaponData)
 #endregion
-
 
 
 #region 扭蛋
@@ -17,11 +15,17 @@ signal request_open_wood_ui
 signal request_close_wood_ui
 #endregion
 
+#region 血量UI
+signal add_health(value:float)
+signal sub_health(value:float)
+signal add_max_health(value:float)
+signal sub_max_health(value:float)
+#endregion
+
 #region 金钱UI
 signal add_coin(count:int)
 signal sub_coin(count:int)
-signal sub_coin_success(count:int)
-signal sub_coin_fail(count:int)
+signal sub_coin_spend_bool(is_success:bool)
 #endregion
 
 

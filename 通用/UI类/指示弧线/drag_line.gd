@@ -59,7 +59,7 @@ func _on_card_aim_ended(_gashapon:Gashapon) -> void:
 	if not current_gashapon:
 		return
 	reset()
-	
+
 var x:int= 0
 func reset()  -> void:
 	x += 1

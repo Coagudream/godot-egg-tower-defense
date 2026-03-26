@@ -8,10 +8,12 @@ extends VBoxContainer
 @onready var current_max_value: Label = $HBoxContainer/CurrentMaxValue
 @onready var texture_rect: TextureRect = %TextureRect
 @onready var group: CenterContainer = $RingIndicator/Group
+@onready var attribute_component: AttributeComponent = $AttributeComponent
 
+@export var init_health:float
+@export var init_max_health:float
 @export var gradient:GradientTexture1D
 @export var texture:Texture2D
-
 
 var tween_scale:Tween
 
@@ -43,6 +45,8 @@ func _ready() -> void:
 	panel.pivot_offset = panel.size/2
 	panel.rotation_degrees = 127
 	group.pivot_offset = group.size/2
+	_set_init_value()
+	_set_attribute_value_signal()
 
 func _on_panel_gui_input(event: InputEvent) -> void:
 	var mouse_left :=event.is_action_pressed("mouse_left")
@@ -52,3 +56,17 @@ func _on_panel_gui_input(event: InputEvent) -> void:
 		tween_scale = create_tween()
 		tween_scale.tween_property(group,"scale",Vector2(1.2,1.0),0.15).set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT)
 		tween_scale.tween_property(group,"scale",Vector2(1.0,1.0),0.07).set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT)
+
+func _set_init_value() -> void:
+	attribute_component.find_attribute("max_health").set_value(init_max_health)
+	attribute_component.find_attribute("health").set_value(init_health)
+	
+
+func _set_attribute_value_signal() -> void:
+	attribute_component.find_attribute("max_health").attribute_changed.connect(
+		func(attribute:Attribute) -> void:max_value = attribute.get_value())
+	
+	attribute_component.find_attribute("health").attribute_changed.connect(
+		func(attribute:Attribute) -> void:value = attribute.get_value())
+	
+	

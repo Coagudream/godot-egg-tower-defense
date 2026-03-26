@@ -69,7 +69,10 @@ texture = SubResource("GradientTexture2D_a8mxs")
 metadata/_edit_lock_ = true
 
 [node name="GashaponArea" parent="." unique_id=1207973744 instance=ExtResource("5_nxlbk")]
-position = Vector2(0, 399)
+position = Vector2(-416, 399)
+
+[node name="GashaponArea2" parent="." unique_id=389472541 instance=ExtResource("5_nxlbk")]
+position = Vector2(414, 399)
 
 [node name="WaterMainMark" type="Sprite2D" parent="." unique_id=2050946396]
 clip_children = 1

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b2o1lwmpmdd0s"]
 
 [ext_resource type="Texture2D" uid="uid://cqb0rufqn30co" path="res://模块/战斗模块/核心区/绘图-4.svg" id="1_hte80"]
+[ext_resource type="PackedScene" uid="uid://dorght7p2gwr7" path="res://通用/UI类/旋钮式指示器/ring_indicator.tscn" id="2_lx2es"]
+[ext_resource type="Texture2D" uid="uid://bs07q880ru4uv" path="res://通用/UI类/旋钮式指示器/heart.png" id="3_hp0fs"]
 
 [sub_resource type="Gradient" id="Gradient_346m3"]
 offsets = PackedFloat32Array(1)
@@ -12,6 +14,14 @@ width = 500
 height = 250
 fill_to = Vector2(0.9965812, 0)
 
+[sub_resource type="Gradient" id="Gradient_pm25p"]
+offsets = PackedFloat32Array(0, 0.32012194, 0.6802974)
+colors = PackedColorArray(0.88291997, 4.4520943e-06, 8.663535e-07, 1, 0.9882353, 0.5686275, 0.4509804, 1, 0.7411765, 0.9764706, 0.87058824, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yymhf"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_pm25p")
+
 [node name="Care" type="Node2D" unique_id=1860967593]
 scale = Vector2(0.99999994, 1)
 
@@ -22,3 +32,11 @@ texture = SubResource("GradientTexture2D_8y8oa")
 [node name="Sprite2D2" type="Sprite2D" parent="Sprite2D" unique_id=1480756080]
 position = Vector2(-1.7995421e-06, 105.72174)
 texture = ExtResource("1_hte80")
+
+[node name="RingIndicatorLabel" parent="." unique_id=64882277 instance=ExtResource("2_lx2es")]
+offset_left = -128.00002
+offset_top = -116.0
+offset_right = 127.999985
+offset_bottom = 140.0
+gradient = SubResource("GradientTexture1D_yymhf")
+texture = ExtResource("3_hp0fs")

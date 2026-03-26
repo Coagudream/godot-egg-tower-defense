@@ -3,10 +3,8 @@ extends PanelContainer
 
 @onready var label: Label = $MarginContainer/HBoxContainer/Label
 
-@export var init_value:int = 0:
-	set(v):
-		init_value = v
-		_add_value(init_value)
+@export var init_value:int = 0
+
 
 var current_value_count:int:
 	set(v):
@@ -27,8 +25,8 @@ func _ready() -> void:
 	label.text = "%s" %current_value_count
 	Events.add_coin.connect(_add_value)
 	Events.sub_coin.connect(_reduce_value)
-	
-	
+	_add_value(init_value)
+
 
 #====================>修改数据
 func _add_value(count:int) -> void:
@@ -37,11 +35,12 @@ func _add_value(count:int) -> void:
 
 func _reduce_value(count:int) -> void:
 	if count > true_value_count:
-		Events.sub_coin_fail.emit()
+		Events.sub_coin_spend_bool.emit(false)
 		return
 	_count_reduce_tween(count)
 	true_value_count -= count
-	Events.sub_coin_success.emit()
+	Events.sub_coin_spend_bool.emit(true)
+
 
 #====================>动画
 func _count_add_tween(count:int) -> void:

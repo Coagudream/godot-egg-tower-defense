@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b5pgiwn0tw24j" path="res://模块/战斗模块/放置区/放置.png" id="3_faged"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_faged"]
-size = Vector2(1221, 142)
+size = Vector2(390.72, 142)
 
 [node name="GashaponArea" type="Area2D" unique_id=389472541]
 collision_layer = 8
@@ -14,8 +14,8 @@ script = ExtResource("1_b0qk3")
 metadata/_custom_type_script = "uid://cburu6b4ckehs"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=215055512]
-position = Vector2(0, 20.75)
-scale = Vector2(1, 0.77322406)
+position = Vector2(-3.0000143, 20.75)
+scale = Vector2(0.35409832, 0.77322406)
 texture = ExtResource("3_faged")
 
 [node name="DirectionSelectionManager" type="Node2D" parent="." unique_id=1738591364]

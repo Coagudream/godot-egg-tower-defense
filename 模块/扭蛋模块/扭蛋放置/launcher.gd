@@ -95,4 +95,3 @@ func set_pos_move_strategy(pos_strategy:CREATION_POSITION, move_strategy:CREATIO
 		CREATION_MOVEMENT.Orbit: movement_strategy = OrbitMovementStrategy.new(global_position)
 		CREATION_MOVEMENT.SinusWave: movement_strategy = SinusWaveMovementStrategy.new(direction)
 		CREATION_MOVEMENT.Spiral: movement_strategy = SpiralMovementStrategy.new()
-	

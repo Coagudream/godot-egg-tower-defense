@@ -93,5 +93,17 @@ gashapon_data = ExtResource("9_4c57u")
 [node name="Node" parent="." unique_id=1800879302 instance=ExtResource("9_dg77c")]
 
 [node name="Enemy" parent="." unique_id=163225695 instance=ExtResource("11_efxa6")]
-position = Vector2(416.99997, 791.99994)
+position = Vector2(343.00003, 778.00006)
+init_speed = 0.0
+
+[node name="Enemy2" parent="." unique_id=530405584 instance=ExtResource("11_efxa6")]
+position = Vector2(476, 526)
+init_speed = 0.0
+
+[node name="Enemy3" parent="." unique_id=159567525 instance=ExtResource("11_efxa6")]
+position = Vector2(741, 554)
+init_speed = 0.0
+
+[node name="Enemy4" parent="." unique_id=1751516414 instance=ExtResource("11_efxa6")]
+position = Vector2(1071, 636)
 init_speed = 0.0
