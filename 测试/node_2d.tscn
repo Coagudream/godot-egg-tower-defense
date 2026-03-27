@@ -39,7 +39,6 @@ shape = SubResource("RectangleShape2D_ll6xl")
 
 [node name="Gashapon" parent="." unique_id=823305229 instance=ExtResource("3_fj3no")]
 position = Vector2(1267, 918)
-gashapon_data = ExtResource("5_2mkal")
 
 [node name="Gashapon2" parent="." unique_id=425376172 instance=ExtResource("3_fj3no")]
 position = Vector2(405, 948)
